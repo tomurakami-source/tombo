@@ -5,3 +5,8 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Next.js 静的生成 OGP 画像（拡張子なしファイルに明示的な MIME Type を付与）
+/opengraph-image
+  Content-Type: image/png
+  Cache-Control: public, max-age=86400
