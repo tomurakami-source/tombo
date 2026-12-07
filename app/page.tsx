@@ -6,6 +6,7 @@ import Discography from "@/components/Discography";
 import LyricsQuote from "@/components/LyricsQuote";
 import TwitterTimeline from "@/components/TwitterTimeline";
 import Bio from "@/components/Bio";
+import FirstTimeGuide from "@/components/FirstTimeGuide";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import StickyNav from "@/components/StickyNav";
@@ -36,6 +37,9 @@ export default function Home() {
         </FadeIn>
         <FadeIn>
           <Bio />
+        </FadeIn>
+        <FadeIn>
+          <FirstTimeGuide />
         </FadeIn>
         <FadeIn>
           <FAQ />

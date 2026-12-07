@@ -41,7 +41,7 @@ export default function Bio() {
           <blockquote className="font-[var(--font-serif-ja)] text-xl font-bold leading-loose text-[#f5f0e8] md:text-2xl">
             「平成×ロック×ソウル」
             <br />
-            唯一無二の世界観。
+            独自のグルーヴと世界観。
           </blockquote>
         </div>
 

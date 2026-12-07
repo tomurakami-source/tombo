@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "preflight": "node scripts/preflight-check.mjs",
+    "preflight:prod": "node scripts/preflight-check.mjs --prod"
   },
   "dependencies": {
     "framer-motion": "^11.0.0",

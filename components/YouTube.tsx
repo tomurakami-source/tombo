@@ -18,7 +18,7 @@ export default function YouTubeSection() {
         <p className="mt-4 font-[var(--font-serif-ja)] text-sm leading-loose text-[#a89880] md:text-base">
           泥臭いソウルミュージックのグルーヴと、鋭利な日本のロックンロールが衝突する。
           <br />
-          懐かしいのに、誰も聴いたことがない。そんな「新しいスタイルのロックンロール」を。
+          懐かしいのに、どこか新しい。そんな「新しいスタイルのロックンロール」を。
         </p>
       </div>
 

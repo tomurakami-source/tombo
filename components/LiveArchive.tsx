@@ -1,7 +1,7 @@
-import { getAllLives } from "@/lib/lives";
+import { getArchivedLives } from "@/lib/lives";
 
 export default function LiveArchive() {
-  const lives = getAllLives();
+  const lives = getArchivedLives();
   if (lives.length === 0) return null;
 
   return (

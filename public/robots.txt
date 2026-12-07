@@ -3,7 +3,6 @@ Allow: /
 Disallow: /.next/
 Disallow: /api/
 
-Sitemap: https://tombo-bunch.m-boogie.com/sitemap.xml
-
+# 公開ドメイン確定後に Sitemap URL を設定してください（例: Sitemap: https://your-domain/sitemap.xml）
 # クローリングの頻度を指定（オプション）
 Crawl-delay: 1

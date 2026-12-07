@@ -8,12 +8,18 @@ type Props = {
 
 export default function CountdownTimer({ targetDate }: Props) {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [ended, setEnded] = useState(false);
 
   useEffect(() => {
     const target = new Date(targetDate);
     const tick = () => {
       const diff = target.getTime() - Date.now();
-      if (diff <= 0) return;
+      if (diff <= 0) {
+        setEnded(true);
+        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+        return;
+      }
+      setEnded(false);
       setTimeLeft({
         days: Math.floor(diff / 86400000),
         hours: Math.floor((diff % 86400000) / 3600000),
@@ -25,6 +31,16 @@ export default function CountdownTimer({ targetDate }: Props) {
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, [targetDate]);
+
+  if (ended) {
+    return (
+      <div className="mb-10 text-center">
+        <span className="inline-block border border-[#f97316]/40 px-4 py-2 font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#f97316] uppercase">
+          LIVE DAY / TODAY
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div className="mb-12 flex justify-center gap-6 text-center">

@@ -1,0 +1,26 @@
+# =========================================================
+# Cloudflare Pages _redirects (The Tonbo Bunch LP)
+# 302（一時リダイレクト）でブラウザキャッシュによるGA4計測漏れを防止
+# UTM統一命名規則（docs/utm-redirect-spec.md 準拠）:
+#   - すべて小文字 snake_case（[a-z0-9_]）
+#   - SNS常設導線（/ig, /tiktok, /x, /yt）: utm_medium=social（GA4 Organic Social 自動分類）
+#   - オフラインQR（/qr/*）: utm_medium=offline
+#   - 現行ローンチ〜1年目初期サイクル統一キャンペーン: utm_campaign=launch_2026
+#   - 設置箇所の識別: utm_content（bio / description / flyer_qr 等）
+# ※2年目以降に独自ドメインを追加しても旧 *.pages.dev URL は維持可能
+# =========================================================
+
+# 既存SNSプロフィール・概要欄用 短縮導線（4媒体統一）
+/ig         /?utm_source=instagram&utm_medium=social&utm_campaign=launch_2026&utm_content=bio           302
+/tiktok     /?utm_source=tiktok&utm_medium=social&utm_campaign=launch_2026&utm_content=bio              302
+/x          /?utm_source=x&utm_medium=social&utm_campaign=launch_2026&utm_content=bio                   302
+/yt         /?utm_source=youtube&utm_medium=social&utm_campaign=launch_2026&utm_content=description     302
+
+# オフライン施策（チラシ・ポスター・会場掲示・当日配布カード）
+/qr/flyer   /?utm_source=flyer&utm_medium=offline&utm_campaign=launch_2026&utm_content=flyer_qr         302
+/qr/poster  /?utm_source=poster&utm_medium=offline&utm_campaign=launch_2026&utm_content=poster_qr       302
+/qr/venue   /?utm_source=club_voice&utm_medium=offline&utm_campaign=launch_2026&utm_content=venue_qr    302
+/qr/card    /?utm_source=handout_card&utm_medium=offline&utm_campaign=launch_2026&utm_content=card_qr   302
+
+# リピーター・LINE先行予約用導線
+/line       /?utm_source=line&utm_medium=message&utm_campaign=launch_2026&utm_content=rich_menu         302

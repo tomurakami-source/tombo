@@ -2,57 +2,146 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 
+export const DEFAULT_VENUE_NAME = "新大久保 CLUB Voice";
+export const DEFAULT_VENUE_ADDRESS = "東京都新宿区百人町1-10-7 一番街ビル B1F";
+export const DEFAULT_DRINK_FEE = 600;
+
+export type LiveStatus = "upcoming" | "soldout" | "past";
+
 export type LivePost = {
   slug: string;
   date: string;
   label: string;
+  title?: string;
   venue: string;
-  address?: string;
+  address: string;
+  access?: string;
+  lineup?: string[];
   openTime?: string;
   startTime?: string | null;
-  price?: number;
+  price: number;
+  drinkFee: number | null;
+  pairPrice?: number;
   discount?: number;
+  ticketUrl?: string;
+  pairTicketUrl?: string;
+  enableReserveForm?: boolean;
+  lineUrl?: string;
+  status: LiveStatus;
+  isPast: boolean;
   photos: string[];
   content: string;
 };
 
 const LIVES_DIR = path.join(process.cwd(), "content/lives");
 
+function getTodayJstYmd(): string {
+  const now = new Date();
+  const jst = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  return jst.toISOString().slice(0, 10);
+}
+
+function normalizeStatus(rawStatus: unknown, dateStr: string): { status: LiveStatus; isPast: boolean } {
+  const today = getTodayJstYmd();
+  const isValidYmd = /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
+  const dateIsPast = isValidYmd ? dateStr < today : false;
+
+  if (rawStatus === "past") {
+    return { status: "past", isPast: true };
+  }
+  if (rawStatus === "soldout") {
+    return { status: "soldout", isPast: dateIsPast };
+  }
+  if (rawStatus === "upcoming") {
+    return { status: dateIsPast ? "past" : "upcoming", isPast: dateIsPast };
+  }
+  return { status: dateIsPast ? "past" : "upcoming", isPast: dateIsPast };
+}
+
+function normalizeDateString(rawDate: unknown, fallbackSlug: string): string {
+  if (rawDate instanceof Date && !Number.isNaN(rawDate.getTime())) {
+    const jst = new Date(rawDate.getTime() + 9 * 60 * 60 * 1000);
+    return jst.toISOString().slice(0, 10);
+  }
+  if (typeof rawDate === "string" && rawDate.trim()) {
+    return rawDate.trim();
+  }
+  return fallbackSlug;
+}
+
 function loadAllLives(): LivePost[] {
   if (!fs.existsSync(LIVES_DIR)) return [];
 
   return fs
     .readdirSync(LIVES_DIR)
-    .filter((f) => f.endsWith(".md"))
+    .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
     .map((filename) => {
       const slug = filename.replace(/\.md$/, "");
       const raw = fs.readFileSync(path.join(LIVES_DIR, filename), "utf-8");
       const { data, content } = matter(raw);
+      const dateStr = normalizeDateString(data.date, slug);
+      const { status, isPast } = normalizeStatus(data.status, dateStr);
+      const venue = String(data.venue ?? DEFAULT_VENUE_NAME);
+      const rawAddress = typeof data.address === "string" && data.address.trim() ? data.address.trim() : "";
+      const address = rawAddress || DEFAULT_VENUE_ADDRESS;
+
+      const hasExplicitNullDrink = data.drinkFee === null;
+      const resolvedDrinkFee =
+        typeof data.drinkFee === "number"
+          ? data.drinkFee
+          : hasExplicitNullDrink || !venue.includes("CLUB Voice")
+            ? null
+            : DEFAULT_DRINK_FEE;
+
       return {
         slug,
-        date: data.date ?? slug,
-        label: data.label ?? slug,
-        venue: data.venue ?? "",
-        address: data.address,
-        openTime: data.openTime,
-        startTime: data.startTime,
-        price: data.price,
-        discount: data.discount,
-        photos: data.photos ?? [],
+        date: dateStr,
+        label: String(data.label ?? slug),
+        title: typeof data.title === "string" && data.title.trim() ? data.title.trim() : undefined,
+        venue,
+        address,
+        access: typeof data.access === "string" && data.access.trim() ? data.access.trim() : undefined,
+        lineup: Array.isArray(data.lineup) ? data.lineup.map((v: unknown) => String(v)).filter(Boolean) : undefined,
+        openTime: data.openTime ? String(data.openTime) : undefined,
+        startTime: data.startTime ? String(data.startTime) : null,
+        price: typeof data.price === "number" ? data.price : 3000,
+        drinkFee: resolvedDrinkFee,
+        pairPrice: typeof data.pairPrice === "number" ? data.pairPrice : undefined,
+        discount: typeof data.discount === "number" ? data.discount : undefined,
+        ticketUrl: typeof data.ticketUrl === "string" && data.ticketUrl.trim() ? data.ticketUrl.trim() : undefined,
+        pairTicketUrl:
+          typeof data.pairTicketUrl === "string" && data.pairTicketUrl.trim()
+            ? data.pairTicketUrl.trim()
+            : undefined,
+        enableReserveForm: data.enableReserveForm === true,
+        lineUrl: typeof data.lineUrl === "string" && data.lineUrl.trim() ? data.lineUrl.trim() : undefined,
+        status,
+        isPast,
+        photos: Array.isArray(data.photos) ? data.photos : [],
         content: content.trim(),
       };
     })
     .sort((a, b) => (a.date > b.date ? -1 : 1));
 }
 
-export function getCurrentLive(): LivePost | null {
-  const lives = loadAllLives();
-  return lives.length > 0 ? lives[0] : null;
+/** これから開催される直近のライブ（存在しない場合は null） */
+export function getUpcomingLive(): LivePost | null {
+  const upcoming = loadAllLives()
+    .filter((l) => !l.isPast)
+    .sort((a, b) => (a.date < b.date ? -1 : 1));
+  return upcoming.length > 0 ? upcoming[0] : null;
 }
 
+/** 後方互換：今後の直近ライブを優先し、なければ null を返す */
+export function getCurrentLive(): LivePost | null {
+  return getUpcomingLive();
+}
+
+/** アーカイブ一覧（表示中の直近ライブを除外し重複を防ぐ） */
 export function getArchivedLives(): LivePost[] {
+  const current = getUpcomingLive();
   const lives = loadAllLives();
-  return lives.slice(1);
+  return current ? lives.filter((l) => l.slug !== current.slug) : lives;
 }
 
 export function getAllLives(): LivePost[] {

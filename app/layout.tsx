@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Noto_Serif_JP, Inter } from "next/font/google";
 import Script from "next/script";
+import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "";
+const SITE_URL = getSiteUrl();
 
 const notoSerifJP = Noto_Serif_JP({
   subsets: ["latin"],
@@ -19,19 +21,28 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tombo-bunch.m-boogie.com"),
+  metadataBase: new URL(SITE_URL),
   verification: {
     google: "PHtYTI81QewHHjX8zhH5CXXGqW4cDNqapAGuK76oK3U",
   },
   title: "The Tonbo Bunch | Neo-Heisei Soul Rock",
   description:
     "平成の熱狂を、令和のビートで。新しいロックンロールの夜明け。ザ・トンボバンチ公式ライブ予約ページ。",
-  keywords: ["ザ・トンボバンチ", "The Tonbo Bunch", "ロックバンド", "ライブ", "Neo-Heisei Soul Rock"],
+  keywords: [
+    "ザ・トンボバンチ",
+    "The Tonbo Bunch",
+    "the tombo bunch",
+    "トンボバンチ",
+    "ロックバンド",
+    "新大久保 CLUB Voice",
+    "ライブ",
+    "Neo-Heisei Soul Rock",
+  ],
   openGraph: {
     title: "The Tonbo Bunch | Neo-Heisei Soul Rock",
     description: "平成の熱狂を、令和のビートで。新しいロックンロールの夜明け。",
     type: "website",
-    url: "https://tombo-bunch.m-boogie.com",
+    url: SITE_URL,
     locale: "ja_JP",
   },
   twitter: {
@@ -51,7 +62,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://tombo-bunch.m-boogie.com",
+    canonical: SITE_URL,
   },
   icons: {
     icon: [
@@ -83,12 +94,17 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "MusicGroup",
               name: "The Tonbo Bunch",
-              alternateName: "ザ・トンボバンチ",
-              url: "https://tombo-bunch.m-boogie.com",
+              alternateName: ["ザ・トンボバンチ", "the tombo bunch", "トンボバンチ"],
+              url: SITE_URL,
               genre: "Rock",
               description: "平成の熱狂を、令和のビートで。新しいロックンロールの夜明け。",
               sameAs: [
-                "https://twitter.com/search?q=The+Tonbo+Bunch",
+                "https://twitter.com/the_tonbo_bunch",
+                "https://www.tiktok.com/@thetonbobunch",
+                "https://www.instagram.com/the_tonbo_bunch/",
+                "https://youtu.be/kQqYu2FCxfo",
+                "https://open.spotify.com/artist/5s4BP2W6yy8n4ZlzB5Cqkt",
+                "https://music.apple.com/jp/artist/1632351865",
               ],
             }),
           }}

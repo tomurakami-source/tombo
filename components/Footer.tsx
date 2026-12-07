@@ -1,12 +1,14 @@
+import LegalModal from "./LegalModal";
+
 export default function Footer() {
   return (
-    <footer className="relative border-t border-[#f97316]/20 bg-[#020617] px-4 py-12">
+    <footer className="relative border-t border-[#f97316]/20 bg-[#020617] px-4 py-12 pb-24 md:pb-12">
       <div className="mx-auto max-w-4xl text-center">
         <p className="font-[var(--font-sans-mod)] text-xs tracking-[0.4em] text-[#f97316] uppercase">
           The Tonbo Bunch
         </p>
         <p className="mt-2 font-[var(--font-serif-ja)] text-xs text-[#a89880]">
-          Neo-Heisei Soul Rock
+          Neo-Heisei Soul Rock ／ Main Venue: 新大久保 CLUB Voice
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-6">
           <a
@@ -50,6 +52,9 @@ export default function Footer() {
             Spotify
           </a>
         </div>
+
+        <LegalModal />
+
         <p className="mt-8 text-xs text-[#a89880]/40">
           &copy; {new Date().getFullYear()} The Tonbo Bunch. All rights reserved.
         </p>

@@ -8,39 +8,59 @@
  *    → 「プロジェクトの設定」→「スクリプトのプロパティ」で追加
  * 4. 「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」
  *    → 実行ユーザー「自分」、アクセス「全員」で公開
- * 5. 発行されたURLを .env.local の GAS_WEBHOOK_URL に設定
+ * 5. 発行されたURLを .env.local / Vercel の GAS_WEBHOOK_URL に設定
  */
 
-// LINE Messaging API でボーカル個人に通知する場合
-// （LINE公式アカウントのチャネルアクセストークンを使用）
 const LINE_CHANNEL_ACCESS_TOKEN = PropertiesService.getScriptProperties().getProperty("LINE_CHANNEL_ACCESS_TOKEN");
-const LINE_USER_ID = PropertiesService.getScriptProperties().getProperty("LINE_USER_ID"); // 通知先（ボーカル）のLINEユーザーID
+const LINE_USER_ID = PropertiesService.getScriptProperties().getProperty("LINE_USER_ID");
 
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
-    const { name, count, date, venue, submittedAt } = data;
+    const name = data.name || "";
+    const email = data.email || "";
+    const count = data.count || 1;
+    const ticketType = data.ticketType === "pair" ? "ペア割" : "通常";
+    const date = data.date || data.liveLabel || "";
+    const venue = data.venue || data.liveVenue || "";
+    const grandTotal = data.grandTotal ? `¥${Number(data.grandTotal).toLocaleString()}` : "";
+    const source = data.source || "";
+    const referrer = data.referrer || "";
+    const submittedAt = data.submittedAt || "";
 
-    const message = [
+    const lines = [
       "🎸 新規予約が届きました！",
       "",
       `👤 名前: ${name}`,
-      `🎫 枚数: ${count}枚`,
+      `🎫 券種・人数: ${ticketType} / ${count}名`,
+      grandTotal ? `💴 当日総額(1D込): ${grandTotal}` : "",
       `📅 日時: ${date}`,
       `📍 会場: ${venue}`,
+      source ? `📣 経路: ${source}` : "",
+      referrer ? `🤝 紹介者: ${referrer}` : "",
       `🕐 受付時刻: ${submittedAt}`,
-    ].join("\n");
+    ].filter(Boolean);
 
-    // LINEに通知
-    sendLineMessage(message);
-
-    // スプレッドシートに記録（任意）
-    logToSheet(data);
+    sendLineMessage(lines.join("\n"));
+    logToSheet({
+      submittedAt,
+      name,
+      email,
+      ticketType,
+      count,
+      grandTotal: data.grandTotal || "",
+      date,
+      venue,
+      source,
+      referrer,
+      utmSource: data.utmSource || "",
+      utmMedium: data.utmMedium || "",
+      utmCampaign: data.utmCampaign || "",
+    });
 
     return ContentService
       .createTextOutput(JSON.stringify({ status: "ok" }))
       .setMimeType(ContentService.MimeType.JSON);
-
   } catch (err) {
     return ContentService
       .createTextOutput(JSON.stringify({ status: "error", message: String(err) }))
@@ -64,25 +84,45 @@ function sendLineMessage(text) {
   });
 }
 
-function logToSheet(data) {
+function logToSheet(row) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet()?.getActiveSheet();
   if (!sheet) return;
 
-  // ヘッダーが未設定なら追加
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["受付時刻", "お名前", "枚数", "日時", "会場"]);
+    sheet.appendRow([
+      "受付時刻",
+      "お名前",
+      "メール",
+      "券種",
+      "人数",
+      "当日総額(1D込)",
+      "日時",
+      "会場",
+      "経路",
+      "紹介者",
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+    ]);
   }
 
   sheet.appendRow([
-    data.submittedAt,
-    data.name,
-    data.count,
-    data.date,
-    data.venue,
+    row.submittedAt,
+    row.name,
+    row.email,
+    row.ticketType,
+    row.count,
+    row.grandTotal,
+    row.date,
+    row.venue,
+    row.source,
+    row.referrer,
+    row.utmSource,
+    row.utmMedium,
+    row.utmCampaign,
   ]);
 }
 
-// CORSプリフライト対応
 function doGet() {
   return ContentService
     .createTextOutput(JSON.stringify({ status: "ok" }))

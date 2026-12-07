@@ -1,9 +1,11 @@
 # The Tonbo Bunch サイト — Claude向けコンテキスト
 
 ## サイト情報
-- URL: https://tombo-bunch.m-boogie.com/
+- ホスティング基本方針：**Cloudflare Pages（無料・商用可）＋ 初期は無料 `*.pages.dev`（固定費0円）**（独自ドメインは2年目以降順調時に同一プロジェクトへ追加検討・旧URL維持）
+- 旧URL: https://tombo-bunch.m-boogie.com/（※解約済み。公開URLは `NEXT_PUBLIC_SITE_URL` で管理）
 - GitHub: https://github.com/tomurakami-source/tombo.git（mainブランチ）
-- Vercel: 自動デプロイ設定済み
+- ビルド設定（Cloudflare Pages）：Build command `npm run build` ／ Output directory `out`（`output: "export"` 静的出力）
+- 予約基本方針：**TIGET一本化**（frontmatter `ticketUrl` 設定時はTIGETのみ表示・GAS保守不要。移行期のみ `enableReserveForm: true` ＋ `functions/api/reserve.ts` で補助併用可）
 
 ## バンド情報
 - バンド名: The Tonbo Bunch（ザ・トンボバンチ）
@@ -25,14 +27,20 @@
 
 ```markdown
 ---
-date: "2026-08-XX"
-label: "2026年8月XX日（日）"
+date: "2026-12-XX"
+label: "2026年12月XX日（日）"
 venue: "新大久保 CLUB Voice"
-address: "東京都新宿区百人町1-5-1 メトロビルB1"
+address: "東京都新宿区百人町1-10-7 一番街ビル B1F"
 openTime: "OPEN 17:00"
 startTime: "START 17:30"
-price: 3000
-discount: 500
+price: 3500
+drinkFee: 600
+pairPrice: 6000
+# ticketUrl: "https://tiget.net/events/XXXXXX"   # 設定時はTIGET事前決済（手数料0円・主催者負担）へ一本化
+# pairTicketUrl: "https://tiget.net/events/XXXXXX"
+# enableReserveForm: false                       # 移行期に補助取り置きフォームを出す場合のみ true
+# discount: 500                                  # LINE登録者限定クーポン（任意・通常券のみ）
+# status: "upcoming"                             # 省略時は date と当日(JST)比較で自動判定
 photos: []
 ---
 ライブの詳細・インタビューなど（アーカイブに表示される）
@@ -76,9 +84,11 @@ photos: []
 | `app/sitemap.ts` | サイトマップ自動生成 |
 | `public/robots.txt` | クローラー設定 |
 
-## 環境変数（Vercelに設定済み）
-- `NEXT_PUBLIC_GA_ID` = G-23KSLBN2KX
-- `GAS_WEBHOOK_URL` = GASのWebhook URL
+## 環境変数（Cloudflare Pages 公開時の必須設定）
+- `NEXT_PUBLIC_SITE_URL` = `https://<project>.pages.dev`（※**未設定だと `canonical` / `og:url` / `sitemap.xml` が `http://localhost:3000` にフォールバックするため、Pages初回デプロイでURL確定後に必ず設定して再デプロイ＋`public/robots.txt`の`Sitemap:`行を有効化すること**）
+- `NEXT_PUBLIC_GA_ID` = `G-23KSLBN2KX`
+- `NEXT_PUBLIC_LINE_URL` = 公式LINE友だち追加URL（準備完了後）
+- `GAS_WEBHOOK_URL` = GASのWebhook URL（※移行期に `enableReserveForm: true` で補助取り置きを使う場合のみ設定。TIGET一本化後は不要）
 
 ---
 
