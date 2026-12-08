@@ -36,7 +36,10 @@ const SHEET_HEADERS = [
 
 /** スプレッドシート数式インジェクション対策（CSV/Formula Injection 防御） */
 function safeCell(val, maxLen) {
-  const s = String(val === undefined || val === null ? "" : val).trim().slice(0, maxLen || 200);
+  const s = String(val === undefined || val === null ? "" : val)
+    .replace(/[\r\n]+/g, " ")
+    .trim()
+    .slice(0, maxLen || 200);
   if (/^[=+\-@\t\r]/.test(s)) {
     return "'" + s;
   }
@@ -116,8 +119,21 @@ function doPost(e) {
       utmCampaign,
     };
 
+    // Bot連打・二重クリック対策（同一メアド×公演は60秒以内の重複登録をスキップ＆1時間あたり通知上限30件）
+    const cache = CacheService.getScriptCache();
+    const dedupKey = "dup_" + Utilities.base64EncodeWebSafe(email + "|" + date).slice(0, 60);
+    if (cache.get(dedupKey)) {
+      return jsonOut({ status: "ok" });
+    }
+    cache.put(dedupKey, "1", 60);
+
     logToSheet(row);
-    sendNotificationEmail(row);
+
+    const hrCount = Number(cache.get("mail_hr_count") || "0");
+    if (hrCount < 30) {
+      sendNotificationEmail(row);
+      cache.put("mail_hr_count", String(hrCount + 1), 3600);
+    }
 
     return jsonOut({ status: "ok" });
   } catch (err) {
