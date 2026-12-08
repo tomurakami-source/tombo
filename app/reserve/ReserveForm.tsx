@@ -48,21 +48,25 @@ type ReservePayload = {
   source: string;
   referrer: string;
   useLineCoupon: boolean;
+  optInNews: boolean;
   utmSource: string;
   utmMedium: string;
   utmCampaign: string;
   submittedAt: string;
 };
 
-async function notifyReservation(payload: ReservePayload) {
+async function notifyReservation(payload: ReservePayload): Promise<boolean> {
   try {
-    await fetch("/api/reserve", {
+    const res = await fetch("/api/reserve", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+    if (!res.ok) return false;
+    const data = (await res.json().catch(() => null)) as { status?: string } | null;
+    return data?.status === "ok";
   } catch {
-    // 通知失敗は予約フローを止めない
+    return false;
   }
 }
 
@@ -87,7 +91,9 @@ export default function ReserveForm({
   const [source, setSource] = useState("");
   const [referrer, setReferrer] = useState("");
   const [useLineCoupon, setUseLineCoupon] = useState(false);
+  const [optInNews, setOptInNews] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [nameError, setNameError] = useState("");
   const [emailError, setEmailError] = useState("");
 
@@ -142,6 +148,7 @@ export default function ReserveForm({
   async function handleSubmitReservation() {
     if (submitting) return;
     setSubmitting(true);
+    setSubmitError("");
 
     const attr = captureAttribution();
     const payload: ReservePayload = {
@@ -160,13 +167,23 @@ export default function ReserveForm({
       source: source || "未選択",
       referrer: referrer.trim(),
       useLineCoupon: couponDeduction > 0,
+      optInNews,
       utmSource: attr.utm_source || "",
       utmMedium: attr.utm_medium || "",
       utmCampaign: attr.utm_campaign || "",
       submittedAt: new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" }),
     };
 
-    await notifyReservation(payload);
+    const ok = await notifyReservation(payload);
+    setSubmitting(false);
+
+    if (!ok) {
+      setSubmitError(
+        "予約の送信に失敗しました。恐れ入りますが少し時間をおいて再度お試しいただくか、公式X（@the_tonbo_bunch）のDMよりご連絡ください。"
+      );
+      return;
+    }
+
     trackEvent("submit_reservation", {
       live_slug: liveSlug,
       ticket_type: ticketType,
@@ -174,7 +191,6 @@ export default function ReserveForm({
       grand_total: grandTotal,
       has_referrer: Boolean(referrer.trim()),
     });
-    setSubmitting(false);
     setStep("complete");
   }
 
@@ -273,7 +289,7 @@ export default function ReserveForm({
 
         {/* 予約完了後の友達紹介ループ */}
         <div className="mb-8">
-          <ShareInvite campaign={liveSlug} liveLabel={liveLabel} compact />
+          <ShareInvite campaign={liveSlug} liveLabel={liveLabel} liveVenue={liveVenue} compact />
         </div>
 
         <div className="mt-8 text-center">
@@ -337,6 +353,10 @@ export default function ReserveForm({
               },
               ...(source ? [{ label: "知ったきっかけ", value: source }] : []),
               ...(referrer.trim() ? [{ label: "紹介者", value: referrer.trim() }] : []),
+              {
+                label: "次回先行案内",
+                value: optInNews ? "希望する（月1回以下・無料）" : "希望しない",
+              },
             ].map(({ label, value }) => (
               <div key={label} className="flex gap-4 text-sm">
                 <dt className="w-32 shrink-0 text-[#f97316]">{label}</dt>
@@ -344,6 +364,15 @@ export default function ReserveForm({
               </div>
             ))}
           </dl>
+
+          {submitError && (
+            <p
+              className="mb-6 border border-red-400/40 bg-red-950/40 p-4 font-[var(--font-serif-ja)] text-xs leading-relaxed text-red-300"
+              role="alert"
+            >
+              {submitError}
+            </p>
+          )}
 
           <div className="flex flex-col gap-3 sm:flex-row">
             <button
@@ -594,6 +623,23 @@ export default function ReserveForm({
           </label>
         )}
 
+        {/* 次回ライブ・初ワンマン先行案内メール（任意オプトイン・デフォルトOFF） */}
+        <label className="mb-7 flex cursor-pointer items-start gap-3 border border-[#f97316]/25 bg-[#020617] p-4 text-xs text-[#f5f0e8]">
+          <input
+            type="checkbox"
+            checked={optInNews}
+            onChange={(e) => setOptInNews(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[#f97316]"
+          />
+          <span className="font-[var(--font-serif-ja)] leading-relaxed text-[#a89880]">
+            <strong className="text-[#f5f0e8]">
+              今後のライブ・初ワンマン先行お知らせメールを受け取る（任意）
+            </strong>
+            <br />
+            月1回以下・無料。解除は届いたメールへの返信1通でいつでも可能です。
+          </span>
+        </label>
+
         {/* Price Summary（1D 600円込みの総額明記） */}
         <div className="mb-8 border border-[#f97316]/25 bg-[#020617] p-5">
           <div className="flex justify-between text-sm text-[#a89880]">
@@ -712,7 +758,7 @@ export default function ReserveForm({
           <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-loose text-[#a89880]">
             本公演のチケット販売ページ（TIGET）を準備中です。
             <br />
-            発売開始のお知らせ・先行予約案内は公式LINEおよび公式SNSにていち早くお届けします。
+            発売開始のお知らせ・先行予約案内はお知らせメールおよび公式SNSにていち早くお届けします。
           </p>
         </div>
       ) : null}
@@ -751,19 +797,27 @@ export default function ReserveForm({
         </div>
       ) : (
         <div className="border border-[#f97316]/20 bg-[#0a0f1e] p-5 text-center">
-          <p className="font-[var(--font-serif-ja)] text-xs text-[#a89880]">
-            発売開始や最新情報は公式SNS（X・Instagram・TikTok）でも随時ご案内しています。
+          <p className="font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]">
+            次回ライブ・初ワンマンの先行案内はお知らせメール（無料・月1通以下）および公式SNSでお届けしています。
           </p>
-          <Link
-            href="/#sns"
-            className="mt-3 inline-block border border-[#f97316]/40 px-5 py-2 font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#f97316] transition-colors hover:bg-[#f97316] hover:text-[#020617]"
-          >
-            公式SNS一覧を見る →
-          </Link>
+          <div className="mt-3 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/#notify"
+              className="inline-block border border-[#f97316] bg-[#f97316]/15 px-5 py-2 font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.12em] text-[#f97316] transition-colors hover:bg-[#f97316] hover:text-[#020617]"
+            >
+              お知らせメールに登録 →
+            </Link>
+            <Link
+              href="/#sns"
+              className="inline-block border border-[#f97316]/40 px-5 py-2 font-[var(--font-sans-mod)] text-xs tracking-[0.12em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+            >
+              公式SNS一覧 →
+            </Link>
+          </div>
         </div>
       )}
 
-      <ShareInvite campaign={liveSlug} liveLabel={liveLabel} compact />
+      <ShareInvite campaign={liveSlug} liveLabel={liveLabel} liveVenue={liveVenue} compact />
     </div>
   );
 }

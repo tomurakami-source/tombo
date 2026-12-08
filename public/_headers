@@ -10,3 +10,7 @@
 /opengraph-image
   Content-Type: image/png
   Cache-Control: public, max-age=86400
+
+# 35秒試聴用プレビュー音源キャッシュ設定
+/audio/*
+  Cache-Control: public, max-age=86400

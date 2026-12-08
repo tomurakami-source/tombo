@@ -1,8 +1,20 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { trackEvent } from "@/lib/analytics";
 
-export default function Hero() {
+type UpcomingLiveSummary = {
+  title?: string;
+  label: string;
+  venue: string;
+};
+
+type Props = {
+  upcomingLive?: UpcomingLiveSummary | null;
+};
+
+export default function Hero({ upcomingLive }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -29,7 +41,7 @@ export default function Hero() {
 
       {/* Dark overlay for text readability */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#020617]/50 via-transparent to-[#020617]/70"
+        className="absolute inset-0 bg-gradient-to-b from-[#020617]/55 via-[#020617]/20 to-[#020617]/75"
         aria-hidden="true"
       />
 
@@ -54,7 +66,7 @@ export default function Hero() {
 
         {/* Band name */}
         <h1
-          className="glitch-text mb-6 font-[var(--font-sans-mod)] text-5xl font-black tracking-tight text-[#f5f0e8] md:text-7xl lg:text-8xl fade-in-up"
+          className="glitch-text mb-5 font-[var(--font-sans-mod)] text-5xl font-black tracking-tight text-[#f5f0e8] md:text-7xl lg:text-8xl fade-in-up"
           data-text="The Tonbo Bunch"
           style={{ animationDelay: "0.4s", opacity: 0 }}
         >
@@ -63,26 +75,57 @@ export default function Hero() {
 
         {/* Tagline */}
         <p
-          className="mb-2 font-[var(--font-serif-ja)] text-lg text-[#f5f0e8]/80 md:text-2xl fade-in-up"
+          className="mb-1.5 font-[var(--font-serif-ja)] text-lg text-[#f5f0e8]/85 md:text-2xl fade-in-up"
           style={{ animationDelay: "0.6s", opacity: 0 }}
         >
           平成の熱狂を、令和のビートで。
         </p>
         <p
-          className="mb-10 font-[var(--font-serif-ja)] text-base text-[#a89880] md:text-xl fade-in-up"
+          className="mb-6 font-[var(--font-serif-ja)] text-sm text-[#a89880] md:text-lg fade-in-up"
           style={{ animationDelay: "0.7s", opacity: 0 }}
         >
           新しいロックンロールの夜明け。
         </p>
 
-        {/* CTA */}
-        <a
-          href="/reserve"
-          className="btn-reserve fade-in-up inline-block rounded-none border-2 border-[#f97316] bg-[#f97316] px-10 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.2em] text-[#020617] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316]"
+        {/* Upcoming Live Pill */}
+        {upcomingLive && (
+          <a
+            href="#live"
+            onClick={() => trackEvent("click_hero_live_badge")}
+            className="fade-in-up mb-7 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border border-[#f97316]/60 bg-[#020617]/80 px-4 py-2 text-xs text-[#f5f0e8] backdrop-blur-sm transition-colors hover:border-[#f97316] hover:bg-[#f97316]/15"
+            style={{ animationDelay: "0.8s", opacity: 0 }}
+          >
+            <span className="font-[var(--font-sans-mod)] font-black tracking-[0.15em] text-[#f97316]">
+              NEXT LIVE
+            </span>
+            <span className="font-[var(--font-serif-ja)] font-bold">
+              {upcomingLive.label}
+            </span>
+            <span className="text-[#a89880]">｜</span>
+            <span className="font-[var(--font-serif-ja)]">{upcomingLive.venue}</span>
+          </a>
+        )}
+
+        {/* Dual CTA: Reserve + Instant 35s Preview */}
+        <div
+          className="fade-in-up flex w-full max-w-md flex-col items-center justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row"
           style={{ animationDelay: "0.9s", opacity: 0 }}
         >
-          ライブを予約する
-        </a>
+          <Link
+            href="/reserve"
+            onClick={() => trackEvent("click_hero_reserve")}
+            className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.18em] text-[#020617] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
+          >
+            ライブを予約する
+          </Link>
+          <a
+            href="#discography"
+            onClick={() => trackEvent("click_hero_preview")}
+            className="inline-block w-full rounded-none border border-[#f5f0e8]/50 bg-[#020617]/70 px-7 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.15em] text-[#f5f0e8] backdrop-blur-sm transition-all duration-300 hover:border-[#f97316] hover:text-[#f97316] sm:w-auto"
+          >
+            新曲を35秒試聴する ↓
+          </a>
+        </div>
       </div>
 
       {/* Scroll indicator */}

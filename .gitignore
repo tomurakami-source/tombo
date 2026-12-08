@@ -26,8 +26,9 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 
-# Vercel
+# Vercel / Cloudflare
 .vercel
+.wrangler/
 
 # Editor
 .idea/

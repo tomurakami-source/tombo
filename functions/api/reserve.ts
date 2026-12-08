@@ -1,9 +1,9 @@
 /**
  * 移行期・補助取り置き用 Cloudflare Pages Function（無料枠）
- * セキュリティ対策（DEC-051）：
- *  1. 同一オリジン（Origin/Referer）チェック
- *  2. 入力バリデーション＆文字数上限（異常・過剰ペイロード遮断）
- *  3. サーバー間共有シークレット（GAS_WEBHOOK_SECRET）を付与してGASへ転送
+ * セキュリティ対策（DEC-051 / DEC-059）：
+ *  1. 同一オリジン厳格検証（Origin 必須、欠落時は Referer のオリジン一致のみ許可／双方欠落は 403）
+ *  2. 4KB ペイロード上限・入力バリデーション・文字数上限
+ *  3. サーバー間共有シークレット（GAS_WEBHOOK_SECRET）付与＆Fail-Closed（未設定=503 / 上流失敗=502）
  */
 type PagesContext = {
   request: Request;
@@ -18,12 +18,24 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:3000",
 ]);
 
+function matchesAllowedOrigin(origin: string): boolean {
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return /^https:\/\/[a-z0-9-]+\.the-tonbo-bunch\.pages\.dev$/i.test(origin);
+}
+
 function isAllowedOrigin(request: Request): boolean {
   const origin = request.headers.get("Origin");
-  if (!origin) return true; // 同一オリジン一部クライアント・サーバ疎通を許容（最終認証はGAS側シークレットで強制）
-  if (ALLOWED_ORIGINS.has(origin)) return true;
-  // Cloudflare Pages プレビューURL（*.the-tonbo-bunch.pages.dev）のみ許可
-  return /^https:\/\/[a-z0-9-]+\.the-tonbo-bunch\.pages\.dev$/i.test(origin);
+  if (origin) return matchesAllowedOrigin(origin);
+
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try {
+      return matchesAllowedOrigin(new URL(referer).origin);
+    } catch {
+      return false;
+    }
+  }
+  return false;
 }
 
 function clampStr(val: unknown, maxLen: number): string {
@@ -43,7 +55,7 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
 
   try {
     const rawText = await context.request.text();
-    if (rawText.length > 4096) {
+    if (!rawText || rawText.length > 4096) {
       return new Response(JSON.stringify({ status: "invalid" }), {
         status: 400,
         headers: jsonHeaders,
@@ -69,6 +81,15 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
       });
     }
 
+    const gasUrl = context.env.GAS_WEBHOOK_URL;
+    const gasSecret = context.env.GAS_WEBHOOK_SECRET;
+    if (!gasUrl || !gasSecret) {
+      return new Response(JSON.stringify({ status: "unavailable" }), {
+        status: 503,
+        headers: jsonHeaders,
+      });
+    }
+
     const sanitizedPayload = {
       name,
       email,
@@ -90,20 +111,32 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
       venue: clampStr(body.venue || body.liveVenue, 120),
       source: clampStr(body.source, 80),
       referrer: clampStr(body.referrer, 64),
+      optInNews: body.optInNews === true,
       utmSource: clampStr(body.utmSource, 64),
       utmMedium: clampStr(body.utmMedium, 64),
       utmCampaign: clampStr(body.utmCampaign, 64),
       submittedAt: clampStr(body.submittedAt, 40),
-      // GAS側 Fail-Closed 認証用トークン（クライアントからは絶対に見えない環境変数）
-      token: context.env.GAS_WEBHOOK_SECRET || "",
+      token: gasSecret,
     };
 
-    const gasUrl = context.env.GAS_WEBHOOK_URL;
-    if (gasUrl) {
-      await fetch(gasUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(sanitizedPayload),
+    const gasRes = await fetch(gasUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sanitizedPayload),
+    });
+
+    if (!gasRes.ok) {
+      return new Response(JSON.stringify({ status: "error" }), {
+        status: 502,
+        headers: jsonHeaders,
+      });
+    }
+
+    const gasJson = (await gasRes.json().catch(() => null)) as { status?: string } | null;
+    if (!gasJson || gasJson.status !== "ok") {
+      return new Response(JSON.stringify({ status: "error" }), {
+        status: 502,
+        headers: jsonHeaders,
       });
     }
 

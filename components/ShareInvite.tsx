@@ -6,10 +6,18 @@ import { captureAttribution, trackEvent } from "@/lib/analytics";
 type Props = {
   campaign?: string;
   liveLabel?: string;
+  liveVenue?: string;
+  liveAccess?: string;
   compact?: boolean;
 };
 
-export default function ShareInvite({ campaign = "live_share", liveLabel, compact = false }: Props) {
+export default function ShareInvite({
+  campaign = "live_share",
+  liveLabel,
+  liveVenue = "新大久保 CLUB Voice",
+  liveAccess,
+  compact = false,
+}: Props) {
   const [referrer, setReferrer] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -33,9 +41,10 @@ export default function ShareInvite({ campaign = "live_share", liveLabel, compac
     }
 
     const shareUrl = `${origin}/?${params.toString()}`;
+    const accessHint = liveAccess ? `${liveAccess}で` : "駅から近くて";
     const inviteText = liveLabel
-      ? `今度 ${liveLabel} に新大久保CLUB Voiceでライブあるんだけど一緒に行かない？駅徒歩1〜2分で初めてでも入りやすいみたい！\n${shareUrl}`
-      : `知人の40代ロックバンド「The Tonbo Bunch」、新大久保CLUB Voiceでライブやってるんだけど今度一緒に行かない？\n${shareUrl}`;
+      ? `今度 ${liveLabel} に${liveVenue}でライブあるんだけど一緒に行かない？${accessHint}初めてでも入りやすいみたい！\n${shareUrl}`
+      : `知人の40代ロックバンド「The Tonbo Bunch」、東京でライブやってるんだけど今度一緒に行かない？\n${shareUrl}`;
 
     try {
       if (navigator.clipboard && window.isSecureContext) {

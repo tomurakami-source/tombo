@@ -1,3 +1,5 @@
+import EpPreviewPlayer from "./EpPreviewPlayer";
+
 const SPOTIFY_EMBED_URL =
   "https://open.spotify.com/embed/artist/5s4BP2W6yy8n4ZlzB5Cqkt?utm_source=generator&theme=0";
 
@@ -10,7 +12,7 @@ export default function Discography() {
   return (
     <section id="discography" className="relative bg-[#060b18] py-24 px-4">
       {/* Section header */}
-      <div className="mx-auto mb-16 max-w-4xl">
+      <div className="mx-auto mb-12 max-w-4xl">
         <div className="flex items-center gap-4">
           <div className="h-[1px] flex-1 bg-[#f97316]/30" />
           <span className="font-[var(--font-sans-mod)] text-xs tracking-[0.4em] text-[#f97316] uppercase">
@@ -19,11 +21,19 @@ export default function Discography() {
           <div className="h-[1px] flex-1 bg-[#f97316]/30" />
         </div>
         <h2 className="mt-8 font-[var(--font-serif-ja)] text-2xl font-bold text-[#f5f0e8] md:text-3xl">
-          発表作品
+          発表作品・最新試聴
         </h2>
       </div>
 
       <div className="mx-auto max-w-4xl">
+        {/* 2026 EP Instant 35-second Audio Preview Player */}
+        <EpPreviewPlayer />
+
+        {/* Streaming catalog label */}
+        <p className="mb-4 font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#a89880] uppercase">
+          STREAMING CATALOG ／ 配信中の楽曲
+        </p>
+
         {/* Spotify player */}
         <iframe
           src={SPOTIFY_EMBED_URL}

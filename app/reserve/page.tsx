@@ -69,7 +69,7 @@ export default function ReservePage() {
               現在、次回ライブの日程を調整中です
             </p>
             <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-loose text-[#a89880]">
-              新しい日程が決まり次第、トップページおよび公式LINE・SNSにて先行案内をお届けします。
+              新しい日程が決まり次第、トップページおよびお知らせメール・公式SNSにて先行案内をお届けします。
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               {lineUrl ? (
@@ -83,10 +83,10 @@ export default function ReservePage() {
                 </a>
               ) : (
                 <Link
-                  href="/#sns"
+                  href="/#notify"
                   className="inline-block border border-[#f97316] bg-[#f97316] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#020617] transition-all hover:bg-transparent hover:text-[#f97316]"
                 >
-                  公式SNSで次回告知をチェック →
+                  お知らせメールに登録する →
                 </Link>
               )}
               <Link

@@ -3,13 +3,13 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 
-// ★ 実際の歌詞に差し替えてください（5行 × 曲名）
+// 2026年作品『何度目かの始まり』正式歌詞より抜粋（作詞・作曲：カミジョウテツヤ）
 const LYRICS = [
-  { line: "夜を駆けろ、朝が来るまで。",           song: "夜行性の情熱" },
-  { line: "高く飛べ、この空の果てまで。",           song: "高く飛べ" },
-  { line: "錆びついた街で、俺たちは鳴り続ける。",   song: "夜行性の情熱" },
-  { line: "shake it, 揺らせ、魂ごと。",            song: "Shake" },
-  { line: "平成の熱狂を、今夜ここで取り戻せ。",     song: "高く飛べ" },
+  { line: "傷だらけでいいから凛と前を向け", song: "街のあかり" },
+  { line: "夜を超えてゆく 痛みも共に連れてゆく", song: "街のあかり" },
+  { line: "こんな騒がしい夜に 何かが起きないはずはない", song: "あの月を揺らせ" },
+  { line: "でもハートの形が歪んだなんて誰が決めたんだ", song: "シビれる恋の唄歌いながら行こうぜ" },
+  { line: "構わず行けばいいさ 胸が騒ぐ方へ", song: "シビれる恋の唄歌いながら行こうぜ" },
 ];
 
 export default function LyricsQuote() {

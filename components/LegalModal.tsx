@@ -117,27 +117,27 @@ export default function LegalModal() {
                 <div>
                   <h3 className="font-bold text-[#f97316]">1. 取得する情報</h3>
                   <p className="mt-1">
-                    ライブ予約フォーム、外部チケットサービス（TIGET等）、公式LINEを通じて、お名前、メールアドレス、予約内容、アンケート回答（知ったきっかけ・紹介者名等）、およびCookie等を用いたアクセス解析情報（Google Analytics 4）を取得する場合があります。
+                    ライブ予約フォーム、お知らせメール登録フォーム、外部チケットサービス（TIGET等）を通じて、お名前、メールアドレス、予約内容、アンケート回答（知ったきっかけ・紹介者名等）、およびCookie等を用いたアクセス解析情報（Google Analytics 4）を取得する場合があります。
                   </p>
                 </div>
                 <div>
                   <h3 className="font-bold text-[#f97316]">2. 利用目的</h3>
                   <ul className="mt-1 list-disc space-y-1 pl-5">
                     <li>ライブ当日の入場受付および開催変更・中止等の緊急連絡</li>
-                    <li>次回公演の先行予約案内・最新情報のお届け（LINE登録者・許諾者のみ）</li>
+                    <li>次回公演の先行予約案内・最新情報のお届け（配信登録・許諾者のみ、月1回以下）</li>
                     <li>集客経路の把握およびイベント体験向上のための統計分析</li>
                   </ul>
                 </div>
                 <div>
                   <h3 className="font-bold text-[#f97316]">3. 第三者提供の禁止</h3>
                   <p className="mt-1">
-                    法令に基づく場合を除き、ご本人の同意なく個人情報を第三者へ提供いたしません。予約通知・顧客管理にはGoogle Workspace、配信にはLINE公式アカウント、事前決済には外部チケットサービスを利用し、適切に管理します。
+                    法令に基づく場合を除き、ご本人の同意なく個人情報を第三者へ提供いたしません。予約通知・お知らせ配信の管理にはGoogle LLC のクラウドサービス（Google スプレッドシート／Apps Script 等）、事前決済には外部チケットサービスを利用し、適切に管理します。
                   </p>
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#f97316]">4. お問い合わせ</h3>
+                  <h3 className="font-bold text-[#f97316]">4. 配信解除・お問い合わせ</h3>
                   <p className="mt-1">
-                    個人情報の確認・削除および予約内容の変更は、予約確認メールへの返信または公式SNS（X: @the_tonbo_bunch）のDMよりご連絡ください。
+                    お知らせメールの配信解除、個人情報の確認・削除、および予約内容の変更は、届いたメールへの返信または公式SNS（X: @the_tonbo_bunch）のDMよりいつでもご連絡ください。
                   </p>
                 </div>
               </div>

@@ -13,28 +13,47 @@ const LINE_URL = process.env.NEXT_PUBLIC_LINE_URL ?? "";
 const CLUB_VOICE_MAP_URL =
   "https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%A4%A7%E4%B9%85%E4%BF%9D+CLUB+Voice+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E7%99%BE%E4%BA%BA%E7%94%BA1-10-7";
 
-const FIRST_VISIT_STEPS = [
-  {
-    step: "01",
-    title: "スマホで1分予約",
-    desc: "オンライン事前決済（TIGET等）または当日取り置きで予約完了。予習もドレスコードも不要です。",
-  },
-  {
-    step: "02",
-    title: "メイン会場は駅徒歩1〜2分",
-    desc: "メイン会場の新大久保 CLUB Voice はJR山手線「新大久保駅」改札から徒歩1〜2分、一番街ビル B1F です。",
-  },
-  {
-    step: "03",
-    title: "受付で入場＋1drink",
-    desc: "受付で予約名（またはQR）を伝え、各会場所定のドリンク代（CLUB Voice は600円）をお支払い。バーでお好きな1杯と交換できます。",
-  },
-  {
-    step: "04",
-    title: "お好きな場所で楽しむだけ",
-    desc: "お一人参加も、後方でドリンク片手にゆったり聴くのも自由。仕事帰りの普段着でお越しください。",
-  },
-];
+function buildVenueMapUrl(venueName: string, venueAddress: string): string {
+  if (venueName.includes("CLUB Voice")) return CLUB_VOICE_MAP_URL;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${venueName} ${venueAddress}`
+  )}`;
+}
+
+function buildFirstVisitSteps(
+  venueName: string,
+  venueAccess: string | undefined,
+  drinkFee: number | null
+) {
+  const isClubVoice = venueName.includes("CLUB Voice");
+  return [
+    {
+      step: "01",
+      title: "スマホで1分予約",
+      desc: "当ページの取り置きフォームまたはオンライン予約（TIGET等）で完了。予習もドレスコードも不要です。",
+    },
+    {
+      step: "02",
+      title: isClubVoice ? "駅改札から徒歩1〜2分" : "最寄駅から徒歩すぐ",
+      desc: isClubVoice
+        ? "メイン会場の新大久保 CLUB Voice はJR山手線「新大久保駅」改札から徒歩1〜2分、一番街ビル B1F です。"
+        : `${venueName} は${venueAccess || "最寄駅から徒歩圏内"}。開場後の途中入場もOKです。`,
+    },
+    {
+      step: "03",
+      title: "受付で入場＋1drink",
+      desc:
+        drinkFee !== null
+          ? `受付で予約名（またはQR）を伝え、ドリンク代（¥${drinkFee.toLocaleString()}）をお支払い。バーでお好きな1杯と交換できます。`
+          : "受付で予約名（またはQR）を伝え、会場所定のドリンク代をお支払い。バーでお好きな1杯と交換できます。",
+    },
+    {
+      step: "04",
+      title: "お好きな場所で楽しむだけ",
+      desc: "お一人参加も、後方でドリンク片手にゆったり聴くのも自由。仕事帰りの普段着でお越しください。",
+    },
+  ];
+}
 
 export default async function LiveInfo() {
   const live = getUpcomingLive();
@@ -46,6 +65,9 @@ export default async function LiveInfo() {
     live?.access || (venueName.includes("CLUB Voice") ? "JR山手線「新大久保駅」徒歩1〜2分" : undefined);
   const drinkFee = live ? live.drinkFee : DEFAULT_DRINK_FEE;
   const lineup = live?.lineup && live.lineup.length > 0 ? live.lineup : ["The Tonbo Bunch"];
+  const venueMapUrl = buildVenueMapUrl(venueName, venueAddress);
+  const firstVisitSteps = buildFirstVisitSteps(venueName, venueAccess, drinkFee);
+  const isClubVoice = venueName.includes("CLUB Voice");
 
   return (
     <section id="live" className="relative bg-[#020617] py-24 px-4">
@@ -77,7 +99,7 @@ export default async function LiveInfo() {
             <p className="mx-auto mt-4 max-w-xl font-[var(--font-serif-ja)] text-sm leading-loose text-[#a89880]">
               新大久保 CLUB Voice を中心に年間約10本のライブを開催しています。
               <br />
-              次回公演の先行予約や限定案内は、公式SNS・公式LINEにていち早くお届けします。
+              次回公演の先行予約や限定案内は、お知らせメール・公式SNSにていち早くお届けします。
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -92,10 +114,10 @@ export default async function LiveInfo() {
                 </a>
               ) : (
                 <a
-                  href="#sns"
+                  href="#notify"
                   className="inline-block border border-[#f97316] bg-[#f97316] px-8 py-4 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#020617] uppercase transition-all hover:bg-transparent hover:text-[#f97316]"
                 >
-                  公式SNSで次回告知を受け取る ↓
+                  次回ライブお知らせメールに登録する ↓
                 </a>
               )}
               <a
@@ -231,6 +253,18 @@ export default async function LiveInfo() {
                         ? `入場時に会場でドリンク代 ¥${drinkFee.toLocaleString()} を別途お支払いください。`
                         : "入場時に会場所定のドリンク代を別途お支払いください。"}
                     </p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {["お一人参加歓迎", "途中入場OK", "普段着でOK", "最新オリジナル曲も演奏予定"].map(
+                        (tag) => (
+                          <li
+                            key={tag}
+                            className="border border-[#f97316]/30 bg-[#020617] px-2.5 py-1 font-[var(--font-serif-ja)] text-[11px] text-[#f5f0e8]/90"
+                          >
+                            {tag}
+                          </li>
+                        )
+                      )}
+                    </ul>
                   </div>
 
                   <div className="mt-8 space-y-3">
@@ -248,7 +282,7 @@ export default async function LiveInfo() {
                           href="/reserve"
                           className="block w-full border border-[#f97316]/40 py-3.5 text-center font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#f5f0e8] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
                         >
-                          料金詳細・ペア割・LINE案内を見る →
+                          料金詳細・予約案内を見る →
                         </Link>
                       </>
                     ) : (
@@ -259,6 +293,12 @@ export default async function LiveInfo() {
                         チケット案内・予約ページへ →
                       </Link>
                     )}
+                    <a
+                      href="#discography"
+                      className="block w-full border border-[#f97316]/30 py-3 text-center font-[var(--font-sans-mod)] text-xs tracking-[0.14em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+                    >
+                      まずは最新3曲を35秒試聴してみる ↓
+                    </a>
                   </div>
                 </div>
               </div>
@@ -279,7 +319,7 @@ export default async function LiveInfo() {
           </>
         )}
 
-        {/* First-Visit 4-Step Guide (扉を開ける4ステップ) */}
+        {/* First-Visit 4-Step Guide (扉を開ける4ステップ — 次回公演会場に自動連動) */}
         <div id="guide" className="mt-12 border border-[#f97316]/20 bg-[#060b18] p-6 md:p-10">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -287,11 +327,11 @@ export default async function LiveInfo() {
                 First Visit Guide
               </p>
               <h3 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8] md:text-2xl">
-                扉を開ける4ステップ（新大久保 CLUB Voice）
+                扉を開ける4ステップ（{venueName}）
               </h3>
             </div>
             <a
-              href={CLUB_VOICE_MAP_URL}
+              href={venueMapUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block self-start border border-[#f97316]/40 px-4 py-2 font-[var(--font-sans-mod)] text-xs tracking-[0.12em] text-[#f97316] transition-colors hover:bg-[#f97316] hover:text-[#020617] sm:self-auto"
@@ -301,7 +341,7 @@ export default async function LiveInfo() {
           </div>
 
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FIRST_VISIT_STEPS.map((item) => (
+            {firstVisitSteps.map((item) => (
               <li
                 key={item.step}
                 className="border border-[#f97316]/20 bg-[#0a0f1e] p-5"
@@ -319,8 +359,19 @@ export default async function LiveInfo() {
             ))}
           </ol>
 
-          <p className="mt-5 font-[var(--font-serif-ja)] text-xs text-[#a89880]/80">
-            会場住所：{DEFAULT_VENUE_ADDRESS}（JR新大久保駅 徒歩1〜2分／JR大久保駅 徒歩4〜5分／収容目安：スタンディング約150名）
+          <p className="mt-5 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]/80">
+            {isClubVoice ? (
+              <>
+                会場住所：{DEFAULT_VENUE_ADDRESS}（JR新大久保駅 徒歩1〜2分／JR大久保駅 徒歩4〜5分／収容目安：スタンディング約150名）
+              </>
+            ) : (
+              <>
+                次回会場：{venueName}（{venueAddress}
+                {venueAccess ? `／${venueAccess}` : ""}）
+                <br />
+                ※メイン活動拠点：{DEFAULT_VENUE_NAME}（{DEFAULT_VENUE_ADDRESS}／ドリンク代 {DEFAULT_DRINK_FEE}円）でも年間を通じて開催しています。
+              </>
+            )}
           </p>
         </div>
 
@@ -329,6 +380,8 @@ export default async function LiveInfo() {
           <ShareInvite
             campaign={live?.slug || "next_live"}
             liveLabel={live?.label}
+            liveVenue={venueName}
+            liveAccess={venueAccess}
           />
         </div>
       </div>
