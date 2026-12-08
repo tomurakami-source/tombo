@@ -1,20 +1,20 @@
 /**
- * The Tonbo Bunch ライブ予約管理 GAS スクリプト（スプレッドシート追記＋Gmail通知版）
+ * The Tonbo Bunch ライブ予約管理 GAS スクリプト（セキュリティ強化版・DEC-051）
  *
- * 【設定手順（初回60秒）】
- * 1. Googleスプレッドシート「The Tonbo Bunch_ライブ予約管理」を開く
- * 2. 上部メニュー「拡張機能」→「Apps Script」を開く
- * 3. エディタの既存コードをすべて消し、このファイル全文を貼り付けて保存（Cmd+S）
- * 4. 右上「デプロイ」→「新しいデプロイ」→ 種類の歯車から「ウェブアプリ」を選択
- *    - 説明: ライブ予約受付 v1
- *    - 次のユーザーとして実行: 自分
- *    - アクセスできるユーザー: 全員
- * 5. 「デプロイ」→ 権限承認（「詳細」→「（プロジェクト名）に移動」→「許可」）
- * 6. 表示された「ウェブアプリ URL（https://script.google.com/macros/s/.../exec）」をコピーし、
- *    チャットへ貼り付けていただければ、.env.local と Cloudflare Pages シークレットを即時差し替えます。
+ * 【セキュリティ対策】
+ *  1. Fail-Closed 共有シークレット認証（GAS_WEBHOOK_SECRET 未設定または不一致は即拒否）
+ *  2. スプレッドシート数式インジェクション対策（先頭 = / + / - / @ 等を無害化）
+ *  3. 入力必須・文字数・人数上限チェック（スパム・異常データ遮断）
+ *  4. 最小レスポンス返却（doGet に内部情報を含めない）
  *
- * ※通知先メールアドレスを変更したい場合のみ、「プロジェクトの設定」→「スクリプト プロパティ」に
- *   NOTIFY_EMAIL = 通知先メールアドレス を追加してください（未設定時はデプロイした自分のGmailへ届きます）。
+ * 【更新手順（既存デプロイURLを維持したまま60秒で反映）】
+ * 1. Apps Script 左メニュー「プロジェクトの設定（歯車）」→「スクリプト プロパティ」→「スクリプト プロパティを追加」
+ *    - プロパティ: GAS_WEBHOOK_SECRET
+ *    - 値: （ご案内した64文字のランダムトークン）
+ *    →「スクリプト プロパティを保存」
+ * 2. エディタのコード全文をこのファイルの内容へ上書き保存（Cmd + S）
+ * 3. 右上「デプロイ」→「デプロイを管理」→ 鉛筆アイコン（編集）→ バージョン「新バージョン」→「デプロイ」
+ *    ※「デプロイを管理」から更新するとウェブアプリURLは変わらないため、Cloudflare側のURL再設定不要です！
  */
 
 const SHEET_HEADERS = [
@@ -34,35 +34,72 @@ const SHEET_HEADERS = [
   "utm_campaign",
 ];
 
+/** スプレッドシート数式インジェクション対策（CSV/Formula Injection 防御） */
+function safeCell(val, maxLen) {
+  const s = String(val === undefined || val === null ? "" : val).trim().slice(0, maxLen || 200);
+  if (/^[=+\-@\t\r]/.test(s)) {
+    return "'" + s;
+  }
+  return s;
+}
+
+/** 定数時間に近いトークン比較（タイミング攻撃軽減） */
+function safeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length === 0 || a.length !== b.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
 function doPost(e) {
   try {
-    const raw = e && e.postData && e.postData.contents ? e.postData.contents : "{}";
+    const props = PropertiesService.getScriptProperties();
+    const expectedSecret = props.getProperty("GAS_WEBHOOK_SECRET") || "";
+    const raw = e && e.postData && e.postData.contents ? e.postData.contents : "";
+    if (!raw || raw.length > 4096) {
+      return jsonOut({ status: "invalid" });
+    }
+
     const data = JSON.parse(raw);
 
-    const submittedAt =
-      data.submittedAt ||
-      Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyy/MM/dd HH:mm:ss");
-    const name = data.name || "";
-    const email = data.email || "";
-    const count = Number(data.count || 1);
+    // Fail-Closed：シークレット未設定または不一致のリクエストは記録・メール送信せず即拒否
+    if (!expectedSecret || !safeEqual(String(data.token || ""), expectedSecret)) {
+      return jsonOut({ status: "unauthorized" });
+    }
+
+    const name = safeCell(data.name, 80);
+    const email = safeCell(data.email, 160);
+    const count = Number(data.count || 0);
+    if (!name || !email || !Number.isInteger(count) || count < 1 || count > 10) {
+      return jsonOut({ status: "invalid" });
+    }
+
+    const submittedAt = safeCell(
+      data.submittedAt || Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyy/MM/dd HH:mm:ss"),
+      40
+    );
     const ticketType = data.ticketType === "pair" ? "ペア割" : "通常";
     const ticketPriceTotal =
-      data.ticketPriceTotal !== undefined && data.ticketPriceTotal !== ""
+      data.ticketPriceTotal !== undefined && data.ticketPriceTotal !== "" && Number.isFinite(Number(data.ticketPriceTotal))
         ? Number(data.ticketPriceTotal)
         : "";
     const grandTotal =
-      data.grandTotal !== undefined && data.grandTotal !== ""
+      data.grandTotal !== undefined && data.grandTotal !== "" && Number.isFinite(Number(data.grandTotal))
         ? Number(data.grandTotal)
         : "";
-    const date = data.date || data.liveLabel || "";
-    const venue = data.venue || data.liveVenue || "";
-    const source = data.source || "";
-    const referrer = data.referrer || "";
-    const utmSource = data.utmSource || "";
-    const utmMedium = data.utmMedium || "";
-    const utmCampaign = data.utmCampaign || "";
+    const date = safeCell(data.date || data.liveLabel, 120);
+    const venue = safeCell(data.venue || data.liveVenue, 120);
+    const source = safeCell(data.source, 80);
+    const referrer = safeCell(data.referrer, 64);
+    const utmSource = safeCell(data.utmSource, 64);
+    const utmMedium = safeCell(data.utmMedium, 64);
+    const utmCampaign = safeCell(data.utmCampaign, 64);
 
-    logToSheet({
+    const row = {
       submittedAt,
       name,
       email,
@@ -77,38 +114,28 @@ function doPost(e) {
       utmSource,
       utmMedium,
       utmCampaign,
-    });
+    };
 
-    sendNotificationEmail({
-      submittedAt,
-      name,
-      email,
-      ticketType,
-      count,
-      ticketPriceTotal,
-      grandTotal,
-      date,
-      venue,
-      source,
-      referrer,
-      utmSource,
-      utmMedium,
-      utmCampaign,
-    });
+    logToSheet(row);
+    sendNotificationEmail(row);
 
-    return ContentService.createTextOutput(
-      JSON.stringify({ status: "ok" })
-    ).setMimeType(ContentService.MimeType.JSON);
+    return jsonOut({ status: "ok" });
   } catch (err) {
-    return ContentService.createTextOutput(
-      JSON.stringify({ status: "error", message: String(err) })
-    ).setMimeType(ContentService.MimeType.JSON);
+    // 内部エラー詳細はレスポンスへ漏洩させない
+    console.error("doPost error:", err);
+    return jsonOut({ status: "error" });
   }
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
 }
 
 function logToSheet(row) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) throw new Error("Active spreadsheet not found (container-bound script required)");
+  if (!ss) throw new Error("Active spreadsheet not found");
   const sheet = ss.getSheets()[0];
 
   if (sheet.getLastRow() === 0) {
@@ -166,7 +193,5 @@ function sendNotificationEmail(row) {
 }
 
 function doGet() {
-  return ContentService.createTextOutput(
-    JSON.stringify({ status: "ok", service: "tonbo-reserve-gas" })
-  ).setMimeType(ContentService.MimeType.JSON);
+  return jsonOut({ status: "ok" });
 }
