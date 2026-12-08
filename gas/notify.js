@@ -72,6 +72,15 @@ function isValidEmail(email) {
   return typeof email === "string" && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function hashKey(prefix, rawInput) {
+  const bytes = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    String(rawInput),
+    Utilities.Charset.UTF_8
+  );
+  return prefix + Utilities.base64EncodeWebSafe(bytes);
+}
+
 /** 時間バケット単位（JST YYYYMMDDHH）の通知上限ガード（TTLドリフト防止） */
 function consumeMailQuota(cache) {
   const bucketKey = "mail_hr_" + Utilities.formatDate(new Date(), "Asia/Tokyo", "yyyyMMddHH");
@@ -79,6 +88,21 @@ function consumeMailQuota(cache) {
   if (count >= 30) return false;
   cache.put(bucketKey, String(count + 1), 3900);
   return true;
+}
+
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === "object" && !Array.isArray(val);
+}
+
+function parseOptionalNonNegativeNumber(val) {
+  if (val === undefined || val === null || val === "") {
+    return { ok: true, value: "" };
+  }
+  const n = Number(val);
+  if (!Number.isFinite(n) || n < 0) {
+    return { ok: false, value: "" };
+  }
+  return { ok: true, value: n };
 }
 
 function doPost(e) {
@@ -90,7 +114,15 @@ function doPost(e) {
       return jsonOut({ status: "invalid" });
     }
 
-    const data = JSON.parse(raw);
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch (_parseErr) {
+      return jsonOut({ status: "invalid" });
+    }
+    if (!isPlainObject(data)) {
+      return jsonOut({ status: "invalid" });
+    }
 
     // Fail-Closed：シークレット未設定または不一致のリクエストは記録・メール送信せず即拒否
     if (!expectedSecret || !safeEqual(String(data.token || ""), expectedSecret)) {
@@ -125,7 +157,7 @@ function handleNotifySignup(data) {
   const utmCampaign = safeCell(data.utmCampaign, 64);
 
   const cache = CacheService.getScriptCache();
-  const dedupKey = "notify_" + Utilities.base64EncodeWebSafe(rawEmail.toLowerCase()).slice(0, 60);
+  const dedupKey = hashKey("notify_", rawEmail.toLowerCase());
   if (cache.get(dedupKey)) {
     return jsonOut({ status: "ok" });
   }
@@ -146,16 +178,32 @@ function handleNotifySignup(data) {
   }
 
   let added = false;
+  let skippedByDedup = false;
   try {
-    added = logNotifySignup(entry);
-    // 書込成功後のみ60秒重複ガードをセット（障害時リトライでのロストを防止）
-    cache.put(dedupKey, "1", 60);
+    // TOCTOU競合対策：ロック取得後に重複キャッシュを再検証
+    if (cache.get(dedupKey)) {
+      skippedByDedup = true;
+    } else {
+      added = logNotifySignup(entry);
+      // 書込成功後のみ60秒重複ガードをセット（障害時リトライでのロストを防止）
+      cache.put(dedupKey, "1", 60);
+    }
   } finally {
     lock.releaseLock();
   }
 
+  if (skippedByDedup) {
+    return jsonOut({ status: "ok" });
+  }
+
   if (added && consumeMailQuota(cache)) {
-    sendNotifySignupEmail(entry);
+    try {
+      if (MailApp.getRemainingDailyQuota() > 5) {
+        sendNotifySignupEmail(entry);
+      }
+    } catch (mailErr) {
+      console.error("Notify email failed after sheet write:", mailErr);
+    }
   }
 
   return jsonOut({ status: "ok" });
@@ -165,8 +213,23 @@ function handleReservation(data) {
   const name = safeCell(data.name, 80);
   const rawEmail = String(data.email || "").trim().slice(0, 160);
   const email = safeCell(rawEmail, 160);
+  const date = safeCell(data.date || data.liveLabel, 120);
+  const venue = safeCell(data.venue || data.liveVenue, 120);
   const count = Number(data.count || 0);
-  if (!name || !isValidEmail(rawEmail) || !Number.isInteger(count) || count < 1 || count > 10) {
+  const ticketPriceParsed = parseOptionalNonNegativeNumber(data.ticketPriceTotal);
+  const grandTotalParsed = parseOptionalNonNegativeNumber(data.grandTotal);
+
+  if (
+    !name ||
+    !isValidEmail(rawEmail) ||
+    !date ||
+    !venue ||
+    !Number.isInteger(count) ||
+    count < 1 ||
+    count > 10 ||
+    !ticketPriceParsed.ok ||
+    !grandTotalParsed.ok
+  ) {
     return jsonOut({ status: "invalid" });
   }
 
@@ -175,16 +238,8 @@ function handleReservation(data) {
     40
   );
   const ticketType = data.ticketType === "pair" ? "ペア割" : "通常";
-  const ticketPriceTotal =
-    data.ticketPriceTotal !== undefined && data.ticketPriceTotal !== "" && Number.isFinite(Number(data.ticketPriceTotal))
-      ? Number(data.ticketPriceTotal)
-      : "";
-  const grandTotal =
-    data.grandTotal !== undefined && data.grandTotal !== "" && Number.isFinite(Number(data.grandTotal))
-      ? Number(data.grandTotal)
-      : "";
-  const date = safeCell(data.date || data.liveLabel, 120);
-  const venue = safeCell(data.venue || data.liveVenue, 120);
+  const ticketPriceTotal = ticketPriceParsed.value;
+  const grandTotal = grandTotalParsed.value;
   const source = safeCell(data.source, 80);
   const referrer = safeCell(data.referrer, 64);
   const utmSource = safeCell(data.utmSource, 64);
@@ -211,7 +266,7 @@ function handleReservation(data) {
   };
 
   const cache = CacheService.getScriptCache();
-  const dedupKey = "dup_" + Utilities.base64EncodeWebSafe(rawEmail.toLowerCase() + "|" + date).slice(0, 60);
+  const dedupKey = hashKey("dup_", rawEmail.toLowerCase() + "|" + date + "|" + venue);
   if (cache.get(dedupKey)) {
     return jsonOut({ status: "ok" });
   }
@@ -221,30 +276,46 @@ function handleReservation(data) {
     return jsonOut({ status: "busy" });
   }
 
+  let skippedByDedup = false;
   try {
-    logToSheet(row);
+    // TOCTOU競合対策：ロック取得後に重複キャッシュを再検証
+    if (cache.get(dedupKey)) {
+      skippedByDedup = true;
+    } else {
+      logToSheet(row);
 
-    // 予約時に次回案内オプトインを希望した方も「お知らせ登録」タブへ同意証跡付きで自動同期
-    if (optInNews) {
-      logNotifySignup({
-        submittedAt,
-        email,
-        source: "reserve_form_optin",
-        consentProof: "同意済(予約フォーム)",
-        utmSource,
-        utmMedium,
-        utmCampaign,
-      });
+      // 予約時に次回案内オプトインを希望した方も「お知らせ登録」タブへ同意証跡付きで自動同期
+      if (optInNews) {
+        logNotifySignup({
+          submittedAt,
+          email,
+          source: "reserve_form_optin",
+          consentProof: "同意済(予約フォーム)",
+          utmSource,
+          utmMedium,
+          utmCampaign,
+        });
+      }
+
+      // 書込成功後のみ60秒重複ガードをセット
+      cache.put(dedupKey, "1", 60);
     }
-
-    // 書込成功後のみ60秒重複ガードをセット
-    cache.put(dedupKey, "1", 60);
   } finally {
     lock.releaseLock();
   }
 
+  if (skippedByDedup) {
+    return jsonOut({ status: "ok" });
+  }
+
   if (consumeMailQuota(cache)) {
-    sendNotificationEmail(row);
+    try {
+      if (MailApp.getRemainingDailyQuota() > 5) {
+        sendNotificationEmail(row);
+      }
+    } catch (mailErr) {
+      console.error("Reservation email failed after sheet write:", mailErr);
+    }
   }
 
   return jsonOut({ status: "ok" });
@@ -340,7 +411,7 @@ function sendNotificationEmail(row) {
         ? `■ 当日お支払総額：¥${Number(row.grandTotal).toLocaleString()}（チケット ¥${Number(row.ticketPriceTotal).toLocaleString()}＋ドリンク代込）`
         : `■ チケット小計：¥${Number(row.ticketPriceTotal).toLocaleString()}（＋別途ドリンク代）`;
 
-  const subject = `🎸【新規ライブ予約】${row.name}様（${row.count}名）｜${row.venue}`;
+  const subject = `🎸【新規ライブ予約】${row.name}様（${row.count}名）｜${row.date} ${row.venue}`;
   const body = [
     "The Tonbo Bunch 公式LPから新規の取り置き予約が届きました。",
     "",

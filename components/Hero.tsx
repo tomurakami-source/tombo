@@ -1,27 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
+import { filterActiveLivesClient } from "@/lib/liveDate";
 
 type UpcomingLiveSummary = {
+  date: string;
   title?: string;
   label: string;
   venue: string;
+  status: "upcoming" | "soldout" | "past";
 };
 
 type Props = {
-  upcomingLive?: UpcomingLiveSummary | null;
+  upcomingLives?: UpcomingLiveSummary[];
 };
 
-export default function Hero({ upcomingLive }: Props) {
+export default function Hero({ upcomingLives = [] }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [activeLives, setActiveLives] = useState<UpcomingLiveSummary[]>(upcomingLives);
 
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.play().catch(() => {});
     }
-  }, []);
+    setActiveLives(filterActiveLivesClient(upcomingLives));
+  }, [upcomingLives]);
+
+  const bookableLives = activeLives.filter((l) => l.status !== "soldout");
+  const upcomingLive = bookableLives[0] ?? activeLives[0] ?? null;
+  const extraCount = Math.max(0, activeLives.length - 1);
+  const hasBookableLive = bookableLives.length > 0;
 
   return (
     <section className="relative h-screen w-full overflow-hidden scanlines">
@@ -103,21 +113,41 @@ export default function Hero({ upcomingLive }: Props) {
             </span>
             <span className="text-[#a89880]">｜</span>
             <span className="font-[var(--font-serif-ja)]">{upcomingLive.venue}</span>
+            {upcomingLive.status === "soldout" && (
+              <span className="ml-1 bg-red-600 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#f5f0e8]">
+                SOLD OUT
+              </span>
+            )}
+            {extraCount > 0 && (
+              <span className="ml-1 bg-[#f97316] px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#020617]">
+                ＋他{extraCount}公演
+              </span>
+            )}
           </a>
         )}
 
-        {/* Dual CTA: Reserve + Instant 35s Preview */}
+        {/* Dual CTA: Reserve (or Notify when 0 bookable lives) + Instant 35s Preview */}
         <div
           className="fade-in-up flex w-full max-w-md flex-col items-center justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row"
           style={{ animationDelay: "0.9s", opacity: 0 }}
         >
-          <Link
-            href="/reserve"
-            onClick={() => trackEvent("click_hero_reserve")}
-            className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.18em] text-[#020617] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
-          >
-            ライブを予約する
-          </Link>
+          {hasBookableLive ? (
+            <Link
+              href="/reserve"
+              onClick={() => trackEvent("click_hero_reserve")}
+              className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.18em] text-[#020617] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
+            >
+              ライブを予約する
+            </Link>
+          ) : (
+            <a
+              href="#notify"
+              onClick={() => trackEvent("click_hero_notify")}
+              className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.16em] text-[#020617] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
+            >
+              次回ライブ案内を受け取る ↓
+            </a>
+          )}
           <a
             href="#discography"
             onClick={() => trackEvent("click_hero_preview")}

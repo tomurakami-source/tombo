@@ -83,7 +83,7 @@ function loadAllLives(): LivePost[] {
       const { status, isPast } = normalizeStatus(data.status, dateStr);
       const venue = String(data.venue ?? DEFAULT_VENUE_NAME);
       const rawAddress = typeof data.address === "string" && data.address.trim() ? data.address.trim() : "";
-      const address = rawAddress || DEFAULT_VENUE_ADDRESS;
+      const address = rawAddress || (venue.includes("CLUB Voice") ? DEFAULT_VENUE_ADDRESS : "");
 
       const hasExplicitNullDrink = data.drinkFee === null;
       const resolvedDrinkFee =
@@ -121,14 +121,35 @@ function loadAllLives(): LivePost[] {
         content: content.trim(),
       };
     })
-    .sort((a, b) => (a.date > b.date ? -1 : 1));
+    .sort((a, b) => {
+      if (a.date !== b.date) return a.date > b.date ? -1 : 1;
+      return b.slug.localeCompare(a.slug);
+    });
+}
+
+function extractSortableClock(live: LivePost): string {
+  const raw = live.startTime || live.openTime || "";
+  const m = raw.match(/(\d{1,2}):(\d{2})/);
+  if (!m) return "99:99";
+  return `${m[1].padStart(2, "0")}:${m[2]}`;
+}
+
+/** これから開催される全ライブ（開催日昇順→同日は開演/開場時刻昇順→slug昇順） */
+export function getUpcomingLives(): LivePost[] {
+  return loadAllLives()
+    .filter((l) => !l.isPast)
+    .sort((a, b) => {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      const clockA = extractSortableClock(a);
+      const clockB = extractSortableClock(b);
+      if (clockA !== clockB) return clockA < clockB ? -1 : 1;
+      return a.slug.localeCompare(b.slug);
+    });
 }
 
 /** これから開催される直近のライブ（存在しない場合は null） */
 export function getUpcomingLive(): LivePost | null {
-  const upcoming = loadAllLives()
-    .filter((l) => !l.isPast)
-    .sort((a, b) => (a.date < b.date ? -1 : 1));
+  const upcoming = getUpcomingLives();
   return upcoming.length > 0 ? upcoming[0] : null;
 }
 
@@ -137,11 +158,9 @@ export function getCurrentLive(): LivePost | null {
   return getUpcomingLive();
 }
 
-/** アーカイブ一覧（表示中の直近ライブを除外し重複を防ぐ） */
+/** アーカイブ一覧（本当に終了した過去公演のみを返し、2公演目以降の未来公演を混入させない） */
 export function getArchivedLives(): LivePost[] {
-  const current = getUpcomingLive();
-  const lives = loadAllLives();
-  return current ? lives.filter((l) => l.slug !== current.slug) : lives;
+  return loadAllLives().filter((l) => l.isPast);
 }
 
 export function getAllLives(): LivePost[] {

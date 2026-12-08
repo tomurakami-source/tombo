@@ -9,6 +9,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import matter from "gray-matter";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "out");
@@ -74,6 +75,76 @@ check(!combinedText.includes("百人町1-5-1") && !combinedText.includes("メト
 check(!combinedText.includes("m-boogie.com"), "解約済みの旧ドメイン（m-boogie.com）が残存しています。");
 check(indexHtml.includes("百人町1-10-7"), "正しい CLUB Voice 住所（百人町1-10-7）が index.html に見当たりません。");
 check(indexHtml.includes("600"), "ドリンク代 600円 の案内が index.html に見当たりません。");
+
+// 3.5. content/lives/*.md frontmatter 厳格検証（DEC-062 / PM P0-3）
+const livesDir = path.join(ROOT, "content/lives");
+if (fs.existsSync(livesDir)) {
+  const mdFiles = fs.readdirSync(livesDir).filter((f) => f.endsWith(".md") && !f.startsWith("_"));
+  const sameDayKeys = new Map();
+
+  for (const filename of mdFiles) {
+    const raw = fs.readFileSync(path.join(livesDir, filename), "utf-8");
+    const { data } = matter(raw);
+    const rawDate =
+      data.date instanceof Date && !Number.isNaN(data.date.getTime())
+        ? new Date(data.date.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10)
+        : typeof data.date === "string"
+          ? data.date.trim()
+          : "";
+
+    const validFormat = /^\d{4}-\d{2}-\d{2}$/.test(rawDate);
+    let validCalendar = false;
+    if (validFormat) {
+      const [y, m, d] = rawDate.split("-").map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      validCalendar =
+        dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+    }
+    check(validFormat && validCalendar, `content/lives/${filename}: date が不正です ("${rawDate}")。実在する YYYY-MM-DD を指定してください。`);
+
+    const status = data.status;
+    check(
+      status === undefined || status === "upcoming" || status === "soldout" || status === "past",
+      `content/lives/${filename}: status が不正です ("${status}")。upcoming / soldout / past のいずれかを指定してください。`
+    );
+
+    const isFutureLike = status !== "past";
+    if (isFutureLike) {
+      if (data.price !== undefined) {
+        check(
+          typeof data.price === "number" && Number.isFinite(data.price) && data.price >= 0,
+          `content/lives/${filename}: price は0以上の数値で指定してください。`
+        );
+      }
+
+      const venue = typeof data.venue === "string" ? data.venue.trim() : "";
+      const address = typeof data.address === "string" ? data.address.trim() : "";
+      if (venue && !venue.includes("CLUB Voice")) {
+        check(
+          address.length > 0,
+          `content/lives/${filename}: CLUB Voice 以外の会場 ("${venue}") では address の明記が必須です。`
+        );
+      }
+
+      if (validFormat) {
+        const openKey = typeof data.openTime === "string" ? data.openTime.trim() : "";
+        const labelKey = typeof data.label === "string" ? data.label.trim() : "";
+        const list = sameDayKeys.get(rawDate) || [];
+        const dup = list.find(
+          (item) =>
+            (item.venue === venue) &&
+            ((!openKey && !item.openKey) || (openKey === item.openKey && labelKey === item.labelKey))
+        );
+        check(
+          !dup,
+          `content/lives/${filename}: 同日 (${rawDate}) の複数公演 (${dup?.filename}) と openTime/label が重複しています。昼夜識別用の openTime または label を区別してください。`
+        );
+        list.push({ filename, venue, openKey, labelKey });
+        sameDayKeys.set(rawDate, list);
+      }
+    }
+  }
+}
 
 // 4. 本番公開ゲート（--prod 時のみ厳格エラー、ローカル時は警告）
 const hasLocalhost = combinedText.includes("localhost:3000");

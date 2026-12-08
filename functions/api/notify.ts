@@ -1,9 +1,9 @@
 /**
  * 次回ライブ・初ワンマン先行お知らせメール登録用 Cloudflare Pages Function（無料枠）
  * セキュリティ対策（DEC-051 / DEC-059）：
- *  1. 同一オリジン（Origin）厳格チェック
- *  2. 2KB ペイロード上限・メールアドレス形式・配信同意フラグ（consent === true）検証
- *  3. サーバー間共有シークレット（GAS_WEBHOOK_SECRET）を付与して GAS へ転送（Fail-Closed）
+ *  1. 同一オリジン厳格検証（本番での localhost 許可を廃止・同一オリジンと明示ドメインのみ許可）
+ *  2. 2KB ペイロード上限・JSONオブジェクト型ガード・メール形式＆配信同意フラグ（consent === true）検証
+ *  3. サーバー間共有シークレット（GAS_WEBHOOK_SECRET）付与＆10秒タイムアウト＆Fail-Closed
  */
 type PagesContext = {
   request: Request;
@@ -13,24 +13,26 @@ type PagesContext = {
   };
 };
 
-const ALLOWED_ORIGINS = new Set([
-  "https://the-tonbo-bunch.pages.dev",
-  "http://localhost:3000",
-]);
+const ALLOWED_ORIGINS = new Set(["https://the-tonbo-bunch.pages.dev"]);
 
-function matchesAllowedOrigin(origin: string): boolean {
+function matchesAllowedOrigin(origin: string, requestUrl: string): boolean {
+  try {
+    if (origin === new URL(requestUrl).origin) return true;
+  } catch {
+    // malformed request URL falls through to explicit allowlist
+  }
   if (ALLOWED_ORIGINS.has(origin)) return true;
   return /^https:\/\/[a-z0-9-]+\.the-tonbo-bunch\.pages\.dev$/i.test(origin);
 }
 
 function isAllowedOrigin(request: Request): boolean {
   const origin = request.headers.get("Origin");
-  if (origin) return matchesAllowedOrigin(origin);
+  if (origin) return matchesAllowedOrigin(origin, request.url);
 
   const referer = request.headers.get("Referer");
   if (referer) {
     try {
-      return matchesAllowedOrigin(new URL(referer).origin);
+      return matchesAllowedOrigin(new URL(referer).origin, request.url);
     } catch {
       return false;
     }
@@ -41,6 +43,18 @@ function isAllowedOrigin(request: Request): boolean {
 function clampStr(val: unknown, maxLen: number): string {
   if (typeof val !== "string") return "";
   return val.trim().slice(0, maxLen);
+}
+
+function parseJsonObject(rawText: string): Record<string, unknown> | null {
+  try {
+    const parsed: unknown = JSON.parse(rawText);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null;
+    }
+    return parsed as Record<string, unknown>;
+  } catch {
+    return null;
+  }
 }
 
 export const onRequestPost = async (context: PagesContext): Promise<Response> => {
@@ -62,7 +76,14 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
       });
     }
 
-    const body = JSON.parse(rawText) as Record<string, unknown>;
+    const body = parseJsonObject(rawText);
+    if (!body) {
+      return new Response(JSON.stringify({ status: "invalid" }), {
+        status: 400,
+        headers: jsonHeaders,
+      });
+    }
+
     const email = clampStr(body.email, 160);
     const consent = body.consent === true;
 
@@ -98,6 +119,7 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(sanitizedPayload),
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!gasRes.ok) {
@@ -120,7 +142,8 @@ export const onRequestPost = async (context: PagesContext): Promise<Response> =>
       headers: jsonHeaders,
     });
   } catch (error) {
-    console.error("Notify signup webhook failed:", error);
+    const errName = error instanceof Error ? error.name : "UnknownError";
+    console.error("Notify signup webhook failed:", errName);
     return new Response(JSON.stringify({ status: "error" }), {
       status: 500,
       headers: jsonHeaders,

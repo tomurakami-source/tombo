@@ -12,6 +12,8 @@ type Props = {
   liveSlug: string;
   liveLabel: string;
   liveVenue: string;
+  liveTime?: string;
+  status?: "upcoming" | "soldout" | "past";
   price: number;
   drinkFee: number | null;
   pairPrice?: number;
@@ -39,8 +41,8 @@ type ReservePayload = {
   count: number;
   ticketType: TicketType;
   ticketPriceTotal: number;
-  drinkTotal: number;
-  grandTotal: number;
+  drinkTotal?: number;
+  grandTotal?: number;
   date: string;
   venue: string;
   liveLabel: string;
@@ -74,6 +76,8 @@ export default function ReserveForm({
   liveSlug,
   liveLabel,
   liveVenue,
+  liveTime,
+  status = "upcoming",
   price,
   drinkFee,
   pairPrice,
@@ -103,11 +107,49 @@ export default function ReserveForm({
 
   useEffect(() => {
     const attr = captureAttribution();
-    if (attr.ref && !referrer) {
-      setReferrer(attr.ref);
-      setSource("メンバー・友人の紹介");
+    if (attr.ref) {
+      setReferrer((prev) => prev || attr.ref || "");
+      setSource((prev) => prev || "メンバー・友人の紹介");
     }
-  }, [referrer]);
+  }, []);
+
+  const formattedEventDate =
+    liveTime && liveTime !== "TIME未定" ? `${liveLabel} ${liveTime}` : liveLabel;
+
+  // 完売公演は予約フォーム・TIGET購入導線を完全遮断（オーバーブッキング防止）
+  if (status === "soldout") {
+    return (
+      <div className="mx-auto max-w-xl space-y-6">
+        <div className="relative border-2 border-red-500/50 bg-[#0a0f1e] p-7 text-center md:p-9">
+          <p className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.3em] text-red-400 uppercase">
+            SOLD OUT
+          </p>
+          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
+            本公演のチケットは完売しました
+          </h2>
+          <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-loose text-[#a89880]">
+            たくさんのご予約ありがとうございます。
+            <br />
+            次回ライブやキャンセル放出・初ワンマン先行のご案内は、お知らせメール（月1回以下・無料）にてお届けします。
+          </p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/#notify"
+              className="inline-block bg-[#f97316] px-6 py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.14em] text-[#020617] transition-colors hover:bg-[#ea6c0a]"
+            >
+              次回お知らせメールに登録 →
+            </Link>
+            <Link
+              href="/"
+              className="inline-block border border-[#f97316]/40 px-6 py-3.5 font-[var(--font-sans-mod)] text-xs tracking-[0.14em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f5f0e8]"
+            >
+              トップページへ戻る
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // 枚数・金額計算（ペア割は1組＝2名として厳密計算）
   const attendeeCount = ticketType === "pair" && hasPairOption ? count * 2 : count;
@@ -157,12 +199,12 @@ export default function ReserveForm({
       count: attendeeCount,
       ticketType,
       ticketPriceTotal: ticketTotalAfterDiscount,
-      drinkTotal,
-      grandTotal,
-      // gas/notify.js 互換（date / venue）＋ 既存 route 互換（liveLabel / liveVenue）
-      date: liveLabel,
+      drinkTotal: drinkFee !== null ? drinkTotal : undefined,
+      grandTotal: drinkFee !== null ? grandTotal : undefined,
+      // gas/notify.js 互換（同日昼夜2公演の重複ガード衝突防止＆名簿識別のため時刻を付与）
+      date: formattedEventDate,
       venue: liveVenue,
-      liveLabel,
+      liveLabel: formattedEventDate,
       liveVenue,
       source: source || "未選択",
       referrer: referrer.trim(),
@@ -217,7 +259,25 @@ export default function ReserveForm({
             {ticketType === "pair" && hasPairOption ? `ペア割 ${count}組` : `通常 ${count}枚`}）
           </p>
           <p className="mt-1 font-[var(--font-serif-ja)] text-sm text-[#a89880]">
-            {liveLabel}｜{liveVenue}
+            {formattedEventDate}｜{liveVenue}
+          </p>
+        </div>
+
+        <div className="mb-6 border border-[#f97316]/45 bg-[#f97316]/10 p-4 text-left font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#f5f0e8]">
+          <p className="font-bold text-[#f97316]">
+            ※自動返信メールは送信されません（画面保存のお願い）
+          </p>
+          <p className="mt-1 text-[#f5f0e8]/90">
+            当日のスムーズな入場のため、この完了画面をスクリーンショット等で保存してください。予約の変更・キャンセルは公演前日までに公式X（
+            <a
+              href="https://twitter.com/the_tonbo_bunch"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#f97316] underline underline-offset-2"
+            >
+              @the_tonbo_bunch
+            </a>
+            ）のDMへ「お名前・公演日」をご連絡ください。
           </p>
         </div>
 
@@ -322,6 +382,7 @@ export default function ReserveForm({
 
           <dl className="mb-10 space-y-4">
             {[
+              { label: "対象公演", value: `${formattedEventDate}｜${liveVenue}` },
               { label: "お名前", value: `${name} 様` },
               { label: "メール", value: email },
               {

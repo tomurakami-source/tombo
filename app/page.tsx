@@ -13,7 +13,7 @@ import Footer from "@/components/Footer";
 import StickyNav from "@/components/StickyNav";
 import LoadingScreen from "@/components/LoadingScreen";
 import FadeIn from "@/components/FadeIn";
-import { getUpcomingLive } from "@/lib/lives";
+import { getUpcomingLives, type LivePost } from "@/lib/lives";
 import { getSiteUrl } from "@/lib/site";
 
 function normalizeClock(raw?: string | null): string | undefined {
@@ -22,10 +22,7 @@ function normalizeClock(raw?: string | null): string | undefined {
   return `${m[1].padStart(2, "0")}:${m[2]}`;
 }
 
-function buildEventJsonLd() {
-  const live = getUpcomingLive();
-  if (!live) return null;
-  const siteUrl = getSiteUrl();
+function buildSingleEventJsonLd(live: LivePost, siteUrl: string) {
   const startClock = normalizeClock(live.startTime) || "19:00";
   const doorClock = normalizeClock(live.openTime);
 
@@ -44,11 +41,15 @@ function buildEventJsonLd() {
     location: {
       "@type": "MusicVenue",
       name: live.venue,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: live.address,
-        addressCountry: "JP",
-      },
+      ...(live.address
+        ? {
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: live.address,
+              addressCountry: "JP",
+            },
+          }
+        : {}),
     },
     performer: (live.lineup && live.lineup.length > 0 ? live.lineup : ["The Tonbo Bunch"]).map(
       (name) => ({
@@ -58,7 +59,7 @@ function buildEventJsonLd() {
     ),
     offers: {
       "@type": "Offer",
-      url: live.ticketUrl || `${siteUrl}/reserve`,
+      url: live.ticketUrl || `${siteUrl}/reserve?live=${encodeURIComponent(live.slug)}`,
       price: String(live.price),
       priceCurrency: "JPY",
       availability:
@@ -69,32 +70,37 @@ function buildEventJsonLd() {
   };
 }
 
+function buildEventsJsonLd(lives: LivePost[]) {
+  if (lives.length === 0) return null;
+  const siteUrl = getSiteUrl();
+  const items = lives.map((live) => buildSingleEventJsonLd(live, siteUrl));
+  return items.length === 1 ? items[0] : items;
+}
+
 export default function Home() {
-  const upcomingLive = getUpcomingLive();
-  const eventJsonLd = buildEventJsonLd();
+  const upcomingLives = getUpcomingLives();
+  const eventsJsonLd = buildEventsJsonLd(upcomingLives);
 
   return (
     <>
-      {eventJsonLd && (
+      {eventsJsonLd && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(eventJsonLd).replace(/</g, "\\u003c"),
+            __html: JSON.stringify(eventsJsonLd).replace(/</g, "\\u003c"),
           }}
         />
       )}
       <LoadingScreen />
       <main>
         <Hero
-          upcomingLive={
-            upcomingLive
-              ? {
-                  title: upcomingLive.title,
-                  label: upcomingLive.label,
-                  venue: upcomingLive.venue,
-                }
-              : null
-          }
+          upcomingLives={upcomingLives.map((live) => ({
+            date: live.date,
+            title: live.title,
+            label: live.label,
+            venue: live.venue,
+            status: live.status,
+          }))}
         />
         <FadeIn>
           <LiveInfo />
@@ -127,7 +133,12 @@ export default function Home() {
         <FadeIn>
           <Footer />
         </FadeIn>
-        <StickyNav />
+        <StickyNav
+          upcomingLives={upcomingLives.map((live) => ({
+            date: live.date,
+            status: live.status,
+          }))}
+        />
       </main>
     </>
   );
