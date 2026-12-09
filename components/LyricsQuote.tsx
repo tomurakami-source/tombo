@@ -31,10 +31,10 @@ export default function LyricsQuote() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[60vh] items-center justify-center overflow-hidden bg-[#020617] px-6 py-24"
+      className="relative flex min-h-[60vh] items-center justify-center overflow-hidden bg-[#0e1424] px-6 py-24"
     >
       {/* 背景グラデーション */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#060b18] via-[#020617] to-[#060b18]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#151d30] via-[#0e1424] to-[#151d30]" />
 
       {/* オレンジの縦ライン装飾 */}
       <div className="absolute left-1/2 top-0 h-24 w-[1px] -translate-x-1/2 bg-gradient-to-b from-transparent to-[#f97316]/40" />
@@ -45,10 +45,10 @@ export default function LyricsQuote() {
         <p className="mb-6 font-[var(--font-sans-mod)] text-xs tracking-[0.4em] text-[#f97316]">
           LYRICS
         </p>
-        <blockquote className="font-[var(--font-serif-ja)] text-3xl font-bold leading-loose text-[#f5f0e8] md:text-5xl md:leading-loose">
+        <blockquote className="font-[var(--font-serif-ja)] text-3xl font-bold leading-loose text-[#faf7f2] md:text-5xl md:leading-loose">
           {lyric.line}
         </blockquote>
-        <p className="mt-6 font-[var(--font-serif-ja)] text-sm text-[#a89880]">
+        <p className="mt-6 font-[var(--font-serif-ja)] text-sm text-[#d6cdc0]">
           — {lyric.song}
         </p>
       </motion.div>

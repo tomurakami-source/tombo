@@ -22,7 +22,7 @@ export default function FirstTimeGuide() {
   return (
     <section
       id="first-time"
-      className="relative scroll-mt-8 border-t border-[#f97316]/15 bg-[#020617] py-24 px-4"
+      className="relative scroll-mt-8 border-t border-[#f97316]/15 bg-[#0e1424] py-24 px-4"
     >
       {/* Section divider */}
       <div className="mx-auto mb-14 max-w-4xl">
@@ -41,10 +41,10 @@ export default function FirstTimeGuide() {
           <p className="font-[var(--font-sans-mod)] text-[11px] tracking-[0.3em] text-[#f97316] uppercase">
             初めて・久しぶりのライブハウスへ
           </p>
-          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold leading-relaxed text-[#f5f0e8] md:text-2xl">
+          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold leading-relaxed text-[#faf7f2] md:text-2xl">
             仕事カバンのまま来て、お目当てだけ観て帰っても大丈夫。
           </h2>
-          <p className="mt-3 font-[var(--font-serif-ja)] text-sm leading-loose text-[#a89880]">
+          <p className="mt-3 font-[var(--font-serif-ja)] text-sm leading-loose text-[#d6cdc0]">
             ライブハウスは久しぶり、あるいは初めてという方へ。
             昔のように構えず足を運べるよう、当日のリアルな勝手だけシンプルにまとめました。
           </p>
@@ -55,15 +55,15 @@ export default function FirstTimeGuide() {
           {GUIDE_CARDS.map((card) => (
             <article
               key={card.num}
-              className="border border-[#f97316]/20 bg-[#0a0f1e] p-6 transition-colors duration-300 hover:border-[#f97316]/45"
+              className="border border-[#fb923c]/30 bg-[#1c263d] p-6 transition-colors duration-300 hover:border-[#f97316]/45"
             >
               <span className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.25em] text-[#f97316]">
                 POINT {card.num}
               </span>
-              <h3 className="mt-3 font-[var(--font-serif-ja)] text-base font-bold text-[#f5f0e8]">
+              <h3 className="mt-3 font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2]">
                 {card.title}
               </h3>
-              <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-[1.95] text-[#a89880] md:text-[13px]">
+              <p className="mt-3 font-[var(--font-serif-ja)] text-sm leading-[1.95] text-[#d6cdc0]">
                 {card.body}
               </p>
             </article>
@@ -72,19 +72,19 @@ export default function FirstTimeGuide() {
 
         {/* Subtle bottom actions */}
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-t border-[#f97316]/15 pt-8">
-          <p className="font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]">
+          <p className="font-[var(--font-serif-ja)] text-sm leading-relaxed text-[#d6cdc0]">
             会場や料金・ドリンク代などの詳細は公演ページでご案内しています。予定の合う日にふらっとどうぞ。
           </p>
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               href="/reserve"
-              className="inline-block border border-[#f97316] bg-[#f97316] px-5 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#020617] transition-all hover:bg-transparent hover:text-[#f97316]"
+              className="inline-block border border-[#f97316] bg-[#f97316] px-5 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#0b1020] transition-all hover:bg-transparent hover:text-[#f97316]"
             >
               次回ライブの案内を見る →
             </Link>
             <a
               href="#faq"
-              className="inline-block border border-[#f97316]/35 px-5 py-3 font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f5f0e8]"
+              className="inline-block border border-[#f97316]/35 px-5 py-3 font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#d6cdc0] transition-colors hover:border-[#f97316] hover:text-[#faf7f2]"
             >
               よくある質問へ ↓
             </a>

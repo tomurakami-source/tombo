@@ -52,7 +52,7 @@ export default function Hero({ upcomingLives = [] }: Props) {
 
       {/* Dark overlay for text readability */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#020617]/55 via-[#020617]/20 to-[#020617]/75"
+        className="absolute inset-0 bg-gradient-to-b from-[#0e1424]/38 via-[#0e1424]/12 to-[#0e1424]/62"
         aria-hidden="true"
       />
 
@@ -77,7 +77,7 @@ export default function Hero({ upcomingLives = [] }: Props) {
 
         {/* Band name */}
         <h1
-          className="glitch-text mb-5 font-[var(--font-sans-mod)] text-5xl font-black tracking-tight text-[#f5f0e8] md:text-7xl lg:text-8xl fade-in-up"
+          className="glitch-text mb-5 font-[var(--font-sans-mod)] text-5xl font-black tracking-tight text-[#faf7f2] md:text-7xl lg:text-8xl fade-in-up"
           data-text="The Tonbo Bunch"
           style={{ animationDelay: "0.4s", opacity: 0 }}
         >
@@ -86,13 +86,13 @@ export default function Hero({ upcomingLives = [] }: Props) {
 
         {/* Tagline */}
         <p
-          className="mb-1.5 font-[var(--font-serif-ja)] text-lg text-[#f5f0e8]/85 md:text-2xl fade-in-up"
+          className="mb-1.5 font-[var(--font-serif-ja)] text-lg text-[#faf7f2]/85 md:text-2xl fade-in-up"
           style={{ animationDelay: "0.6s", opacity: 0 }}
         >
           平成の熱狂を、令和のビートで。
         </p>
         <p
-          className="mb-6 font-[var(--font-serif-ja)] text-sm text-[#a89880] md:text-lg fade-in-up"
+          className="mb-6 font-[var(--font-serif-ja)] text-sm text-[#d6cdc0] md:text-lg fade-in-up"
           style={{ animationDelay: "0.7s", opacity: 0 }}
         >
           新しいロックンロールの夜明け。
@@ -103,7 +103,7 @@ export default function Hero({ upcomingLives = [] }: Props) {
           <a
             href="#live"
             onClick={() => trackEvent("click_hero_live_badge")}
-            className="fade-in-up mb-7 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border border-[#f97316]/60 bg-[#020617]/80 px-4 py-2 text-xs text-[#f5f0e8] backdrop-blur-sm transition-colors hover:border-[#f97316] hover:bg-[#f97316]/15"
+            className="fade-in-up mb-7 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border border-[#f97316]/60 bg-[#0e1424]/80 px-4 py-2 text-xs text-[#faf7f2] backdrop-blur-sm transition-colors hover:border-[#f97316] hover:bg-[#f97316]/15"
             style={{ animationDelay: "0.8s", opacity: 0 }}
           >
             <span className="font-[var(--font-sans-mod)] font-black tracking-[0.15em] text-[#f97316]">
@@ -112,15 +112,15 @@ export default function Hero({ upcomingLives = [] }: Props) {
             <span className="font-[var(--font-serif-ja)] font-bold">
               {upcomingLive.label}
             </span>
-            <span className="text-[#a89880]">｜</span>
+            <span className="text-[#d6cdc0]">｜</span>
             <span className="font-[var(--font-serif-ja)]">{upcomingLive.venue}</span>
             {upcomingLive.status === "soldout" && (
-              <span className="ml-1 bg-red-600 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#f5f0e8]">
+              <span className="ml-1 bg-red-600 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#faf7f2]">
                 SOLD OUT
               </span>
             )}
             {extraCount > 0 && (
-              <span className="ml-1 bg-[#f97316] px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#020617]">
+              <span className="ml-1 bg-[#f97316] px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#0b1020]">
                 ＋他{extraCount}公演
               </span>
             )}
@@ -136,7 +136,7 @@ export default function Hero({ upcomingLives = [] }: Props) {
             <Link
               href="/reserve"
               onClick={() => trackEvent("click_hero_reserve")}
-              className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.18em] text-[#020617] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
+              className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.18em] text-[#0b1020] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
             >
               ライブを予約する
             </Link>
@@ -144,7 +144,7 @@ export default function Hero({ upcomingLives = [] }: Props) {
             <a
               href="#notify"
               onClick={() => trackEvent("click_hero_notify")}
-              className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.16em] text-[#020617] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
+              className="btn-reserve inline-block w-full rounded-none border-2 border-[#f97316] bg-[#f97316] px-9 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.16em] text-[#0b1020] uppercase transition-all duration-300 hover:bg-transparent hover:text-[#f97316] sm:w-auto"
             >
               次回ライブ案内を受け取る ↓
             </a>
@@ -152,9 +152,9 @@ export default function Hero({ upcomingLives = [] }: Props) {
           <a
             href="#discography"
             onClick={() => trackEvent("click_hero_preview")}
-            className="inline-block w-full rounded-none border border-[#f5f0e8]/50 bg-[#020617]/70 px-7 py-4 font-[var(--font-sans-mod)] text-sm font-bold tracking-[0.15em] text-[#f5f0e8] backdrop-blur-sm transition-all duration-300 hover:border-[#f97316] hover:text-[#f97316] sm:w-auto"
+            className="inline-block w-full rounded-none border-2 border-[#faf7f2] bg-[#faf7f2] px-7 py-4 font-[var(--font-sans-mod)] text-sm font-black tracking-[0.15em] text-[#0e1424] shadow-lg transition-all duration-300 hover:border-[#fbbf24] hover:bg-[#fbbf24] sm:w-auto"
           >
-            新曲を35秒試聴する ↓
+            ♪ 新曲を35秒試聴する ↓
           </a>
         </div>
       </div>
@@ -162,7 +162,7 @@ export default function Hero({ upcomingLives = [] }: Props) {
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2">
         <div className="flex flex-col items-center gap-1">
-          <span className="text-xs tracking-[0.3em] text-[#a89880]">SCROLL</span>
+          <span className="text-xs tracking-[0.3em] text-[#d6cdc0]">SCROLL</span>
           <div className="h-8 w-[1px] bg-gradient-to-b from-[#f97316] to-transparent animate-pulse" />
         </div>
       </div>

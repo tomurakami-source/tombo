@@ -120,14 +120,14 @@ export default function ReserveForm({
   if (status === "soldout") {
     return (
       <div className="mx-auto max-w-xl space-y-6">
-        <div className="relative border-2 border-red-500/50 bg-[#0a0f1e] p-7 text-center md:p-9">
+        <div className="relative border-2 border-red-500/50 bg-[#1c263d] p-7 text-center md:p-9">
           <p className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.3em] text-red-400 uppercase">
             SOLD OUT
           </p>
-          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
+          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
             本公演のチケットは完売しました
           </h2>
-          <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-loose text-[#a89880]">
+          <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0]">
             たくさんのご予約ありがとうございます。
             <br />
             次回ライブやキャンセル放出・初ワンマン先行のご案内は、お知らせメール（月1回以下・無料）にてお届けします。
@@ -135,13 +135,13 @@ export default function ReserveForm({
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/#notify"
-              className="inline-block bg-[#f97316] px-6 py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.14em] text-[#020617] transition-colors hover:bg-[#ea6c0a]"
+              className="inline-block bg-[#f97316] px-6 py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.14em] text-[#0b1020] transition-colors hover:bg-[#ea6c0a]"
             >
               次回お知らせメールに登録 →
             </Link>
             <Link
               href="/"
-              className="inline-block border border-[#f97316]/40 px-6 py-3.5 font-[var(--font-sans-mod)] text-xs tracking-[0.14em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f5f0e8]"
+              className="inline-block border border-[#f97316]/40 px-6 py-3.5 font-[var(--font-sans-mod)] text-xs tracking-[0.14em] text-[#d6cdc0] transition-colors hover:border-[#f97316] hover:text-[#faf7f2]"
             >
               トップページへ戻る
             </Link>
@@ -251,23 +251,23 @@ export default function ReserveForm({
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
             </svg>
           </div>
-          <h2 className="font-[var(--font-serif-ja)] text-3xl font-bold text-[#f5f0e8]">
+          <h2 className="font-[var(--font-serif-ja)] text-3xl font-bold text-[#faf7f2]">
             予約が完了しました
           </h2>
-          <p className="mt-3 font-[var(--font-serif-ja)] text-sm text-[#a89880]">
+          <p className="mt-3 font-[var(--font-serif-ja)] text-sm text-[#d6cdc0]">
             {name} 様 ／ {attendeeCount} 名様（
             {ticketType === "pair" && hasPairOption ? `ペア割 ${count}組` : `通常 ${count}枚`}）
           </p>
-          <p className="mt-1 font-[var(--font-serif-ja)] text-sm text-[#a89880]">
+          <p className="mt-1 font-[var(--font-serif-ja)] text-sm text-[#d6cdc0]">
             {formattedEventDate}｜{liveVenue}
           </p>
         </div>
 
-        <div className="mb-6 border border-[#f97316]/45 bg-[#f97316]/10 p-4 text-left font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#f5f0e8]">
+        <div className="mb-6 border border-[#f97316]/45 bg-[#f97316]/10 p-4 text-left font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#faf7f2]">
           <p className="font-bold text-[#f97316]">
             ※自動返信メールは送信されません（画面保存のお願い）
           </p>
-          <p className="mt-1 text-[#f5f0e8]/90">
+          <p className="mt-1 text-[#faf7f2]/90">
             当日のスムーズな入場のため、この完了画面をスクリーンショット等で保存してください。予約の変更・キャンセルは公演前日までに公式X（
             <a
               href="https://twitter.com/the_tonbo_bunch"
@@ -281,7 +281,7 @@ export default function ReserveForm({
           </p>
         </div>
 
-        <div className="mb-6 border border-[#f97316]/20 bg-[#0a0f1e] p-6">
+        <div className="mb-6 border border-[#fb923c]/30 bg-[#1c263d] p-6">
           <p className="mb-4 font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#f97316]">
             予約内容
           </p>
@@ -317,7 +317,7 @@ export default function ReserveForm({
             ].map(({ label, value }) => (
               <div key={label} className="flex gap-4">
                 <dt className="w-32 shrink-0 text-[#f97316]">{label}</dt>
-                <dd className="break-all text-[#f5f0e8]">{value}</dd>
+                <dd className="break-all text-[#faf7f2]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -329,10 +329,10 @@ export default function ReserveForm({
             <p className="font-[var(--font-sans-mod)] text-xs tracking-[0.25em] text-[#06c755] uppercase">
               OFFICIAL LINE
             </p>
-            <p className="mt-2 font-[var(--font-serif-ja)] text-sm font-bold text-[#f5f0e8]">
+            <p className="mt-2 font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2]">
               当日の行き方リマインド＆次回先行案内をLINEで受け取る
             </p>
-            <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#a89880]">
+            <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
               配信は月1〜2回のみ。今後のワンマン先行予約パスワードもLINEからお届けします。
             </p>
             <a
@@ -340,7 +340,7 @@ export default function ReserveForm({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("click_line_cta", { location: "reserve_complete" })}
-              className="mt-4 inline-block w-full bg-[#06c755] py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#020617] transition-opacity hover:opacity-90"
+              className="mt-4 inline-block w-full bg-[#06c755] py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#0b1020] transition-opacity hover:opacity-90"
             >
               公式LINEを友だち追加する ↗
             </a>
@@ -355,7 +355,7 @@ export default function ReserveForm({
         <div className="mt-8 text-center">
           <Link
             href="/"
-            className="font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#a89880] transition-colors hover:text-[#f97316]"
+            className="font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#d6cdc0] transition-colors hover:text-[#f97316]"
           >
             ← TOPに戻る
           </Link>
@@ -367,7 +367,7 @@ export default function ReserveForm({
   if (step === "confirm") {
     return (
       <div className="mx-auto max-w-xl">
-        <div className="relative border border-[#f97316]/30 bg-[#0a0f1e] p-8 md:p-10">
+        <div className="relative border border-[#fb923c]/40 bg-[#1c263d] p-8 md:p-10">
           <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#f97316]" />
           <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#f97316]" />
           <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#f97316]" />
@@ -376,7 +376,7 @@ export default function ReserveForm({
           <p className="mb-6 font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#f97316]">
             CONFIRM
           </p>
-          <h2 className="mb-8 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
+          <h2 className="mb-8 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
             以下の内容で取り置き予約しますか？
           </h2>
 
@@ -421,7 +421,7 @@ export default function ReserveForm({
             ].map(({ label, value }) => (
               <div key={label} className="flex gap-4 text-sm">
                 <dt className="w-32 shrink-0 text-[#f97316]">{label}</dt>
-                <dd className="break-all text-[#f5f0e8]">{value}</dd>
+                <dd className="break-all text-[#faf7f2]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -440,7 +440,7 @@ export default function ReserveForm({
               type="button"
               onClick={() => setStep("form")}
               disabled={submitting}
-              className="flex-1 border border-[#f97316]/40 py-4 font-[var(--font-sans-mod)] text-sm tracking-[0.1em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f5f0e8]"
+              className="flex-1 border border-[#f97316]/40 py-4 font-[var(--font-sans-mod)] text-sm tracking-[0.1em] text-[#d6cdc0] transition-colors hover:border-[#f97316] hover:text-[#faf7f2]"
             >
               ← 修正する
             </button>
@@ -448,7 +448,7 @@ export default function ReserveForm({
               type="button"
               disabled={submitting}
               onClick={handleSubmitReservation}
-              className="btn-reserve flex-1 bg-[#f97316] py-4 font-[var(--font-sans-mod)] text-sm font-black tracking-[0.2em] text-[#020617] uppercase transition-all duration-300 hover:bg-[#ea6c0a] active:scale-95 disabled:opacity-50"
+              className="btn-reserve flex-1 bg-[#f97316] py-4 font-[var(--font-sans-mod)] text-sm font-black tracking-[0.2em] text-[#0b1020] uppercase transition-all duration-300 hover:bg-[#ea6c0a] active:scale-95 disabled:opacity-50"
             >
               {submitting ? "送信中..." : "この内容で予約する"}
             </button>
@@ -462,14 +462,14 @@ export default function ReserveForm({
 
   const renderReserveFormBody = () => (
     <form onSubmit={handleConfirm} noValidate>
-      <div className="relative border border-[#f97316]/30 bg-[#0a0f1e] p-8 md:p-10">
+      <div className="relative border border-[#fb923c]/40 bg-[#1c263d] p-8 md:p-10">
         <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#f97316]" />
         <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#f97316]" />
         <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#f97316]" />
         <span className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#f97316]" />
 
         {ticketUrl && (
-          <p className="mb-6 font-[var(--font-sans-mod)] text-xs tracking-[0.25em] text-[#a89880]">
+          <p className="mb-6 font-[var(--font-sans-mod)] text-xs tracking-[0.25em] text-[#d6cdc0]">
             AUXILIARY ／ 当日現金払い（移行期・補助取り置き予約）
           </p>
         )}
@@ -489,8 +489,8 @@ export default function ReserveForm({
                 }}
                 className={`border p-4 text-left transition-colors ${
                   ticketType === "regular"
-                    ? "border-[#f97316] bg-[#f97316]/15 text-[#f5f0e8]"
-                    : "border-[#f97316]/25 bg-[#020617] text-[#a89880]"
+                    ? "border-[#f97316] bg-[#f97316]/15 text-[#faf7f2]"
+                    : "border-[#fb923c]/35 bg-[#0e1424] text-[#d6cdc0]"
                 }`}
               >
                 <span className="block text-sm font-bold">通常チケット（1名）</span>
@@ -509,8 +509,8 @@ export default function ReserveForm({
                 }}
                 className={`border p-4 text-left transition-colors ${
                   ticketType === "pair"
-                    ? "border-[#f97316] bg-[#f97316]/15 text-[#f5f0e8]"
-                    : "border-[#f97316]/25 bg-[#020617] text-[#a89880]"
+                    ? "border-[#f97316] bg-[#f97316]/15 text-[#faf7f2]"
+                    : "border-[#fb923c]/35 bg-[#0e1424] text-[#d6cdc0]"
                 }`}
               >
                 <span className="block text-sm font-bold">ペア割（2名セット）</span>
@@ -522,7 +522,7 @@ export default function ReserveForm({
               </button>
             </div>
             {ticketType === "pair" && (
-              <p className="mt-3 border-l-2 border-[#f97316] pl-3 font-[var(--font-serif-ja)] text-xs text-[#a89880]">
+              <p className="mt-3 border-l-2 border-[#f97316] pl-3 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
                 ※ペア割は1予約につき2名様分です。当日は必ず2名様お揃いの上で同時入場をお願いいたします。
               </p>
             )}
@@ -547,7 +547,7 @@ export default function ReserveForm({
             }}
             placeholder="山田 太郎"
             autoComplete="name"
-            className="w-full border border-[#f97316]/30 bg-[#020617] px-4 py-4 font-[var(--font-serif-ja)] text-base text-[#f5f0e8] placeholder-[#a89880]/40 outline-none transition-colors focus:border-[#f97316]"
+            className="w-full border border-[#fb923c]/40 bg-[#0e1424] px-4 py-4 font-[var(--font-serif-ja)] text-base text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none transition-colors focus:border-[#f97316]"
           />
           {nameError && (
             <p className="mt-2 text-xs text-red-400" role="alert">
@@ -574,7 +574,7 @@ export default function ReserveForm({
             }}
             placeholder="example@email.com"
             autoComplete="email"
-            className="w-full border border-[#f97316]/30 bg-[#020617] px-4 py-4 font-[var(--font-sans-mod)] text-base text-[#f5f0e8] placeholder-[#a89880]/40 outline-none transition-colors focus:border-[#f97316]"
+            className="w-full border border-[#fb923c]/40 bg-[#0e1424] px-4 py-4 font-[var(--font-sans-mod)] text-base text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none transition-colors focus:border-[#f97316]"
           />
           {emailError && (
             <p className="mt-2 text-xs text-red-400" role="alert">
@@ -599,7 +599,7 @@ export default function ReserveForm({
               −
             </button>
             <span
-              className="w-10 text-center font-[var(--font-sans-mod)] text-4xl font-black tabular-nums text-[#f5f0e8]"
+              className="w-10 text-center font-[var(--font-sans-mod)] text-4xl font-black tabular-nums text-[#faf7f2]"
               aria-live="polite"
             >
               {count}
@@ -615,7 +615,7 @@ export default function ReserveForm({
             >
               ＋
             </button>
-            <span className="font-[var(--font-serif-ja)] text-sm text-[#a89880]">
+            <span className="font-[var(--font-serif-ja)] text-sm text-[#d6cdc0]">
               {ticketType === "pair" && hasPairOption
                 ? `組（計 ${attendeeCount} 名様）`
                 : "枚"}
@@ -628,7 +628,7 @@ export default function ReserveForm({
           <div>
             <label
               htmlFor="source"
-              className="mb-2 block font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#a89880]"
+              className="mb-2 block font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#d6cdc0]"
             >
               どこで知りましたか？（任意）
             </label>
@@ -636,7 +636,7 @@ export default function ReserveForm({
               id="source"
               value={source}
               onChange={(e) => setSource(e.target.value)}
-              className="w-full border border-[#f97316]/25 bg-[#020617] px-3 py-3 font-[var(--font-serif-ja)] text-sm text-[#f5f0e8] outline-none focus:border-[#f97316]"
+              className="w-full border border-[#fb923c]/35 bg-[#0e1424] px-3 py-3 font-[var(--font-serif-ja)] text-sm text-[#faf7f2] outline-none focus:border-[#f97316]"
             >
               <option value="">選択してください</option>
               {SOURCE_OPTIONS.map((opt) => (
@@ -649,7 +649,7 @@ export default function ReserveForm({
           <div>
             <label
               htmlFor="referrer"
-              className="mb-2 block font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#a89880]"
+              className="mb-2 block font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#d6cdc0]"
             >
               紹介者名（任意）
             </label>
@@ -660,14 +660,14 @@ export default function ReserveForm({
               onChange={(e) => setReferrer(e.target.value)}
               placeholder="例：カミジョウ / たろう"
               maxLength={32}
-              className="w-full border border-[#f97316]/25 bg-[#020617] px-3 py-3 font-[var(--font-serif-ja)] text-sm text-[#f5f0e8] placeholder-[#a89880]/40 outline-none focus:border-[#f97316]"
+              className="w-full border border-[#fb923c]/35 bg-[#0e1424] px-3 py-3 font-[var(--font-serif-ja)] text-sm text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none focus:border-[#f97316]"
             />
           </div>
         </div>
 
         {/* LINEクーポン任意適用（LINE公式URL＋割引設定あり＆通常券のみ） */}
         {hasLineCouponOption && ticketType === "regular" && (
-          <label className="mb-7 flex cursor-pointer items-start gap-3 border border-[#06c755]/30 bg-[#06c755]/5 p-4 text-xs text-[#f5f0e8]">
+          <label className="mb-7 flex cursor-pointer items-start gap-3 border border-[#06c755]/30 bg-[#06c755]/5 p-4 text-xs text-[#faf7f2]">
             <input
               type="checkbox"
               checked={useLineCoupon}
@@ -685,15 +685,15 @@ export default function ReserveForm({
         )}
 
         {/* 次回ライブ・初ワンマン先行案内メール（任意オプトイン・デフォルトOFF） */}
-        <label className="mb-7 flex cursor-pointer items-start gap-3 border border-[#f97316]/25 bg-[#020617] p-4 text-xs text-[#f5f0e8]">
+        <label className="mb-7 flex cursor-pointer items-start gap-3 border border-[#fb923c]/35 bg-[#0e1424] p-4 text-xs text-[#faf7f2]">
           <input
             type="checkbox"
             checked={optInNews}
             onChange={(e) => setOptInNews(e.target.checked)}
             className="mt-0.5 h-4 w-4 shrink-0 accent-[#f97316]"
           />
-          <span className="font-[var(--font-serif-ja)] leading-relaxed text-[#a89880]">
-            <strong className="text-[#f5f0e8]">
+          <span className="font-[var(--font-serif-ja)] leading-relaxed text-[#d6cdc0]">
+            <strong className="text-[#faf7f2]">
               今後のライブ・初ワンマン先行お知らせメールを受け取る（任意）
             </strong>
             <br />
@@ -702,8 +702,8 @@ export default function ReserveForm({
         </label>
 
         {/* Price Summary（1D 600円込みの総額明記） */}
-        <div className="mb-8 border border-[#f97316]/25 bg-[#020617] p-5">
-          <div className="flex justify-between text-sm text-[#a89880]">
+        <div className="mb-8 border border-[#fb923c]/35 bg-[#0e1424] p-5">
+          <div className="flex justify-between text-sm text-[#d6cdc0]">
             <span>
               チケット代（
               {ticketType === "pair" && hasPairOption
@@ -719,7 +719,7 @@ export default function ReserveForm({
               <span>− ¥{couponDeduction.toLocaleString()}</span>
             </div>
           )}
-          <div className="mt-2 flex justify-between text-sm text-[#a89880]">
+          <div className="mt-2 flex justify-between text-sm text-[#d6cdc0]">
             <span>
               {drinkFee !== null
                 ? `入場時ドリンク代（¥${drinkFee.toLocaleString()} × ${attendeeCount}名）`
@@ -727,16 +727,16 @@ export default function ReserveForm({
             </span>
             <span>{drinkFee !== null ? `¥${drinkTotal.toLocaleString()}` : "別途"}</span>
           </div>
-          <div className="mt-3 flex items-baseline justify-between border-t border-[#f97316]/20 pt-3">
-            <span className="text-sm font-bold text-[#f5f0e8]">
+          <div className="mt-3 flex items-baseline justify-between border-t border-[#fb923c]/30 pt-3">
+            <span className="text-sm font-bold text-[#faf7f2]">
               {drinkFee !== null ? `当日お支払総額（${attendeeCount}名様分）` : `チケット小計（${attendeeCount}名様分）`}
             </span>
             <span className="font-[var(--font-sans-mod)] text-2xl font-black text-[#f97316]">
               ¥{grandTotal.toLocaleString()}
-              {drinkFee === null && <span className="ml-1 text-xs font-normal text-[#a89880]">＋1D別</span>}
+              {drinkFee === null && <span className="ml-1 text-xs font-normal text-[#d6cdc0]">＋1D別</span>}
             </span>
           </div>
-          <p className="mt-2 text-xs text-[#a89880]/70">
+          <p className="mt-2 text-xs text-[#d6cdc0]/70">
             {drinkFee !== null
               ? "※予約は無料です。当日受付にて現金でお支払いください。"
               : "※予約は無料です。当日受付にてチケット代＋会場所定のドリンク代を現金でお支払いください。"}
@@ -745,7 +745,7 @@ export default function ReserveForm({
 
         <button
           type="submit"
-          className="btn-reserve w-full bg-[#f97316] py-5 font-[var(--font-sans-mod)] text-sm font-black tracking-[0.2em] text-[#020617] uppercase transition-all duration-300 hover:bg-[#ea6c0a] active:scale-95"
+          className="btn-reserve w-full bg-[#f97316] py-5 font-[var(--font-sans-mod)] text-sm font-black tracking-[0.2em] text-[#0b1020] uppercase transition-all duration-300 hover:bg-[#ea6c0a] active:scale-95"
         >
           内容を確認する →
         </button>
@@ -757,14 +757,14 @@ export default function ReserveForm({
     <div className="mx-auto max-w-xl space-y-8">
       {/* 1. 本番標準：TIGET一本化（事前オンライン決済・手数料0円） */}
       {ticketUrl ? (
-        <div className="relative border-2 border-[#f97316] bg-[#0a0f1e] p-6 md:p-8">
+        <div className="relative border-2 border-[#f97316] bg-[#1c263d] p-6 md:p-8">
           <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.25em] text-[#f97316] uppercase">
             OFFICIAL TICKET ／ TIGET オンライン予約
           </p>
-          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
+          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
             スマホで予約＆QR入場
           </h2>
-          <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]">
+          <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
             {drinkFee !== null
               ? `決済方法・手数料の詳細はTIGET販売ページにてご確認ください。当日は受付でQR提示＋ドリンク代 ¥${drinkFee.toLocaleString()} でスムーズに入場できます。`
               : "決済方法・手数料の詳細はTIGET販売ページにてご確認ください。当日は受付でQR提示＋会場所定のドリンク代でスムーズに入場できます。"}
@@ -775,7 +775,7 @@ export default function ReserveForm({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackEvent("click_ticket_cta", { cta_type: "regular", live_slug: liveSlug })}
-              className="block bg-[#f97316] px-4 py-4 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#020617] transition-colors hover:bg-[#ea6c0a]"
+              className="block bg-[#f97316] px-4 py-4 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#0b1020] transition-colors hover:bg-[#ea6c0a]"
             >
               通常チケット購入（TIGET） ↗
               <span className="mt-1 block text-[11px] font-bold">
@@ -790,7 +790,7 @@ export default function ReserveForm({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("click_ticket_cta", { cta_type: "pair", live_slug: liveSlug })}
-                className="block border border-[#f97316] bg-[#f97316]/15 px-4 py-4 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#f5f0e8] transition-colors hover:bg-[#f97316] hover:text-[#020617]"
+                className="block border border-[#f97316] bg-[#f97316]/15 px-4 py-4 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#faf7f2] transition-colors hover:bg-[#f97316] hover:text-[#0b1020]"
               >
                 ペア割（2名分）購入（TIGET） ↗
                 <span className="mt-1 block text-[11px] font-normal">
@@ -802,21 +802,21 @@ export default function ReserveForm({
             )}
           </div>
           {hasPairOption && (
-            <p className="mt-4 border-l-2 border-[#f97316] pl-3 font-[var(--font-serif-ja)] text-xs text-[#a89880]">
+            <p className="mt-4 border-l-2 border-[#f97316] pl-3 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
               ※ペア割は1購入につきQRコード1枚の発行となります。当日は必ず2名様お揃いの上で同時入場をお願いいたします。
             </p>
           )}
         </div>
       ) : !hasReserveForm ? (
         /* 2. 発売前（TIGET URL未設定・取り置き無効） */
-        <div className="relative border border-[#f97316]/40 bg-[#0a0f1e] p-6 text-center md:p-8">
+        <div className="relative border border-[#f97316]/40 bg-[#1c263d] p-6 text-center md:p-8">
           <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.25em] text-[#f97316] uppercase">
             TICKET PREPARING
           </p>
-          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
+          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
             チケット発売準備中（TIGET準備完了次第公開）
           </h2>
-          <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-loose text-[#a89880]">
+          <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0]">
             本公演のチケット販売ページ（TIGET）を準備中です。
             <br />
             発売開始のお知らせ・先行予約案内はお知らせメールおよび公式SNSにていち早くお届けします。
@@ -827,8 +827,8 @@ export default function ReserveForm({
       {/* 3. 移行期・補助取り置きフォーム（enableReserveForm: true の公演のみ表示） */}
       {hasReserveForm &&
         (ticketUrl ? (
-          <details className="border border-[#f97316]/25 bg-[#0a0f1e]/60 p-4">
-            <summary className="cursor-pointer font-[var(--font-serif-ja)] text-xs font-bold text-[#a89880] hover:text-[#f97316]">
+          <details className="border border-[#fb923c]/35 bg-[#1c263d]/60 p-4">
+            <summary className="cursor-pointer font-[var(--font-serif-ja)] text-xs font-bold text-[#d6cdc0] hover:text-[#f97316]">
               オンライン決済が難しい方向け：当日現金払い（補助取り置き予約）を開く
             </summary>
             <div className="mt-5">{renderReserveFormBody()}</div>
@@ -843,7 +843,7 @@ export default function ReserveForm({
           <p className="font-[var(--font-sans-mod)] text-xs tracking-[0.25em] text-[#06c755] uppercase">
             OFFICIAL LINE
           </p>
-          <p className="mt-2 font-[var(--font-serif-ja)] text-sm font-bold text-[#f5f0e8]">
+          <p className="mt-2 font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2]">
             当日の道順リマインド＆次回先行予約案内をLINEで受け取る
           </p>
           <a
@@ -851,26 +851,26 @@ export default function ReserveForm({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent("click_line_cta", { location: "reserve_page" })}
-            className="mt-4 inline-block w-full bg-[#06c755] py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#020617] transition-opacity hover:opacity-90"
+            className="mt-4 inline-block w-full bg-[#06c755] py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#0b1020] transition-opacity hover:opacity-90"
           >
             公式LINEを友だち追加する ↗
           </a>
         </div>
       ) : (
-        <div className="border border-[#f97316]/20 bg-[#0a0f1e] p-5 text-center">
-          <p className="font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]">
+        <div className="border border-[#fb923c]/30 bg-[#1c263d] p-5 text-center">
+          <p className="font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
             次回ライブ・初ワンマンの先行案内はお知らせメール（無料・月1通以下）および公式SNSでお届けしています。
           </p>
           <div className="mt-3 flex flex-wrap justify-center gap-3">
             <Link
               href="/#notify"
-              className="inline-block border border-[#f97316] bg-[#f97316]/15 px-5 py-2 font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.12em] text-[#f97316] transition-colors hover:bg-[#f97316] hover:text-[#020617]"
+              className="inline-block border border-[#f97316] bg-[#f97316]/15 px-5 py-2 font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.12em] text-[#f97316] transition-colors hover:bg-[#f97316] hover:text-[#0b1020]"
             >
               お知らせメールに登録 →
             </Link>
             <Link
               href="/#sns"
-              className="inline-block border border-[#f97316]/40 px-5 py-2 font-[var(--font-sans-mod)] text-xs tracking-[0.12em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+              className="inline-block border border-[#f97316]/40 px-5 py-2 font-[var(--font-sans-mod)] text-xs tracking-[0.12em] text-[#d6cdc0] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
             >
               公式SNS一覧 →
             </Link>

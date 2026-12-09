@@ -33,7 +33,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="faq" className="relative bg-[#060b18] py-24 px-4">
+    <section id="faq" className="relative bg-[#151d30] py-24 px-4">
       <div className="mx-auto mb-16 max-w-2xl">
         <div className="flex items-center gap-4">
           <div className="h-[1px] flex-1 bg-[#f97316]/30" />
@@ -42,7 +42,7 @@ export default function FAQ() {
           </span>
           <div className="h-[1px] flex-1 bg-[#f97316]/30" />
         </div>
-        <h2 className="mt-8 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
+        <h2 className="mt-8 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
           はじめての方へ
         </h2>
       </div>
@@ -51,7 +51,7 @@ export default function FAQ() {
         {FAQS.map((faq, i) => (
           <div
             key={i}
-            className="border border-[#f97316]/20 transition-all duration-300 hover:border-[#f97316]/40"
+            className="border border-[#fb923c]/30 transition-all duration-300 hover:border-[#f97316]/40"
           >
             <button
               type="button"
@@ -59,7 +59,7 @@ export default function FAQ() {
               className="flex w-full items-center justify-between px-6 py-5 text-left"
               aria-expanded={openIndex === i}
             >
-              <span className="font-[var(--font-serif-ja)] text-sm text-[#f5f0e8] md:text-base">
+              <span className="font-[var(--font-serif-ja)] text-sm text-[#faf7f2] md:text-base">
                 {faq.q}
               </span>
               <span
@@ -70,8 +70,8 @@ export default function FAQ() {
               </span>
             </button>
             {openIndex === i && (
-              <div className="border-t border-[#f97316]/20 px-6 pb-5 pt-4">
-                <p className="font-[var(--font-serif-ja)] text-sm leading-loose text-[#a89880]">
+              <div className="border-t border-[#fb923c]/30 px-6 pb-5 pt-4">
+                <p className="font-[var(--font-serif-ja)] text-sm leading-loose text-[#d6cdc0]">
                   {faq.a}
                 </p>
               </div>

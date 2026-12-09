@@ -35,14 +35,14 @@ export default function LegalModal() {
         <button
           type="button"
           onClick={() => handleOpen("tokushoho")}
-          className="font-[var(--font-serif-ja)] text-xs text-[#a89880]/70 underline underline-offset-4 transition-colors hover:text-[#f97316]"
+          className="font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]/70 underline underline-offset-4 transition-colors hover:text-[#f97316]"
         >
           特定商取引法に基づく表記
         </button>
         <button
           type="button"
           onClick={() => handleOpen("privacy")}
-          className="font-[var(--font-serif-ja)] text-xs text-[#a89880]/70 underline underline-offset-4 transition-colors hover:text-[#f97316]"
+          className="font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]/70 underline underline-offset-4 transition-colors hover:text-[#f97316]"
         >
           プライバシーポリシー
         </button>
@@ -58,11 +58,11 @@ export default function LegalModal() {
             if (e.target === e.currentTarget) setOpenType(null);
           }}
         >
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-[#f97316]/40 bg-[#0a0f1e] p-6 text-left md:p-8">
-            <div className="mb-6 flex items-center justify-between border-b border-[#f97316]/20 pb-4">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-[#f97316]/40 bg-[#1c263d] p-6 text-left md:p-8">
+            <div className="mb-6 flex items-center justify-between border-b border-[#fb923c]/30 pb-4">
               <h2
                 id="legal-modal-title"
-                className="font-[var(--font-serif-ja)] text-lg font-bold text-[#f5f0e8]"
+                className="font-[var(--font-serif-ja)] text-lg font-bold text-[#faf7f2]"
               >
                 {openType === "tokushoho"
                   ? "特定商取引法に基づく表記"
@@ -72,15 +72,15 @@ export default function LegalModal() {
                 type="button"
                 onClick={() => setOpenType(null)}
                 aria-label="閉じる"
-                className="flex h-9 w-9 items-center justify-center border border-[#f97316]/30 text-lg text-[#f5f0e8] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+                className="flex h-9 w-9 items-center justify-center border border-[#fb923c]/40 text-lg text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
               >
                 ×
               </button>
             </div>
 
             {openType === "tokushoho" ? (
-              <div className="space-y-4 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]">
-                <p className="border border-[#f97316]/30 bg-[#f97316]/10 p-3 text-[#f5f0e8]">
+              <div className="space-y-4 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
+                <p className="border border-[#fb923c]/40 bg-[#f97316]/10 p-3 text-[#faf7f2]">
                   ※現在、当日受付精算（無料取り置き）および事前オンライン決済（TIGET等）への対応を順次整備中です。事前オンライン決済の対象公演においては、販売開始時にTIGET販売ページおよび本表記へ確定の事業者名義・連絡先を表示いたします。
                 </p>
                 <dl className="space-y-3">
@@ -113,7 +113,7 @@ export default function LegalModal() {
                 </dl>
               </div>
             ) : (
-              <div className="space-y-4 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]">
+              <div className="space-y-4 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
                 <div>
                   <h3 className="font-bold text-[#f97316]">1. 取得する情報</h3>
                   <p className="mt-1">

@@ -28,7 +28,7 @@ const EP_TRACKS: TrackItem[] = [
     id: "ano-tsuki-wo-yurase",
     number: "02",
     title: "あの月を揺らせ",
-    subtitle: "現実を吹き飛ばす、40代の反撃アンセム",
+    subtitle: "理屈抜きで身体が動くロック・アンセム",
     lyricHook: "「こんな騒がしい夜に 何かが起きないはずはない」",
     src: "/audio/ano-tsuki-wo-yurase-preview.mp3",
     durationSec: 35,
@@ -150,18 +150,18 @@ export default function EpPreviewPlayer() {
   }
 
   return (
-    <div className="mb-12 border border-[#f97316]/40 bg-[#0a0f1e] p-6 md:p-8">
+    <div className="mb-12 border border-[#f97316]/40 bg-[#1c263d] p-6 md:p-8">
       <audio ref={audioRef} preload="none" />
 
-      <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#f97316]/20 pb-5 sm:flex-row sm:items-end">
+      <div className="mb-6 flex flex-col justify-between gap-3 border-b border-[#fb923c]/30 pb-5 sm:flex-row sm:items-end">
         <div>
           <p className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.35em] text-[#f97316] uppercase">
             2026 EP PREVIEW ／ 35 SEC
           </p>
-          <h3 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8] md:text-2xl">
+          <h3 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2] md:text-2xl">
             『何度目かの始まり』オリジナル3曲 試聴
           </h3>
-          <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#a89880]">
+          <p className="mt-1 font-[var(--font-serif-ja)] text-sm text-[#d6cdc0]">
             SNS動画で使用中の最新オリジナル音源（作詞・作曲：カミジョウテツヤ）をこの場ですぐ35秒試聴できます。
           </p>
         </div>
@@ -182,7 +182,7 @@ export default function EpPreviewPlayer() {
               className={`border p-4 transition-colors ${
                 isActive
                   ? "border-[#f97316] bg-[#f97316]/10"
-                  : "border-[#f97316]/20 bg-[#020617]/80 hover:border-[#f97316]/50"
+                  : "border-[#fb923c]/30 bg-[#0e1424]/80 hover:border-[#f97316]/50"
               }`}
             >
               <div className="flex items-center gap-4">
@@ -190,10 +190,10 @@ export default function EpPreviewPlayer() {
                   type="button"
                   onClick={() => handleToggle(track)}
                   aria-label={`${track.title}を${isThisPlaying ? "一時停止" : "35秒試聴再生"}`}
-                  className={`flex h-12 w-12 shrink-0 items-center justify-center border transition-all active:scale-95 ${
+                  className={`flex h-12 w-12 shrink-0 items-center justify-center border-2 transition-all active:scale-95 ${
                     isThisPlaying
-                      ? "border-[#f97316] bg-[#f97316] text-[#020617]"
-                      : "border-[#f97316]/60 bg-[#0a0f1e] text-[#f97316] hover:bg-[#f97316] hover:text-[#020617]"
+                      ? "border-[#f97316] bg-[#f97316] text-[#0b1020] shadow-[0_0_16px_rgba(249,115,22,0.5)]"
+                      : "border-[#fb923c] bg-[#f97316]/25 text-[#fbbf24] hover:bg-[#f97316] hover:text-[#0b1020]"
                   }`}
                 >
                   {isThisPlaying ? (
@@ -209,20 +209,20 @@ export default function EpPreviewPlayer() {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-[var(--font-serif-ja)] text-base font-bold text-[#f5f0e8]">
+                    <p className="font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2]">
                       <span className="mr-2 font-[var(--font-sans-mod)] text-xs text-[#f97316]">
                         {track.number}
                       </span>
                       {track.title}
                     </p>
-                    <span className="font-[var(--font-sans-mod)] text-xs tabular-nums text-[#a89880]">
+                    <span className="font-[var(--font-sans-mod)] text-xs tabular-nums text-[#d6cdc0]">
                       {isActive ? `${formatTime(currentTime)} / ${formatTime(duration)}` : "0:35"}
                     </span>
                   </div>
                   <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#f97316]/90">
                     {track.lyricHook}
                   </p>
-                  <p className="mt-0.5 font-[var(--font-serif-ja)] text-xs text-[#a89880]">
+                  <p className="mt-0.5 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
                     {track.subtitle}
                   </p>
                 </div>
@@ -247,22 +247,22 @@ export default function EpPreviewPlayer() {
       )}
 
       {/* Bridge CTA from audio preview to Live Reservation */}
-      <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#f97316]/20 pt-5 sm:flex-row">
-        <p className="font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#f5f0e8]/90">
+      <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-[#fb923c]/30 pt-5 sm:flex-row">
+        <p className="font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#faf7f2]/90">
           気になった曲が1曲でもあれば、ぜひライブハウスの生音で。
         </p>
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           <Link
             href="/reserve"
             onClick={() => trackEvent("click_preview_to_reserve")}
-            className="bg-[#f97316] px-6 py-3 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#020617] transition-colors hover:bg-[#ea6c0a]"
+            className="bg-[#f97316] px-6 py-3 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#0b1020] transition-colors hover:bg-[#ea6c0a]"
           >
             次回ライブを予約する →
           </Link>
           <a
             href="#notify"
             onClick={() => trackEvent("click_preview_to_notify")}
-            className="border border-[#f97316]/40 px-5 py-3 text-center font-[var(--font-sans-mod)] text-xs tracking-[0.12em] text-[#f5f0e8] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
+            className="border border-[#f97316]/40 px-5 py-3 text-center font-[var(--font-sans-mod)] text-xs tracking-[0.12em] text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#f97316]"
           >
             先行お知らせ登録
           </a>

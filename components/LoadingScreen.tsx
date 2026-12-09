@@ -27,7 +27,7 @@ export default function LoadingScreen() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[9998] flex flex-col items-center justify-center bg-[#020617]"
+          className="fixed inset-0 z-[9998] flex flex-col items-center justify-center bg-[#0e1424]"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.8, ease: "easeInOut" }}
         >
@@ -58,7 +58,7 @@ export default function LoadingScreen() {
           </motion.p>
 
           {/* Band name typewriter */}
-          <h1 className="font-[var(--font-sans-mod)] text-3xl font-black tracking-tight text-[#f5f0e8] md:text-5xl">
+          <h1 className="font-[var(--font-sans-mod)] text-3xl font-black tracking-tight text-[#faf7f2] md:text-5xl">
             {BAND_NAME.split("").map((char, i) => (
               <motion.span
                 key={i}

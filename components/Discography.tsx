@@ -10,7 +10,7 @@ const LINKS = {
 
 export default function Discography() {
   return (
-    <section id="discography" className="relative bg-[#060b18] py-24 px-4">
+    <section id="discography" className="relative bg-[#151d30] py-24 px-4">
       {/* Section header */}
       <div className="mx-auto mb-12 max-w-4xl">
         <div className="flex items-center gap-4">
@@ -20,7 +20,7 @@ export default function Discography() {
           </span>
           <div className="h-[1px] flex-1 bg-[#f97316]/30" />
         </div>
-        <h2 className="mt-8 font-[var(--font-serif-ja)] text-2xl font-bold text-[#f5f0e8] md:text-3xl">
+        <h2 className="mt-8 font-[var(--font-serif-ja)] text-2xl font-bold text-[#faf7f2] md:text-3xl">
           発表作品・最新試聴
         </h2>
       </div>
@@ -30,7 +30,7 @@ export default function Discography() {
         <EpPreviewPlayer />
 
         {/* Streaming catalog label */}
-        <p className="mb-4 font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#a89880] uppercase">
+        <p className="mb-4 font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#d6cdc0] uppercase">
           STREAMING CATALOG ／ 配信中の楽曲
         </p>
 
