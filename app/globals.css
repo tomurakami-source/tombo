@@ -118,3 +118,12 @@ body {
 .btn-reserve {
   animation: pulse-orange 2.4s ease infinite;
 }
+
+/* Hide scrollbars cleanly for horizontal snap carousels */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
