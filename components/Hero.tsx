@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { filterActiveLivesClient } from "@/lib/liveDate";
@@ -22,10 +22,14 @@ type Props = {
 };
 
 export default function Hero({ upcomingLives = [] }: Props) {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [activeLives, setActiveLives] = useState<HeroLiveSummary[]>(upcomingLives);
   const { activeTrack, isPlaying, currentTime, duration, toggleTrack } = useAudioPreview();
 
   useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
     setActiveLives(filterActiveLivesClient(upcomingLives));
   }, [upcomingLives]);
 
@@ -52,22 +56,26 @@ export default function Hero({ upcomingLives = [] }: Props) {
       />
 
       <div className="mx-auto flex min-h-[calc(100svh-76px)] max-w-4xl flex-col justify-between px-4 md:min-h-0">
-        {/* 1. Real band photo centerpiece (TOP4 & TOP7: WebP LCP priority, no blocking video) */}
+        {/* 1. Compact MV video stage (brightened overlay + real band WebP poster fallback) */}
         <div className="relative overflow-hidden border border-[#fb923c]/35 bg-[#151d30]">
           <div className="aspect-[16/10] w-full overflow-hidden sm:aspect-[16/8]">
-            <img
-              src="/images/band/band-group-studio.webp"
-              alt="The Tonbo Bunch 3ピース実写バンドフォト（Vo/Gt カミジョウ、Ba ヨネ助、Dr ヨースケ）"
-              width={1280}
-              height={960}
-              fetchPriority="high"
-              decoding="async"
+            <video
+              ref={videoRef}
               className="h-full w-full object-cover object-center"
-            />
+              poster="/images/band/band-group-studio.webp"
+              muted
+              autoPlay
+              loop
+              playsInline
+              preload="auto"
+              aria-label="The Tonbo Bunch 公式MVダイジェスト映像"
+            >
+              <source src="/hero.mp4" type="video/mp4" />
+            </video>
           </div>
-          {/* Soft bottom legibility gradient only — keeps band faces bright and clear */}
+          {/* Soft bottom legibility gradient only — keeps MV visuals bright and clear */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e1424] via-[#0e1424]/25 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e1424]/90 via-[#0e1424]/20 to-transparent"
             aria-hidden="true"
           />
           <div className="absolute right-0 bottom-0 left-0 p-4 sm:p-6">

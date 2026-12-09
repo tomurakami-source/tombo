@@ -9,17 +9,17 @@ export default function LoadingScreen() {
   const [visible, setVisible] = useState(true);
   const [charIndex, setCharIndex] = useState(0);
 
-  // 文字を1文字ずつ表示
+  // 文字を1文字ずつ表示（テンポよく約0.8秒で完了）
   useEffect(() => {
     if (charIndex >= BAND_NAME.length) return;
-    const timer = setTimeout(() => setCharIndex((i) => i + 1), 80);
+    const timer = setTimeout(() => setCharIndex((i) => i + 1), 55);
     return () => clearTimeout(timer);
   }, [charIndex]);
 
-  // 全文字表示後、フェードアウト
+  // 全文字表示後、テンポよくフェードアウト
   useEffect(() => {
     if (charIndex < BAND_NAME.length) return;
-    const timer = setTimeout(() => setVisible(false), 900);
+    const timer = setTimeout(() => setVisible(false), 450);
     return () => clearTimeout(timer);
   }, [charIndex]);
 
@@ -27,9 +27,10 @@ export default function LoadingScreen() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[9998] flex flex-col items-center justify-center bg-[#0e1424]"
+          onClick={() => setVisible(false)}
+          className="fixed inset-0 z-[9998] flex cursor-pointer flex-col items-center justify-center bg-[#0e1424]"
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
+          transition={{ duration: 0.45, ease: "easeInOut" }}
         >
           {/* Film grain */}
           <div className="absolute inset-0 opacity-30 mix-blend-overlay pointer-events-none"

@@ -1,4 +1,5 @@
 import { AudioPreviewProvider } from "@/components/AudioPreviewContext";
+import LoadingScreen from "@/components/LoadingScreen";
 import Hero from "@/components/Hero";
 import Discography from "@/components/Discography";
 import LiveInfo from "@/components/LiveInfo";
@@ -86,6 +87,7 @@ export default function Home() {
           }}
         />
       )}
+      <LoadingScreen />
       <AudioPreviewProvider>
         <main>
           {/* Block 1: First View (Real Band Photo + 1-line Catch + Instant 35s Play + Primary CTA + 1-line Transparency) */}

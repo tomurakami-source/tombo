@@ -4,10 +4,16 @@ import HorizontalCarousel from "./HorizontalCarousel";
 
 const PHOTO_GALLERY = [
   {
-    src: "/images/band/hero-poster.webp",
-    alt: "The Tonbo Bunch 3ピース演奏シーン（カラー）",
+    src: "/images/band/band-group-studio.webp",
+    alt: "The Tonbo Bunch 3ピース正面バンドフォト（カラー）",
     tag: "3-PIECE BAND",
     caption: "Vo/Gt カミジョウ・B. ヨネ助・Dr. ヨースケ",
+  },
+  {
+    src: "/images/band/hero-poster.webp",
+    alt: "The Tonbo Bunch 3ピース演奏シーン（カラー）",
+    tag: "LIVE ACTION",
+    caption: "2026年撮影・最新3ピース演奏カット",
   },
   {
     src: "/images/band/gallery-live-bw.webp",
