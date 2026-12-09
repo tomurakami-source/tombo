@@ -5,19 +5,19 @@ const MEMBERS = [
     role: "Vo / Gt",
     name: "カミジョウ",
     desc: "CRACK BANQUET、C.メアリー&15を経て2021年始動。古き良き日本のロックと新解釈のロックンロールを志向。",
-    photo: "/member_kamijo.png",
+    photo: "/images/band/member-kamijo.webp",
   },
   {
     role: "B.",
     name: "ヨネ助",
     desc: "",
-    photo: "/member_yonesuke.png",
+    photo: "/images/band/member-yonesuke.webp",
   },
   {
     role: "Dr.",
     name: "ヨースケ",
     desc: "",
-    photo: "/member_yohsuke.png",
+    photo: "/images/band/member-yohsuke.webp",
   },
 ];
 
@@ -45,6 +45,25 @@ export default function Bio() {
           </blockquote>
         </div>
 
+        {/* 3-piece real band studio photo */}
+        <figure className="relative mb-12 overflow-hidden border border-[#f97316]/25 bg-[#0a0f1e]">
+          <div className="aspect-[4/3] w-full overflow-hidden">
+            <img
+              src="/images/band/band-group-studio.webp"
+              alt="The Tonbo Bunch 3ピース演奏フォト（Vo/Gt カミジョウ、Ba ヨネ助、Dr ヨースケ）"
+              width={1280}
+              height={960}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020617]/60 via-transparent to-transparent"
+            aria-hidden="true"
+          />
+        </figure>
+
         {/* Bio text */}
         <p className="mb-16 font-[var(--font-serif-ja)] text-sm leading-[2.2] text-[#a89880] md:text-base">
           ボーカル・カミジョウとドラマー・トッティがバーで偶然隣同士になり、音楽談義で意気投合し2021年結成。
@@ -66,8 +85,12 @@ export default function Bio() {
                 <div className="aspect-square overflow-hidden bg-[#0a0f1e]">
                   <img
                     src={m.photo}
-                    alt={m.name}
-                    className="h-full w-full object-cover"
+                    alt={`${m.name}（${m.role}）`}
+                    width={800}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
               ) : (
