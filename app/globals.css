@@ -2,22 +2,23 @@
 
 @theme {
   --color-orange-soot: #f97316;
-  --color-navy-deep: #0e1424;
-  --color-navy-alt: #151d30;
-  --color-navy-card: #1c263d;
+  --color-navy-deep: #121318;
+  --color-navy-alt: #181a22;
+  --color-navy-card: #20232e;
   --color-sepia-white: #faf7f2;
-  --color-film-gray: #d6cdc0;
+  --color-film-gray: #d6d3ce;
   --color-amber-dim: #fbbf24;
   --font-serif-ja: "Noto Serif JP", "Georgia", serif;
   --font-sans-mod: "Inter", "Helvetica Neue", sans-serif;
 }
 
 :root {
-  --surface-dark: #0e1424;
-  --surface-dark-alt: #151d30;
-  --surface-dark-card: #1c263d;
+  --surface-dark: #121318;
+  --surface-dark-alt: #181a22;
+  --surface-dark-card: #20232e;
+  --surface-dark-card-active: #272b38;
   --ink-on-dark: #faf7f2;
-  --ink-muted-on-dark: #d6cdc0;
+  --ink-muted-on-dark: #d6d3ce;
   --accent-on-dark: #fb923c;
 }
 
@@ -40,7 +41,7 @@ html {
 }
 
 body {
-  background-color: #0e1424;
+  background-color: #121318;
   color: #faf7f2;
   font-family: "Noto Serif JP", "Georgia", serif;
   -webkit-font-smoothing: antialiased;
@@ -99,7 +100,7 @@ body {
 
 /* Sepia vignette */
 .vignette {
-  box-shadow: inset 0 0 110px rgba(14, 20, 36, 0.42);
+  box-shadow: inset 0 0 100px rgba(18, 19, 24, 0.35);
 }
 
 @keyframes fadeInUp {

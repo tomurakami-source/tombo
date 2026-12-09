@@ -58,7 +58,7 @@ export default function LegalModal() {
             if (e.target === e.currentTarget) setOpenType(null);
           }}
         >
-          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-[#f97316]/40 bg-[#1c263d] p-6 text-left md:p-8">
+          <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-[#fb923c]/40 bg-[#20232e] p-6 text-left md:p-8">
             <div className="mb-6 flex items-center justify-between border-b border-[#fb923c]/30 pb-4">
               <h2
                 id="legal-modal-title"

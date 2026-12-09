@@ -62,17 +62,17 @@ export default function NotifySignupForm() {
   return (
     <section
       id="notify"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#151d30] px-4 py-10 md:py-12"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-10 md:py-12"
     >
       <div className="mx-auto max-w-4xl">
-        <div className="border border-[#fb923c]/35 bg-[#1c263d] p-5 md:p-7">
+        <div className="border border-[#fb923c]/35 bg-[#20232e] p-5 md:p-7">
           <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.28em] text-[#fb923c] uppercase">
             SUB-INFO ／ 今回は予定が合わない方へ（無料・月1通以下）
           </p>
           <h2 className="mt-1 font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2] md:text-lg">
             次回ライブ・初ワンマン先行お知らせメール
           </h2>
-          <p className="mt-1.5 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
+          <p className="mt-1.5 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
             新日程の解禁や先行予約だけを月1回以下でお届けします（解除は返信1通でいつでもOK）。
           </p>
 
@@ -81,7 +81,7 @@ export default function NotifySignupForm() {
               <p className="font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2]">
                 ご登録ありがとうございます！
               </p>
-              <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
+              <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#d6d3ce]">
                 次回ライブ情報や先行案内が決まり次第お届けします。
               </p>
             </div>
@@ -101,18 +101,18 @@ export default function NotifySignupForm() {
                   }}
                   placeholder="example@email.com"
                   autoComplete="email"
-                  className="flex-1 border border-[#fb923c]/40 bg-[#0e1424] px-3.5 py-3 font-[var(--font-sans-mod)] text-sm text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none transition-colors focus:border-[#f97316]"
+                  className="flex-1 border border-[#fb923c]/40 bg-[#121318] px-3.5 py-3 font-[var(--font-sans-mod)] text-sm text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none transition-colors focus:border-[#f97316]"
                 />
                 <button
                   type="submit"
                   disabled={state === "submitting"}
-                  className="shrink-0 border border-[#f97316] bg-[#151d30] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.14em] text-[#fb923c] transition-colors hover:bg-[#f97316] hover:text-[#0b1020] disabled:opacity-50"
+                  className="shrink-0 border border-[#f97316] bg-[#181a22] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.14em] text-[#fb923c] transition-colors hover:bg-[#f97316] hover:text-[#121318] disabled:opacity-50"
                 >
                   {state === "submitting" ? "送信中..." : "お知らせ登録"}
                 </button>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2 text-[11px] text-[#d6cdc0]">
+              <label className="flex cursor-pointer items-start gap-2 text-[11px] text-[#d6d3ce]">
                 <input
                   type="checkbox"
                   checked={consent}

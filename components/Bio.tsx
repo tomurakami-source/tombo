@@ -51,9 +51,9 @@ export default function Bio() {
   const gallerySlides = PHOTO_GALLERY.map((item) => (
     <figure
       key={item.src}
-      className="h-full overflow-hidden border border-[#fb923c]/30 bg-[#1c263d]"
+      className="h-full overflow-hidden border border-[#fb923c]/30 bg-[#20232e]"
     >
-      <div className="aspect-[4/3] w-full overflow-hidden bg-[#0e1424]">
+      <div className="aspect-[4/3] w-full overflow-hidden bg-[#121318]">
         <img
           src={item.src}
           alt={item.alt}
@@ -78,7 +78,7 @@ export default function Bio() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#151d30] px-4 py-10 md:py-14"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-10 md:py-14"
     >
       <div className="mx-auto max-w-4xl">
         <div className="mb-4 flex items-end justify-between gap-3">
@@ -101,20 +101,20 @@ export default function Bio() {
         />
 
         {/* Compact 2-line concept + collapsible full bio */}
-        <div className="mt-5 border-l-2 border-[#f97316] bg-[#1c263d] px-4 py-3.5">
+        <div className="mt-5 border-l-2 border-[#f97316] bg-[#20232e] px-4 py-3.5">
           <p className="font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2]">
             「平成×ロック×ソウル」— 2021年結成、東京拠点の3ピース・ロックバンド。
           </p>
-          <p className="mt-1 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
+          <p className="mt-1 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
             古き良き日本のロックとソウルを土台に、大人が肩肘張らずに楽しめるライブを続けています。
           </p>
         </div>
 
-        <details className="mt-3 border border-[#fb923c]/25 bg-[#0e1424]/80">
-          <summary className="cursor-pointer px-4 py-3 font-[var(--font-serif-ja)] text-xs font-bold text-[#d6cdc0] hover:text-[#fb923c]">
+        <details className="mt-3 border border-[#fb923c]/25 bg-[#121318]/80">
+          <summary className="cursor-pointer px-4 py-3 font-[var(--font-serif-ja)] text-xs font-bold text-[#d6d3ce] hover:text-[#fb923c]">
             詳しいプロフィール・過去所属バンドを見る
           </summary>
-          <div className="space-y-3 border-t border-[#fb923c]/20 p-4 font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0]">
+          <div className="space-y-3 border-t border-[#fb923c]/20 p-4 font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6d3ce]">
             <p>
               ボーカル・カミジョウとドラマー・トッティがバーで偶然隣同士になり、音楽談義で意気投合し2021年結成。
               サポートメンバーを含む3ピース・ロックバンドとして2022年から東京を拠点に活動開始。

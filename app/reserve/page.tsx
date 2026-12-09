@@ -16,7 +16,7 @@ export default function ReservePage() {
   const upcomingLives = getUpcomingLives();
 
   return (
-    <main className="min-h-screen bg-[#0e1424] px-4 py-16">
+    <main className="min-h-screen bg-[#121318] px-4 py-14">
       {/* Back link */}
       <div className="mx-auto mb-10 max-w-xl">
         <Link

@@ -9,7 +9,7 @@ export default function TwitterTimeline() {
   return (
     <section
       id="sns"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#0e1424] px-4 py-8"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-8"
     >
       <div className="mx-auto max-w-4xl">
         <p className="mb-3 text-center font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.3em] text-[#fb923c] uppercase">
@@ -22,12 +22,12 @@ export default function TwitterTimeline() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-center justify-center border border-[#fb923c]/35 bg-[#1c263d] px-3 py-3 text-center transition-colors hover:border-[#f97316] hover:bg-[#222e47]"
+              className="flex flex-col items-center justify-center border border-[#fb923c]/35 bg-[#20232e] px-3 py-3 text-center transition-colors hover:border-[#f97316] hover:bg-[#272b38]"
             >
               <span className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#faf7f2]">
                 {item.label} ↗
               </span>
-              <span className="mt-0.5 text-[10px] text-[#d6cdc0]">{item.handle}</span>
+              <span className="mt-0.5 text-[10px] text-[#d6d3ce]">{item.handle}</span>
             </a>
           ))}
         </div>

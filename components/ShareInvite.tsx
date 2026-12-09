@@ -73,7 +73,7 @@ export default function ShareInvite({
 
   return (
     <div
-      className={`border border-[#fb923c]/35 bg-[#1c263d] ${compact ? "p-5" : "p-6 md:p-8"}`}
+      className={`border border-[#fb923c]/35 bg-[#20232e] ${compact ? "p-5" : "p-6 md:p-8"}`}
     >
       <p className="font-[var(--font-sans-mod)] text-[11px] tracking-[0.3em] text-[#f97316] uppercase">
         INVITE A FRIEND
@@ -81,7 +81,7 @@ export default function ShareInvite({
       <h3 className="mt-2 font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2] md:text-lg">
         「一緒に行かない？」と友達に送る
       </h3>
-      <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
+      <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
         お名前（ニックネーム可）を入れると、初心者ガイド付きの招待メッセージとあなた専用URLをまとめてコピーできます。LINEでそのまま送れます。
       </p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -92,12 +92,12 @@ export default function ShareInvite({
           maxLength={24}
           placeholder="あなたのニックネーム（任意）"
           aria-label="あなたのニックネーム（任意）"
-          className="flex-1 border border-[#fb923c]/40 bg-[#0e1424] px-4 py-3 font-[var(--font-serif-ja)] text-sm text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none transition-colors focus:border-[#f97316]"
+          className="flex-1 border border-[#fb923c]/40 bg-[#121318] px-4 py-3 font-[var(--font-serif-ja)] text-sm text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none transition-colors focus:border-[#f97316]"
         />
         <button
           type="button"
           onClick={handleCopy}
-          className="border border-[#f97316] bg-[#f97316] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#0b1020] uppercase transition-all hover:bg-transparent hover:text-[#f97316] active:scale-95"
+          className="border border-[#f97316] bg-[#f97316] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#121318] uppercase transition-all hover:bg-transparent hover:text-[#f97316] active:scale-95"
         >
           {copied ? "コピーしました ✓" : "招待文＋URLをコピー"}
         </button>

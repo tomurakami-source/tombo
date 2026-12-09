@@ -25,7 +25,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#0e1424] px-4 py-10 md:py-14"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-10 md:py-14"
     >
       {/* Anchor alias for legacy #guide and #first-time links */}
       <span id="guide" className="sr-only" aria-hidden="true" />
@@ -39,7 +39,7 @@ export default function FAQ() {
           <h2 className="mt-1 font-[var(--font-serif-ja)] text-lg font-bold text-[#faf7f2] md:text-2xl">
             初めての方へ・よくある質問
           </h2>
-          <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
+          <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#d6d3ce]">
             気になる項目だけタップして確認できます（仕事帰り・お一人・普段着OK）。
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function FAQ() {
           {GUIDE_ITEMS.map((item) => (
             <details
               key={item.q}
-              className="group border border-[#fb923c]/30 bg-[#1c263d] transition-colors open:border-[#f97316]"
+              className="group border border-[#fb923c]/30 bg-[#20232e] transition-colors open:border-[#f97316]"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2] [&::-webkit-details-marker]:hidden">
                 <span>{item.q}</span>
@@ -57,8 +57,8 @@ export default function FAQ() {
                   +
                 </span>
               </summary>
-              <div className="border-t border-[#fb923c]/25 bg-[#151d30] px-4 py-3.5">
-                <p className="font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0] md:text-sm">
+              <div className="border-t border-[#fb923c]/25 bg-[#181a22] px-4 py-3.5">
+                <p className="font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6d3ce] md:text-sm">
                   {item.a}
                 </p>
               </div>

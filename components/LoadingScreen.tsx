@@ -28,7 +28,7 @@ export default function LoadingScreen() {
       {visible && (
         <motion.div
           onClick={() => setVisible(false)}
-          className="fixed inset-0 z-[9998] flex cursor-pointer flex-col items-center justify-center bg-[#0e1424]"
+          className="fixed inset-0 z-[9998] flex cursor-pointer flex-col items-center justify-center bg-[#121318]"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45, ease: "easeInOut" }}
         >

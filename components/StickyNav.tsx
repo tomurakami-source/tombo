@@ -14,8 +14,27 @@ type Props = {
   upcomingLives?: LiveSummary[];
 };
 
+function formatShortDate(dateStr?: string): string {
+  if (!dateStr) return "";
+  const m = dateStr.match(/^\d{4}-(\d{2})-(\d{2})$/);
+  if (!m) return "";
+  return `${Number(m[1])}/${Number(m[2])}`;
+}
+
+function isTextInputElement(el: Element | null): boolean {
+  if (!el) return false;
+  const tag = el.tagName.toLowerCase();
+  if (tag === "textarea" || tag === "select") return true;
+  if (tag === "input") {
+    const type = (el.getAttribute("type") || "text").toLowerCase();
+    return !["checkbox", "radio", "button", "submit", "reset"].includes(type);
+  }
+  return false;
+}
+
 export default function StickyNav({ upcomingLives = [] }: Props) {
   const [activeLives, setActiveLives] = useState<LiveSummary[]>(upcomingLives);
+  const [isTyping, setIsTyping] = useState(false);
   const { activeTrack, isPlaying, toggleTrack } = useAudioPreview();
 
   useEffect(() => {
@@ -23,42 +42,74 @@ export default function StickyNav({ upcomingLives = [] }: Props) {
     setActiveLives(filterActiveLivesClient(upcomingLives));
   }, [upcomingLives]);
 
-  const hasBookableLive = activeLives.some((l) => l.status !== "soldout");
+  // Hide bottom bar while user is typing in a form field so it never obstructs mobile keyboards
+  useEffect(() => {
+    const onFocusIn = (e: FocusEvent) => {
+      if (isTextInputElement(e.target as Element | null)) {
+        setIsTyping(true);
+      }
+    };
+    const onFocusOut = () => {
+      setTimeout(() => {
+        setIsTyping(isTextInputElement(document.activeElement));
+      }, 60);
+    };
+    document.addEventListener("focusin", onFocusIn);
+    document.addEventListener("focusout", onFocusOut);
+    return () => {
+      document.removeEventListener("focusin", onFocusIn);
+      document.removeEventListener("focusout", onFocusOut);
+    };
+  }, []);
+
+  const nearestBookable = activeLives.find((l) => l.status !== "soldout") ?? null;
+  const shortDate = formatShortDate(nearestBookable?.date);
 
   return (
     <div
-      className="fixed right-0 bottom-0 left-0 z-50 border-t border-[#fb923c]/45 bg-[#0e1424]/95 backdrop-blur-md md:hidden"
+      className={`fixed right-0 bottom-0 left-0 z-50 border-t border-white/15 bg-[#121318]/95 backdrop-blur-md transition-transform duration-200 md:hidden ${
+        isTyping ? "pointer-events-none translate-y-full" : "translate-y-0"
+      }`}
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="grid grid-cols-5">
-        <button
-          type="button"
-          onClick={() => {
-            trackEvent("click_sticky_preview");
-            toggleTrack(activeTrack, "sticky_nav");
-          }}
-          aria-label={isPlaying ? "35秒試聴を一時停止" : "35秒試聴を再生"}
-          className={`col-span-2 flex items-center justify-center gap-1.5 border-r border-[#fb923c]/35 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.06em] transition-colors ${
-            isPlaying ? "bg-[#1c263d] text-[#fb923c]" : "text-[#faf7f2]"
-          }`}
-        >
-          <span aria-hidden="true">{isPlaying ? "❚❚" : "▶"}</span>
-          <span>{isPlaying ? "停止" : "35秒試聴"}</span>
-        </button>
+        {isPlaying ? (
+          <button
+            type="button"
+            onClick={() => {
+              trackEvent("click_sticky_preview");
+              toggleTrack(activeTrack, "sticky_nav");
+            }}
+            aria-label="35秒試聴を一時停止"
+            className="col-span-2 flex items-center justify-center gap-1.5 border-r border-white/15 bg-[#20232e] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.06em] text-[#fb923c]"
+          >
+            <span aria-hidden="true">❚❚</span>
+            <span>試聴を停止</span>
+          </button>
+        ) : (
+          <a
+            href="#discography"
+            onClick={() => trackEvent("click_sticky_preview")}
+            className="col-span-2 flex items-center justify-center gap-1 border-r border-white/15 py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.06em] text-[#faf7f2] hover:text-[#fb923c]"
+          >
+            <span aria-hidden="true">♪</span>
+            <span>35秒試聴へ</span>
+          </a>
+        )}
 
-        {hasBookableLive ? (
+        {nearestBookable ? (
           <a
             href="#live"
             onClick={() => trackEvent("click_sticky_reserve")}
-            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3.5 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.12em] text-[#0b1020] uppercase"
+            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.1em] text-[#121318]"
           >
-            ライブ予約へ →
+            {shortDate ? `${shortDate} ライブ予約 →` : "ライブ予約へ →"}
           </a>
         ) : (
           <a
             href="#notify"
             onClick={() => trackEvent("click_sticky_notify")}
-            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.1em] text-[#0b1020]"
+            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.08em] text-[#121318]"
           >
             次回お知らせ登録 ↓
           </a>

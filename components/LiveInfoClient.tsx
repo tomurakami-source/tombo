@@ -68,7 +68,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
     return (
       <article
         key={item.slug}
-        className="relative flex h-full flex-col justify-between border border-[#fb923c]/45 bg-[#1c263d] p-5 md:p-7"
+        className="relative flex h-full flex-col justify-between border border-[#fb923c]/45 bg-[#20232e] p-5 md:p-7"
       >
         <span className="absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2 border-[#f97316]" />
         <span className="absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2 border-[#f97316]" />
@@ -95,7 +95,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
             {item.label}
           </h3>
 
-          <div className="mt-3 space-y-1.5 text-xs text-[#d6cdc0]">
+          <div className="mt-3 space-y-1.5 text-xs text-[#d6d3ce]">
             <p className="text-sm font-bold text-[#faf7f2]">
               {vName}
               <a
@@ -128,12 +128,12 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
           </div>
 
           {/* Transparent total price box */}
-          <div className="mt-4 border border-[#fb923c]/30 bg-[#151d30] p-3 text-xs">
+          <div className="mt-4 border border-[#fb923c]/30 bg-[#181a22] p-3 text-xs">
             <p className="font-bold text-[#faf7f2]">
               チケット ¥{item.price.toLocaleString()}
               {item.drinkFee !== null ? (
                 <>
-                  <span className="font-normal text-[#d6cdc0]">
+                  <span className="font-normal text-[#d6d3ce]">
                     {" "}＋ 1D ¥{item.drinkFee.toLocaleString()} ＝{" "}
                   </span>
                   <span className="text-sm text-[#fb923c]">
@@ -141,11 +141,11 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
                   </span>
                 </>
               ) : (
-                <span className="font-normal text-[#d6cdc0]"> ＋ 別途ドリンク代</span>
+                <span className="font-normal text-[#d6d3ce]"> ＋ 別途ドリンク代</span>
               )}
             </p>
             {typeof item.pairPrice === "number" && (
-              <p className="mt-1 text-[11px] text-[#d6cdc0]">
+              <p className="mt-1 text-[11px] text-[#d6d3ce]">
                 ペア割（2名）：¥{item.pairPrice.toLocaleString()}
                 {item.drinkFee !== null
                   ? `（1名あたり総額 ¥${Math.round(item.pairPrice / 2 + item.drinkFee).toLocaleString()}・同時入場）`
@@ -158,7 +158,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
             {["お一人歓迎", "途中入場OK", "普段着OK"].map((tag) => (
               <li
                 key={tag}
-                className="border border-[#fb923c]/30 bg-[#0e1424] px-2 py-0.5 font-[var(--font-serif-ja)] text-[10px] text-[#d6cdc0]"
+                className="border border-[#fb923c]/30 bg-[#121318] px-2 py-0.5 font-[var(--font-serif-ja)] text-[10px] text-[#d6d3ce]"
               >
                 {tag}
               </li>
@@ -171,7 +171,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
           {isSoldOut ? (
             <a
               href="#notify"
-              className="block w-full border border-[#fb923c]/40 bg-[#151d30] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.12em] text-[#faf7f2] hover:border-[#f97316] hover:text-[#fb923c]"
+              className="block w-full border border-[#fb923c]/40 bg-[#181a22] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.12em] text-[#faf7f2] hover:border-[#f97316] hover:text-[#fb923c]"
             >
               完売しました（次回先行メールへ ↓）
             </a>
@@ -181,20 +181,20 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
                 type="button"
                 aria-expanded={isInlineOpen}
                 onClick={() => setOpenReserveSlug(isInlineOpen ? null : item.slug)}
-                className="btn-reserve flex-1 bg-[#f97316] px-4 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#0b1020] transition-colors hover:bg-[#fb923c]"
+                className="btn-reserve flex-1 bg-[#f97316] px-4 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#121318] transition-colors hover:bg-[#fb923c]"
               >
                 {isInlineOpen ? "予約フォームを閉じる ▲" : "この場で予約する（30秒） ▼"}
               </button>
               <Link
                 href={`/reserve?live=${encodeURIComponent(item.slug)}`}
-                className="flex items-center justify-center border border-[#fb923c]/45 bg-[#0e1424] px-4 py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#fb923c]"
+                className="flex items-center justify-center border border-[#fb923c]/45 bg-[#121318] px-4 py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#fb923c]"
               >
                 別画面で開く ↗
               </Link>
             </div>
           )}
 
-          <p className="mt-2 font-[var(--font-serif-ja)] text-[11px] leading-relaxed text-[#d6cdc0]">
+          <p className="mt-2 font-[var(--font-serif-ja)] text-[11px] leading-relaxed text-[#d6d3ce]">
             ※予約無料・当日受付で現金精算（別途ドリンク代）／変更・キャンセルは前日までに公式X（
             <a
               href="https://twitter.com/the_tonbo_bunch"
@@ -214,7 +214,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
   return (
     <section
       id="live"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#0e1424] px-4 py-10 md:py-14"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-10 md:py-14"
     >
       <div className="mx-auto max-w-4xl">
         <div className="mb-5 flex items-end justify-between gap-3">
@@ -229,20 +229,20 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
         </div>
 
         {orderedLives.length === 0 ? (
-          <div className="relative border border-[#fb923c]/40 bg-[#1c263d] p-6 text-center md:p-8">
+          <div className="relative border border-[#fb923c]/40 bg-[#20232e] p-6 text-center md:p-8">
             <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.3em] text-[#fb923c] uppercase">
               COMING SOON
             </p>
             <h3 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
               次回ライブ日程を調整中です
             </h3>
-            <p className="mx-auto mt-2 max-w-lg font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0]">
+            <p className="mx-auto mt-2 max-w-lg font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6d3ce]">
               新大久保 CLUB Voice を中心に開催しています。新日程の解禁は無料お知らせメール・公式SNSでお届けします。
             </p>
             <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
               <a
                 href={effectiveLineUrl || "#notify"}
-                className="inline-block bg-[#f97316] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#0b1020] hover:bg-[#fb923c]"
+                className="inline-block bg-[#f97316] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#121318] hover:bg-[#fb923c]"
               >
                 次回お知らせメールに登録 ↓
               </a>
@@ -269,7 +269,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
 
             {/* TOP8 Foldable inline reserve form (reuses ReserveForm with key={slug} reset - DEC-051/062 safe) */}
             {inlineLive && (
-              <div className="mt-4 border-2 border-[#f97316] bg-[#151d30] p-4 sm:p-6">
+              <div className="mt-4 border-2 border-[#f97316] bg-[#181a22] p-4 sm:p-6">
                 <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#fb923c]/30 pb-3">
                   <div>
                     <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.25em] text-[#fb923c] uppercase">
@@ -282,7 +282,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
                   <button
                     type="button"
                     onClick={() => setOpenReserveSlug(null)}
-                    className="border border-[#fb923c]/40 px-3 py-1.5 font-[var(--font-sans-mod)] text-xs text-[#d6cdc0] hover:border-[#f97316] hover:text-[#faf7f2]"
+                    className="border border-[#fb923c]/40 px-3 py-1.5 font-[var(--font-sans-mod)] text-xs text-[#d6d3ce] hover:border-[#f97316] hover:text-[#faf7f2]"
                   >
                     閉じる ✕
                   </button>
@@ -316,8 +316,8 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
         )}
 
         {/* Compact collapsible friend share (saves 240px vertical space) */}
-        <details className="mt-4 border border-[#fb923c]/25 bg-[#151d30]">
-          <summary className="cursor-pointer px-4 py-3 font-[var(--font-serif-ja)] text-xs font-bold text-[#d6cdc0] hover:text-[#fb923c]">
+        <details className="mt-4 border border-[#fb923c]/25 bg-[#181a22]">
+          <summary className="cursor-pointer px-4 py-3 font-[var(--font-serif-ja)] text-xs font-bold text-[#d6d3ce] hover:text-[#fb923c]">
             「一緒に行かない？」友達にLINEで送る招待文を作る
           </summary>
           <div className="border-t border-[#fb923c]/20 p-3">

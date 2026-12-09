@@ -84,7 +84,24 @@ export function AudioPreviewProvider({ children }: { children: ReactNode }) {
     const audio = audioRef.current;
     if (!audio) return;
 
-    const onTimeUpdate = () => setCurrentTime(audio.currentTime || 0);
+    const onTimeUpdate = () => {
+      const t = audio.currentTime || 0;
+      if (t >= 35) {
+        audio.pause();
+        audio.currentTime = 0;
+        setIsPlaying(false);
+        setCurrentTime(0);
+        if (activeId) {
+          const track = EP_TRACKS.find((item) => item.id === activeId);
+          trackEvent("complete_audio_preview", {
+            track_id: activeId,
+            track_title: track?.title || activeId,
+          });
+        }
+        return;
+      }
+      setCurrentTime(t);
+    };
     const onLoadedMetadata = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
         setDuration(audio.duration);

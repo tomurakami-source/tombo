@@ -2,7 +2,7 @@ import LegalModal from "./LegalModal";
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-[#fb923c]/30 bg-[#0e1424] px-4 py-12 pb-24 md:pb-12">
+    <footer className="relative border-t border-white/12 bg-[#121318] px-4 py-10 pb-24 md:pb-12">
       <div className="mx-auto max-w-4xl text-center">
         <p className="font-[var(--font-sans-mod)] text-xs tracking-[0.4em] text-[#f97316] uppercase">
           The Tonbo Bunch

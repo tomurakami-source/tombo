@@ -79,7 +79,7 @@ export default function HorizontalCarousel({
             onClick={() => scrollToIndex(activeIndex - 1)}
             disabled={activeIndex <= 0}
             aria-label="前のスライドへ"
-            className="flex h-8 w-8 items-center justify-center border border-[#fb923c]/40 bg-[#1c263d] text-sm text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#f97316] disabled:opacity-30"
+            className="flex h-8 w-8 items-center justify-center border border-white/15 bg-[#20232e] text-sm text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#f97316] disabled:opacity-30"
           >
             ←
           </button>
@@ -88,7 +88,7 @@ export default function HorizontalCarousel({
             onClick={() => scrollToIndex(activeIndex + 1)}
             disabled={activeIndex >= count - 1}
             aria-label="次のスライドへ"
-            className="flex h-8 w-8 items-center justify-center border border-[#fb923c]/40 bg-[#1c263d] text-sm text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#f97316] disabled:opacity-30"
+            className="flex h-8 w-8 items-center justify-center border border-white/15 bg-[#20232e] text-sm text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#f97316] disabled:opacity-30"
           >
             →
           </button>
