@@ -54,7 +54,7 @@ export default function CountdownTimer({ targetDate }: Props) {
           <span className="font-[var(--font-sans-mod)] text-4xl font-black tabular-nums text-[#f97316] md:text-5xl">
             {String(value).padStart(2, "0")}
           </span>
-          <span className="mt-1 text-[10px] tracking-[0.3em] text-[#a89880]">{label}</span>
+          <span className="mt-1 text-[10px] tracking-[0.3em] text-[#d6cdc0]">{label}</span>
         </div>
       ))}
     </div>

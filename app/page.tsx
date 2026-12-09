@@ -1,18 +1,14 @@
+import { AudioPreviewProvider } from "@/components/AudioPreviewContext";
+import LoadingScreen from "@/components/LoadingScreen";
 import Hero from "@/components/Hero";
-import LiveInfo from "@/components/LiveInfo";
-import LiveArchive from "@/components/LiveArchive";
-import YouTubeSection from "@/components/YouTube";
 import Discography from "@/components/Discography";
-import LyricsQuote from "@/components/LyricsQuote";
-import TwitterTimeline from "@/components/TwitterTimeline";
-import NotifySignupForm from "@/components/NotifySignupForm";
+import LiveInfo from "@/components/LiveInfo";
 import Bio from "@/components/Bio";
-import FirstTimeGuide from "@/components/FirstTimeGuide";
 import FAQ from "@/components/FAQ";
+import NotifySignupForm from "@/components/NotifySignupForm";
+import TwitterTimeline from "@/components/TwitterTimeline";
 import Footer from "@/components/Footer";
 import StickyNav from "@/components/StickyNav";
-import LoadingScreen from "@/components/LoadingScreen";
-import FadeIn from "@/components/FadeIn";
 import { getUpcomingLives, type LivePost } from "@/lib/lives";
 import { getSiteUrl } from "@/lib/site";
 
@@ -92,54 +88,42 @@ export default function Home() {
         />
       )}
       <LoadingScreen />
-      <main>
-        <Hero
-          upcomingLives={upcomingLives.map((live) => ({
-            date: live.date,
-            title: live.title,
-            label: live.label,
-            venue: live.venue,
-            status: live.status,
-          }))}
-        />
-        <FadeIn>
-          <LiveInfo />
-        </FadeIn>
-        <FadeIn>
-          <YouTubeSection />
-        </FadeIn>
-        <FadeIn>
+      <AudioPreviewProvider>
+        <main>
+          {/* Block 1: First View (Real Band Photo + 1-line Catch + Instant 35s Play + Primary CTA + 1-line Transparency) */}
+          <Hero
+            upcomingLives={upcomingLives.map((live) => ({
+              slug: live.slug,
+              date: live.date,
+              title: live.title,
+              label: live.label,
+              venue: live.venue,
+              price: live.price,
+              drinkFee: live.drinkFee,
+              status: live.status,
+            }))}
+          />
+          {/* Block 2: 35s 3-Track Horizontal Swipe + Collapsible Streaming/MV */}
           <Discography />
-        </FadeIn>
-        <LyricsQuote />
-        <FadeIn>
-          <TwitterTimeline />
-        </FadeIn>
-        <FadeIn>
-          <NotifySignupForm />
-        </FadeIn>
-        <FadeIn>
-          <LiveArchive />
-        </FadeIn>
-        <FadeIn>
+          {/* Block 3: Live Schedule Horizontal Swipe + Inline Foldable Reserve Form */}
+          <LiveInfo />
+          {/* Block 4: Real Band Photo Horizontal Swipe Gallery (6 WebP) + Compact Bio */}
           <Bio />
-        </FadeIn>
-        <FadeIn>
-          <FirstTimeGuide />
-        </FadeIn>
-        <FadeIn>
+          {/* Block 5: Unified First-Visit Guide & FAQ Accordion */}
           <FAQ />
-        </FadeIn>
-        <FadeIn>
+          {/* Block 6: Sub-CTA (0-yen Live Notice Email) + Compact SNS Bar + Legal Footer */}
+          <NotifySignupForm />
+          <TwitterTimeline />
           <Footer />
-        </FadeIn>
-        <StickyNav
-          upcomingLives={upcomingLives.map((live) => ({
-            date: live.date,
-            status: live.status,
-          }))}
-        />
-      </main>
+          {/* Mobile Thumb-Friendly Fixed Bottom Bar (Play/Pause + Reserve) */}
+          <StickyNav
+            upcomingLives={upcomingLives.map((live) => ({
+              date: live.date,
+              status: live.status,
+            }))}
+          />
+        </main>
+      </AudioPreviewProvider>
     </>
   );
 }

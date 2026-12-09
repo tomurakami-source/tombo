@@ -5,7 +5,7 @@ export default function LiveArchive() {
   if (lives.length === 0) return null;
 
   return (
-    <section id="archive" className="relative bg-[#020617] py-24 px-4">
+    <section id="archive" className="relative bg-[#0e1424] py-24 px-4">
       {/* Section divider */}
       <div className="mx-auto mb-16 max-w-4xl">
         <div className="flex items-center gap-4">
@@ -22,10 +22,10 @@ export default function LiveArchive() {
           <article key={live.slug}>
             {/* Header */}
             <div className="mb-6 border-l-2 border-[#f97316] pl-5">
-              <p className="font-[var(--font-serif-ja)] text-2xl font-bold text-[#f5f0e8]">
+              <p className="font-[var(--font-serif-ja)] text-2xl font-bold text-[#faf7f2]">
                 {live.label}
               </p>
-              <p className="mt-1 text-sm text-[#a89880]">{live.venue}</p>
+              <p className="mt-1 text-sm text-[#d6cdc0]">{live.venue}</p>
             </div>
 
             {/* Photos */}
@@ -34,7 +34,7 @@ export default function LiveArchive() {
                 {live.photos.map((src, i) => (
                   <div
                     key={i}
-                    className="aspect-square overflow-hidden bg-[#0a0f1e]"
+                    className="aspect-square overflow-hidden bg-[#1c263d]"
                   >
                     <img
                       src={src}
@@ -48,11 +48,11 @@ export default function LiveArchive() {
 
             {/* Interview / text */}
             {live.content && (
-              <div className="border-t border-[#f97316]/20 pt-6">
+              <div className="border-t border-[#fb923c]/30 pt-6">
                 <p className="mb-3 text-xs tracking-[0.3em] text-[#f97316]">
                   INTERVIEW
                 </p>
-                <div className="font-[var(--font-serif-ja)] text-sm leading-loose text-[#a89880] whitespace-pre-wrap">
+                <div className="font-[var(--font-serif-ja)] text-sm leading-loose text-[#d6cdc0] whitespace-pre-wrap">
                   {live.content}
                 </div>
               </div>

@@ -60,38 +60,34 @@ export default function NotifySignupForm() {
   }
 
   return (
-    <section id="notify" className="relative bg-[#060b18] py-20 px-4">
-      <div className="mx-auto max-w-2xl">
-        <div className="relative border border-[#f97316]/35 bg-[#0a0f1e] p-7 md:p-10">
-          <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-[#f97316]" />
-          <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-[#f97316]" />
-          <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-[#f97316]" />
-          <span className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-[#f97316]" />
-
-          <p className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.35em] text-[#f97316] uppercase">
-            LIVE NOTICE ／ 無料・月1通以下
+    <section
+      id="notify"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#151d30] px-4 py-10 md:py-12"
+    >
+      <div className="mx-auto max-w-4xl">
+        <div className="border border-[#fb923c]/35 bg-[#1c263d] p-5 md:p-7">
+          <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.28em] text-[#fb923c] uppercase">
+            SUB-INFO ／ 今回は予定が合わない方へ（無料・月1通以下）
           </p>
-          <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8] md:text-2xl">
+          <h2 className="mt-1 font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2] md:text-lg">
             次回ライブ・初ワンマン先行お知らせメール
           </h2>
-          <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-loose text-[#a89880] md:text-sm">
-            「今回は予定が合わないけれど、次のライブや初ワンマンは行きたい」という方へ。
-            <br />
-            新公演の解禁やチケット先行など、大切なご案内だけを月1回以下でお届けします（解除はメール返信1通でいつでも可能）。
+          <p className="mt-1.5 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
+            新日程の解禁や先行予約だけを月1回以下でお届けします（解除は返信1通でいつでもOK）。
           </p>
 
           {state === "done" ? (
-            <div className="mt-6 border border-[#f97316]/50 bg-[#f97316]/10 p-5 text-center">
-              <p className="font-[var(--font-serif-ja)] text-sm font-bold text-[#f5f0e8]">
+            <div className="mt-4 border border-[#f97316]/50 bg-[#f97316]/10 p-4 text-center">
+              <p className="font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2]">
                 ご登録ありがとうございます！
               </p>
-              <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#a89880]">
-                次回ライブ情報や先行案内が決まり次第、ご登録のメールアドレスへお届けします。
+              <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
+                次回ライブ情報や先行案内が決まり次第お届けします。
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-              <div className="flex flex-col gap-3 sm:flex-row">
+            <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-3">
+              <div className="flex flex-col gap-2.5 sm:flex-row">
                 <label htmlFor="notify-email" className="sr-only">
                   メールアドレス
                 </label>
@@ -105,18 +101,18 @@ export default function NotifySignupForm() {
                   }}
                   placeholder="example@email.com"
                   autoComplete="email"
-                  className="flex-1 border border-[#f97316]/30 bg-[#020617] px-4 py-3.5 font-[var(--font-sans-mod)] text-sm text-[#f5f0e8] placeholder-[#a89880]/40 outline-none transition-colors focus:border-[#f97316]"
+                  className="flex-1 border border-[#fb923c]/40 bg-[#0e1424] px-3.5 py-3 font-[var(--font-sans-mod)] text-sm text-[#faf7f2] placeholder-[#94a3b8]/70 outline-none transition-colors focus:border-[#f97316]"
                 />
                 <button
                   type="submit"
                   disabled={state === "submitting"}
-                  className="btn-reserve shrink-0 bg-[#f97316] px-7 py-3.5 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.15em] text-[#020617] transition-colors hover:bg-[#ea6c0a] disabled:opacity-50"
+                  className="shrink-0 border border-[#f97316] bg-[#151d30] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.14em] text-[#fb923c] transition-colors hover:bg-[#f97316] hover:text-[#0b1020] disabled:opacity-50"
                 >
-                  {state === "submitting" ? "送信中..." : "登録する"}
+                  {state === "submitting" ? "送信中..." : "お知らせ登録"}
                 </button>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 text-xs text-[#a89880]">
+              <label className="flex cursor-pointer items-start gap-2 text-[11px] text-[#d6cdc0]">
                 <input
                   type="checkbox"
                   checked={consent}
@@ -127,7 +123,7 @@ export default function NotifySignupForm() {
                   className="mt-0.5 h-4 w-4 shrink-0 accent-[#f97316]"
                 />
                 <span className="font-[var(--font-serif-ja)] leading-relaxed">
-                  フッター記載のプライバシーポリシーに同意し、The Tonbo Bunch からのライブお知らせメール（月1回以下）の受信を希望します。
+                  プライバシーポリシーに同意し、The Tonbo Bunch からのライブお知らせメール（月1回以下）の受信を希望します。
                 </span>
               </label>
 

@@ -58,14 +58,14 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
   if (!live) {
     return (
       <div className="mx-auto mb-10 max-w-xl">
-        <div className="mt-8 border border-[#f97316]/30 bg-[#0a0f1e] p-6">
+        <div className="mt-8 border border-[#fb923c]/40 bg-[#1c263d] p-6">
           <p className="font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#f97316] uppercase">
             COMING SOON
           </p>
-          <p className="mt-3 font-[var(--font-serif-ja)] text-base font-bold text-[#f5f0e8]">
+          <p className="mt-3 font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2]">
             現在、次回ライブの日程を調整中です
           </p>
-          <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-loose text-[#a89880]">
+          <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0]">
             新しい日程が決まり次第、トップページおよびお知らせメール・公式SNSにて先行案内をお届けします。
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -74,21 +74,21 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
                 href={envLineUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block border border-[#06c755] bg-[#06c755] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#020617] transition-all hover:bg-transparent hover:text-[#06c755]"
+                className="inline-block border border-[#06c755] bg-[#06c755] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#0b1020] transition-all hover:bg-transparent hover:text-[#06c755]"
               >
                 公式LINEで次回先行案内を受け取る ↗
               </a>
             ) : (
               <Link
                 href="/#notify"
-                className="inline-block border border-[#f97316] bg-[#f97316] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#020617] transition-all hover:bg-transparent hover:text-[#f97316]"
+                className="inline-block border border-[#f97316] bg-[#f97316] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#0b1020] transition-all hover:bg-transparent hover:text-[#f97316]"
               >
                 お知らせメールに登録する →
               </Link>
             )}
             <Link
               href="/"
-              className="inline-block border border-[#f97316]/30 px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#a89880] transition-colors hover:border-[#f97316] hover:text-[#f5f0e8]"
+              className="inline-block border border-[#fb923c]/40 px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#d6cdc0] transition-colors hover:border-[#f97316] hover:text-[#faf7f2]"
             >
               トップページへ戻る
             </Link>
@@ -125,7 +125,7 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
         {/* Notice when user clicked an expired /reserve?live=<old> link */}
         {expiredNotice && (
           <p
-            className="mt-6 border border-[#f97316]/40 bg-[#f97316]/10 p-3.5 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#f5f0e8]"
+            className="mt-6 border border-[#f97316]/40 bg-[#f97316]/10 p-3.5 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#faf7f2]"
             role="status"
           >
             ご指定の公演は受付を終了したため、現在受付中の公演を表示しています。日程をご確認のうえご予約ください。
@@ -161,14 +161,14 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
                     }}
                     className={`border p-3.5 text-left transition-colors ${
                       isSelected
-                        ? "border-[#f97316] bg-[#f97316]/15 text-[#f5f0e8]"
-                        : "border-[#f97316]/25 bg-[#0a0f1e] text-[#a89880] hover:border-[#f97316]/60 hover:text-[#f5f0e8]"
+                        ? "border-[#f97316] bg-[#f97316]/15 text-[#faf7f2]"
+                        : "border-[#fb923c]/35 bg-[#1c263d] text-[#d6cdc0] hover:border-[#f97316]/60 hover:text-[#faf7f2]"
                     }`}
                   >
                     <span className="flex items-center justify-between gap-2 font-[var(--font-serif-ja)] text-sm font-bold">
                       <span>{item.label}</span>
                       {isSoldOut && (
-                        <span className="bg-red-600 px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#f5f0e8]">
+                        <span className="bg-red-600 px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#faf7f2]">
                           SOLD OUT
                         </span>
                       )}
@@ -190,10 +190,10 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
         )}
 
         {/* Selected live info card */}
-        <div className="mt-6 border border-[#f97316]/30 bg-[#0a0f1e] p-6">
+        <div className="mt-6 border border-[#fb923c]/40 bg-[#1c263d] p-6">
           <div className="mb-1 flex flex-wrap items-center gap-2">
             {live.status === "soldout" && (
-              <span className="bg-red-600 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.14em] text-[#f5f0e8]">
+              <span className="bg-red-600 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.14em] text-[#faf7f2]">
                 SOLD OUT
               </span>
             )}
@@ -203,18 +203,18 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
               </p>
             )}
           </div>
-          <p className="font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
+          <p className="font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
             {liveLabel}
           </p>
-          <p className="mt-1 text-sm text-[#a89880]">{liveVenue}</p>
+          <p className="mt-1 text-sm text-[#d6cdc0]">{liveVenue}</p>
           {(liveAddress || liveAccess) && (
-            <p className="mt-1 text-xs text-[#a89880]/70">
+            <p className="mt-1 text-xs text-[#d6cdc0]/70">
               {liveAddress}
               {liveAccess ? (liveAddress ? `（${liveAccess}）` : liveAccess) : ""}
             </p>
           )}
           {liveLineup && (
-            <p className="mt-3 text-xs text-[#f5f0e8]/90">
+            <p className="mt-3 text-xs text-[#faf7f2]/90">
               <span className="mr-2 font-[var(--font-sans-mod)] text-[10px] tracking-[0.2em] text-[#f97316]">
                 ACT
               </span>
@@ -222,10 +222,10 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
-            <span className="border border-[#f97316]/30 px-3 py-1 text-[#f97316]">
+            <span className="border border-[#fb923c]/40 px-3 py-1 text-[#f97316]">
               {liveTime}
             </span>
-            <span className="border border-[#f97316]/30 px-3 py-1 text-[#f5f0e8]">
+            <span className="border border-[#fb923c]/40 px-3 py-1 text-[#faf7f2]">
               {drinkFee !== null ? (
                 <>
                   通常 ¥{price.toLocaleString()}＋1D ¥{drinkFee.toLocaleString()} ＝{" "}
@@ -238,7 +238,7 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
               )}
             </span>
             {typeof pairPrice === "number" && (
-              <span className="border border-[#f97316] bg-[#f97316]/10 px-3 py-1 text-[#f5f0e8]">
+              <span className="border border-[#f97316] bg-[#f97316]/10 px-3 py-1 text-[#faf7f2]">
                 {drinkFee !== null ? (
                   <>
                     ペア割（2名）¥{pairPrice.toLocaleString()}＋1D×2 ＝{" "}
@@ -252,7 +252,7 @@ export default function ReserveClient({ initialLives, envLineUrl }: Props) {
               </span>
             )}
           </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-[#a89880]/80">
+          <p className="mt-3 text-[11px] leading-relaxed text-[#d6cdc0]">
             {drinkFee !== null
               ? `※決済手数料の扱いは各公演の販売ページをご確認ください。入場時に会場でドリンク代 ¥${drinkFee.toLocaleString()} を別途お支払いください。`
               : "※決済手数料の扱いは各公演の販売ページをご確認ください。入場時に会場所定のドリンク代を別途お支払いください。"}

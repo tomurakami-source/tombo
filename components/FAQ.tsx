@@ -1,83 +1,70 @@
-"use client";
-
-import { useState } from "react";
-
-const FAQS = [
+const GUIDE_ITEMS = [
   {
-    q: "ライブハウスって怖くないですか？",
-    a: "暗くて地下にあるので、そう感じるかもしれません。でもザ・トンボバンチのライブは、40代のメンバーが等身大で鳴らす温かい空間です。普段着や仕事帰りの格好のまま、気負わずふらっとお越しください。",
+    q: "初めて・久しぶりでも大丈夫？（服装・一人参加・途中入場）",
+    a: "仕事帰りのスーツや普段着のまま、お一人参加・途中入場・お目当てだけ観て帰宅もごく普通です。後方で壁にもたれながらドリンク片手に聴くスタイルも大歓迎です。",
   },
   {
-    q: "一人で行っても大丈夫ですか？",
-    a: "もちろんです。お一人で来られる方やライブハウス初体験の方も大歓迎です。開演までドリンク片手に過ごしたり、後方でゆったり聴いたりと、ご自身のペースで楽しめます。",
+    q: "当日の入場〜会場アクセス（新大久保 CLUB Voice 等）",
+    a: "①スマホで事前予約 → ②受付で予約名（またはQR）を伝え、会場所定のドリンク代を支払い → ③バーでお好きな1杯（ソフトドリンク可）と交換して入場。メイン拠点「新大久保 CLUB Voice」は東京都新宿区百人町1-10-7 一番街ビル B1F（JR新大久保駅 徒歩1〜2分／ドリンク代600円）です。",
   },
   {
-    q: "ドリンク代とは何ですか？総額はいくらになりますか？",
-    a: "多くのライブハウスで採用されている「1ドリンク制」の料金です。入場時に会場受付で各会場所定のドリンク代（新大久保 CLUB Voice は600円）をお支払いいただき、バーでお好きなドリンク（ソフトドリンク・アルコール）1杯と交換できます。各公演ページにはチケット代＋ドリンク代を含めた「お支払総額」を明記しています。",
+    q: "チケット代・ドリンク代・手数料の総額はいくら？",
+    a: "各公演カードに「チケット代＋別途ドリンク代」を明記しています。取り置き予約の公演は予約無料・当日受付にて現金精算です。事前オンライン決済（TIGET等）対応の自主企画では決済手数料を主催者負担としています（他者主催の対バン時は各販売ページの表記をご確認ください）。",
   },
   {
-    q: "チケット代はいつ払いますか？手数料はかかりますか？",
-    a: "事前オンライン決済（TIGET等）に対応した自主企画公演では、決済手数料を主催者負担としています（対バン公演など他者主催時は各公演ページの手数料表記をご確認ください）。取り置き予約の公演は、予約は無料で完了し、当日会場の受付にて現金でお支払いください。",
+    q: "予約の変更・キャンセルはどうすればいい？",
+    a: "取り置き予約の変更・キャンセルは、公演前日までに公式X（@the_tonbo_bunch）のDMへ「お名前・公演日」をご連絡ください。事前決済チケットは原則お客様都合の返金不可（公演中止・延期時は全額払い戻し）となります。",
   },
   {
     q: "ペア割（2名セット）は友達と別々に入場できますか？",
-    a: "ペア割対象公演の場合、1予約（1QR）につき2名様分となるため、当日は2名様お揃いの上での同時入場をお願いしております。到着時間が大きく異なる場合は、通常チケットをそれぞれご予約ください。",
-  },
-  {
-    q: "会場への行き方や、キャンセル方法を教えてください。",
-    a: "メイン会場「新大久保 CLUB Voice」はJR山手線・新大久保駅から徒歩1〜2分（一番街ビル B1F）です。当日取り置き予約の変更・キャンセルは、公演前日までに公式X（@the_tonbo_bunch）のDMへ「お名前・公演日」をご連絡ください。事前決済チケットは原則お客様都合の返金不可（公演中止・延期時は全額払い戻し）となります。",
+    a: "ペア割対象公演は1予約（1QR）で2名様分となるため、当日は2名様お揃いの上での同時入場をお願いしております。到着時間が大きく異なる場合は通常チケットをそれぞれご予約ください。",
   },
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
   return (
-    <section id="faq" className="relative bg-[#060b18] py-24 px-4">
-      <div className="mx-auto mb-16 max-w-2xl">
-        <div className="flex items-center gap-4">
-          <div className="h-[1px] flex-1 bg-[#f97316]/30" />
-          <span className="font-[var(--font-sans-mod)] text-xs tracking-[0.4em] text-[#f97316] uppercase">
-            FAQ
-          </span>
-          <div className="h-[1px] flex-1 bg-[#f97316]/30" />
-        </div>
-        <h2 className="mt-8 font-[var(--font-serif-ja)] text-xl font-bold text-[#f5f0e8]">
-          はじめての方へ
-        </h2>
-      </div>
+    <section
+      id="faq"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#0e1424] px-4 py-10 md:py-14"
+    >
+      {/* Anchor alias for legacy #guide and #first-time links */}
+      <span id="guide" className="sr-only" aria-hidden="true" />
+      <span id="first-time" className="sr-only" aria-hidden="true" />
 
-      <div className="mx-auto max-w-2xl space-y-3">
-        {FAQS.map((faq, i) => (
-          <div
-            key={i}
-            className="border border-[#f97316]/20 transition-all duration-300 hover:border-[#f97316]/40"
-          >
-            <button
-              type="button"
-              onClick={() => setOpenIndex(openIndex === i ? null : i)}
-              className="flex w-full items-center justify-between px-6 py-5 text-left"
-              aria-expanded={openIndex === i}
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-4">
+          <p className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.3em] text-[#fb923c] uppercase">
+            FIRST VISIT GUIDE &amp; FAQ
+          </p>
+          <h2 className="mt-1 font-[var(--font-serif-ja)] text-lg font-bold text-[#faf7f2] md:text-2xl">
+            初めての方へ・よくある質問
+          </h2>
+          <p className="mt-1 font-[var(--font-serif-ja)] text-xs text-[#d6cdc0]">
+            気になる項目だけタップして確認できます（仕事帰り・お一人・普段着OK）。
+          </p>
+        </div>
+
+        {/* Native <details> accordions: ultra-compact vertically + SSR-indexed for preflight & accessibility */}
+        <div className="space-y-2">
+          {GUIDE_ITEMS.map((item) => (
+            <details
+              key={item.q}
+              className="group border border-[#fb923c]/30 bg-[#1c263d] transition-colors open:border-[#f97316]"
             >
-              <span className="font-[var(--font-serif-ja)] text-sm text-[#f5f0e8] md:text-base">
-                {faq.q}
-              </span>
-              <span
-                className="ml-4 shrink-0 text-[#f97316] transition-transform duration-300"
-                style={{ transform: openIndex === i ? "rotate(45deg)" : "rotate(0deg)" }}
-              >
-                +
-              </span>
-            </button>
-            {openIndex === i && (
-              <div className="border-t border-[#f97316]/20 px-6 pb-5 pt-4">
-                <p className="font-[var(--font-serif-ja)] text-sm leading-loose text-[#a89880]">
-                  {faq.a}
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2] [&::-webkit-details-marker]:hidden">
+                <span>{item.q}</span>
+                <span className="shrink-0 font-[var(--font-sans-mod)] text-base font-bold text-[#fb923c] transition-transform duration-200 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <div className="border-t border-[#fb923c]/25 bg-[#151d30] px-4 py-3.5">
+                <p className="font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0] md:text-sm">
+                  {item.a}
                 </p>
               </div>
-            )}
-          </div>
-        ))}
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

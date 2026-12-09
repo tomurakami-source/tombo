@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { captureAttribution, trackEvent } from "@/lib/analytics";
 import { filterActiveLivesClient } from "@/lib/liveDate";
+import { useAudioPreview } from "./AudioPreviewContext";
 
 type LiveSummary = {
   date: string;
@@ -15,45 +15,50 @@ type Props = {
 };
 
 export default function StickyNav({ upcomingLives = [] }: Props) {
-  const [visible, setVisible] = useState(false);
   const [activeLives, setActiveLives] = useState<LiveSummary[]>(upcomingLives);
+  const { activeTrack, isPlaying, toggleTrack } = useAudioPreview();
 
   useEffect(() => {
     captureAttribution();
     setActiveLives(filterActiveLivesClient(upcomingLives));
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
   }, [upcomingLives]);
 
   const hasBookableLive = activeLives.some((l) => l.status !== "soldout");
 
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#f97316]/30 bg-[#020617]/95 backdrop-blur-sm transition-transform duration-500 md:hidden"
-      style={{ transform: visible ? "translateY(0)" : "translateY(100%)" }}
+      className="fixed right-0 bottom-0 left-0 z-50 border-t border-[#fb923c]/45 bg-[#0e1424]/95 backdrop-blur-md md:hidden"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="grid grid-cols-5">
-        <a
-          href="#discography"
-          onClick={() => trackEvent("click_sticky_preview")}
-          className="col-span-2 flex items-center justify-center border-r border-[#f97316]/30 py-4 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.12em] text-[#f5f0e8]"
+        <button
+          type="button"
+          onClick={() => {
+            trackEvent("click_sticky_preview");
+            toggleTrack(activeTrack, "sticky_nav");
+          }}
+          aria-label={isPlaying ? "35秒試聴を一時停止" : "35秒試聴を再生"}
+          className={`col-span-2 flex items-center justify-center gap-1.5 border-r border-[#fb923c]/35 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.06em] transition-colors ${
+            isPlaying ? "bg-[#1c263d] text-[#fb923c]" : "text-[#faf7f2]"
+          }`}
         >
-          ♪ 35秒試聴
-        </a>
+          <span aria-hidden="true">{isPlaying ? "❚❚" : "▶"}</span>
+          <span>{isPlaying ? "停止" : "35秒試聴"}</span>
+        </button>
+
         {hasBookableLive ? (
-          <Link
-            href="/reserve"
+          <a
+            href="#live"
             onClick={() => trackEvent("click_sticky_reserve")}
-            className="btn-reserve col-span-3 block bg-[#f97316] py-4 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.14em] text-[#020617] uppercase"
+            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3.5 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.12em] text-[#0b1020] uppercase"
           >
             ライブ予約へ →
-          </Link>
+          </a>
         ) : (
           <a
             href="#notify"
             onClick={() => trackEvent("click_sticky_notify")}
-            className="btn-reserve col-span-3 block bg-[#f97316] py-4 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#020617] uppercase"
+            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.1em] text-[#0b1020]"
           >
             次回お知らせ登録 ↓
           </a>

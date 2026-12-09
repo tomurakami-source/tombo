@@ -1,129 +1,133 @@
 "use client";
 
-const MEMBERS = [
+import HorizontalCarousel from "./HorizontalCarousel";
+
+const PHOTO_GALLERY = [
   {
-    role: "Vo / Gt",
-    name: "カミジョウ",
-    desc: "CRACK BANQUET、C.メアリー&15を経て2021年始動。古き良き日本のロックと新解釈のロックンロールを志向。",
-    photo: "/images/band/member-kamijo.webp",
+    src: "/images/band/band-group-studio.webp",
+    alt: "The Tonbo Bunch 3ピース正面バンドフォト（カラー）",
+    tag: "3-PIECE BAND",
+    caption: "Vo/Gt カミジョウ・B. ヨネ助・Dr. ヨースケ",
   },
   {
-    role: "B.",
-    name: "ヨネ助",
-    desc: "",
-    photo: "/images/band/member-yonesuke.webp",
+    src: "/images/band/hero-poster.webp",
+    alt: "The Tonbo Bunch 3ピース演奏シーン（カラー）",
+    tag: "LIVE ACTION",
+    caption: "2026年撮影・最新3ピース演奏カット",
   },
   {
-    role: "Dr.",
-    name: "ヨースケ",
-    desc: "",
-    photo: "/images/band/member-yohsuke.webp",
+    src: "/images/band/gallery-live-bw.webp",
+    alt: "The Tonbo Bunch 演奏フォト（モノクロ）",
+    tag: "LIVE ENERGY",
+    caption: "平成のロック×ソウルの生音グルーヴ",
+  },
+  {
+    src: "/images/band/gallery-stage-bw.webp",
+    alt: "The Tonbo Bunch 3ピースセッション（モノクロ）",
+    tag: "SESSION",
+    caption: "東京・新大久保 CLUB Voice を軸に活動中",
+  },
+  {
+    src: "/images/band/member-kamijo.webp",
+    alt: "カミジョウ（Vo / Gt）",
+    tag: "Vo / Gt",
+    caption: "カミジョウ — 全オリジナル曲の作詞・作曲",
+  },
+  {
+    src: "/images/band/member-yonesuke.webp",
+    alt: "ヨネ助（B.）",
+    tag: "B.",
+    caption: "ヨネ助",
+  },
+  {
+    src: "/images/band/member-yohsuke.webp",
+    alt: "ヨースケ（Dr.）",
+    tag: "Dr.",
+    caption: "ヨースケ",
   },
 ];
 
 export default function Bio() {
-  return (
-    <section id="about" className="relative bg-[#020617] py-24 px-4">
-      {/* Section header */}
-      <div className="mx-auto mb-16 max-w-4xl">
-        <div className="flex items-center gap-4">
-          <div className="h-[1px] flex-1 bg-[#f97316]/30" />
-          <span className="font-[var(--font-sans-mod)] text-xs tracking-[0.4em] text-[#f97316] uppercase">
-            About
-          </span>
-          <div className="h-[1px] flex-1 bg-[#f97316]/30" />
-        </div>
+  const gallerySlides = PHOTO_GALLERY.map((item) => (
+    <figure
+      key={item.src}
+      className="h-full overflow-hidden border border-[#fb923c]/30 bg-[#1c263d]"
+    >
+      <div className="aspect-[4/3] w-full overflow-hidden bg-[#0e1424]">
+        <img
+          src={item.src}
+          alt={item.alt}
+          width={1200}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top"
+        />
       </div>
-
-      <div className="mx-auto max-w-4xl">
-        {/* Concept statement */}
-        <div className="relative mb-16 border-l-4 border-[#f97316] pl-8">
-          <blockquote className="font-[var(--font-serif-ja)] text-xl font-bold leading-loose text-[#f5f0e8] md:text-2xl">
-            「平成×ロック×ソウル」
-            <br />
-            独自のグルーヴと世界観。
-          </blockquote>
-        </div>
-
-        {/* 3-piece real band studio photo */}
-        <figure className="relative mb-12 overflow-hidden border border-[#f97316]/25 bg-[#0a0f1e]">
-          <div className="aspect-[4/3] w-full overflow-hidden">
-            <img
-              src="/images/band/band-group-studio.webp"
-              alt="The Tonbo Bunch 3ピース演奏フォト（Vo/Gt カミジョウ、Ba ヨネ助、Dr ヨースケ）"
-              width={1280}
-              height={960}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          </div>
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#020617]/60 via-transparent to-transparent"
-            aria-hidden="true"
-          />
-        </figure>
-
-        {/* Bio text */}
-        <p className="mb-16 font-[var(--font-serif-ja)] text-sm leading-[2.2] text-[#a89880] md:text-base">
-          ボーカル・カミジョウとドラマー・トッティがバーで偶然隣同士になり、音楽談義で意気投合し2021年結成。
-          サポートメンバーを含む3ピース・ロックバンドとして2022年から東京を拠点に活動開始。
-          ルーツにあるのは、古き良き日本のロックと、深いソウルミュージック。
-          過去の模倣ではない。今を生きる僕たちのための「新しいロックンロール」を探求し続ける。
-          2023年夏、1st EP「The Great Escape」を配信リリース。
+      <figcaption className="p-3">
+        <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.22em] text-[#fb923c] uppercase">
+          {item.tag}
         </p>
+        <p className="mt-0.5 font-[var(--font-serif-ja)] text-xs font-bold text-[#faf7f2]">
+          {item.caption}
+        </p>
+      </figcaption>
+    </figure>
+  ));
 
-        {/* Members */}
-        <div className="grid gap-6 sm:grid-cols-3">
-          {MEMBERS.map((m) => (
-            <div
-              key={m.name}
-              className="border border-[#f97316]/20 transition-all duration-300 hover:border-[#f97316]/60 hover:bg-[#0a0f1e] overflow-hidden"
-            >
-              {/* Photo placeholder */}
-              {m.photo ? (
-                <div className="aspect-square overflow-hidden bg-[#0a0f1e]">
-                  <img
-                    src={m.photo}
-                    alt={`${m.name}（${m.role}）`}
-                    width={800}
-                    height={800}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              ) : (
-                <div className="aspect-square bg-[#0a0f1e]/50 flex items-center justify-center">
-                  <span className="text-xs text-[#a89880]/40">Photo coming soon</span>
-                </div>
-              )}
-
-              {/* Info */}
-              <div className="p-6">
-                <p className="mb-1 font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#f97316]">
-                  {m.role}
-                </p>
-                <p className="mb-3 font-[var(--font-serif-ja)] text-lg font-bold text-[#f5f0e8]">
-                  {m.name}
-                </p>
-                <p className="font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#a89880]">
-                  {m.desc}
-                </p>
-              </div>
-            </div>
-          ))}
+  return (
+    <section
+      id="about"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#151d30] px-4 py-10 md:py-14"
+    >
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-4 flex items-end justify-between gap-3">
+          <div>
+            <p className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.3em] text-[#fb923c] uppercase">
+              PHOTO &amp; MEMBERS
+            </p>
+            <h2 className="mt-1 font-[var(--font-serif-ja)] text-lg font-bold text-[#faf7f2] md:text-2xl">
+              バンド実写フォト・メンバー
+            </h2>
+          </div>
         </div>
 
-        {/* Past credits */}
-        <div className="mt-12 text-center">
-          <p className="font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#f97316]/60 uppercase">
-            Past Bands
+        {/* TOP4 & TOP5-②: Horizontal swipe real band photo gallery (6 WebP photos, EXIF=0) */}
+        <HorizontalCarousel
+          items={gallerySlides}
+          ariaLabel="バンド実写フォトギャラリー"
+          slideWidthClass="w-[80%] sm:w-[46%] md:w-[32%]"
+          showDesktopArrows
+        />
+
+        {/* Compact 2-line concept + collapsible full bio */}
+        <div className="mt-5 border-l-2 border-[#f97316] bg-[#1c263d] px-4 py-3.5">
+          <p className="font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2]">
+            「平成×ロック×ソウル」— 2021年結成、東京拠点の3ピース・ロックバンド。
           </p>
-          <p className="mt-2 font-[var(--font-serif-ja)] text-sm text-[#a89880]">
-            CRACK BANQUET &nbsp;/&nbsp; C.メアリー&15 &nbsp;/&nbsp; その他多数
+          <p className="mt-1 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6cdc0]">
+            古き良き日本のロックとソウルを土台に、大人が肩肘張らずに楽しめるライブを続けています。
           </p>
         </div>
+
+        <details className="mt-3 border border-[#fb923c]/25 bg-[#0e1424]/80">
+          <summary className="cursor-pointer px-4 py-3 font-[var(--font-serif-ja)] text-xs font-bold text-[#d6cdc0] hover:text-[#fb923c]">
+            詳しいプロフィール・過去所属バンドを見る
+          </summary>
+          <div className="space-y-3 border-t border-[#fb923c]/20 p-4 font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6cdc0]">
+            <p>
+              ボーカル・カミジョウとドラマー・トッティがバーで偶然隣同士になり、音楽談義で意気投合し2021年結成。
+              サポートメンバーを含む3ピース・ロックバンドとして2022年から東京を拠点に活動開始。
+              2023年夏、1st EP「The Great Escape」を配信リリース。
+            </p>
+            <p className="text-[#faf7f2]">
+              <span className="mr-2 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.2em] text-[#fb923c]">
+                PAST BANDS
+              </span>
+              CRACK BANQUET ／ C.メアリー&amp;15 ／ その他多数
+            </p>
+          </div>
+        </details>
       </div>
     </section>
   );
