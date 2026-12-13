@@ -11,7 +11,7 @@ export default function TwitterTimeline() {
       id="sns"
       className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-8"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <p className="mb-3 text-center font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.3em] text-[#fb923c] uppercase">
           OFFICIAL SNS
         </p>

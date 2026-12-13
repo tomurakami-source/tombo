@@ -5,7 +5,6 @@ import Discography from "@/components/Discography";
 import LiveInfo from "@/components/LiveInfo";
 import Bio from "@/components/Bio";
 import FAQ from "@/components/FAQ";
-import NotifySignupForm from "@/components/NotifySignupForm";
 import TwitterTimeline from "@/components/TwitterTimeline";
 import Footer from "@/components/Footer";
 import StickyNav from "@/components/StickyNav";
@@ -111,8 +110,7 @@ export default function Home() {
           <Bio />
           {/* Block 5: Unified First-Visit Guide & FAQ Accordion */}
           <FAQ />
-          {/* Block 6: Sub-CTA (0-yen Live Notice Email) + Compact SNS Bar + Legal Footer */}
-          <NotifySignupForm />
+          {/* Block 6: Official SNS Follow + Legal Footer */}
           <TwitterTimeline />
           <Footer />
           {/* Mobile Thumb-Friendly Fixed Bottom Bar (Play/Pause + Reserve) */}

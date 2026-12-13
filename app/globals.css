@@ -45,7 +45,7 @@ body {
   color: #faf7f2;
   font-family: "Noto Serif JP", "Georgia", serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* VHS scanline effect */

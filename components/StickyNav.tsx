@@ -34,12 +34,19 @@ function isTextInputElement(el: Element | null): boolean {
 
 export default function StickyNav({ upcomingLives = [] }: Props) {
   const [activeLives, setActiveLives] = useState<LiveSummary[]>(upcomingLives);
+  const [scrolledPastFv, setScrolledPastFv] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const { activeTrack, isPlaying, toggleTrack } = useAudioPreview();
 
   useEffect(() => {
     captureAttribution();
     setActiveLives(filterActiveLivesClient(upcomingLives));
+
+    // Keep first view spacious at top of page; reveal sticky bar once user scrolls past Hero CTA
+    const onScroll = () => setScrolledPastFv(window.scrollY > 220);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [upcomingLives]);
 
   // Hide bottom bar while user is typing in a form field so it never obstructs mobile keyboards
@@ -64,11 +71,12 @@ export default function StickyNav({ upcomingLives = [] }: Props) {
 
   const nearestBookable = activeLives.find((l) => l.status !== "soldout") ?? null;
   const shortDate = formatShortDate(nearestBookable?.date);
+  const showBar = !isTyping && (scrolledPastFv || isPlaying);
 
   return (
     <div
       className={`fixed right-0 bottom-0 left-0 z-50 border-t border-white/15 bg-[#121318]/95 backdrop-blur-md transition-transform duration-200 md:hidden ${
-        isTyping ? "pointer-events-none translate-y-full" : "translate-y-0"
+        showBar ? "translate-y-0" : "pointer-events-none translate-y-full"
       }`}
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
@@ -81,7 +89,7 @@ export default function StickyNav({ upcomingLives = [] }: Props) {
               toggleTrack(activeTrack, "sticky_nav");
             }}
             aria-label="35秒試聴を一時停止"
-            className="col-span-2 flex items-center justify-center gap-1.5 border-r border-white/15 bg-[#20232e] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.06em] text-[#fb923c]"
+            className="col-span-2 flex items-center justify-center gap-1.5 border-r border-white/15 bg-[#20232e] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold whitespace-nowrap tracking-[0.04em] text-[#fb923c]"
           >
             <span aria-hidden="true">❚❚</span>
             <span>試聴を停止</span>
@@ -90,7 +98,7 @@ export default function StickyNav({ upcomingLives = [] }: Props) {
           <a
             href="#discography"
             onClick={() => trackEvent("click_sticky_preview")}
-            className="col-span-2 flex items-center justify-center gap-1 border-r border-white/15 py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.06em] text-[#faf7f2] hover:text-[#fb923c]"
+            className="col-span-2 flex items-center justify-center gap-1 border-r border-white/15 py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold whitespace-nowrap tracking-[0.04em] text-[#faf7f2] hover:text-[#fb923c]"
           >
             <span aria-hidden="true">♪</span>
             <span>35秒試聴へ</span>
@@ -101,17 +109,17 @@ export default function StickyNav({ upcomingLives = [] }: Props) {
           <a
             href="#live"
             onClick={() => trackEvent("click_sticky_reserve")}
-            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.1em] text-[#121318]"
+            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3 text-center font-[var(--font-sans-mod)] text-xs font-black whitespace-nowrap tracking-[0.08em] text-[#121318]"
           >
             {shortDate ? `${shortDate} ライブ予約 →` : "ライブ予約へ →"}
           </a>
         ) : (
           <a
-            href="#notify"
+            href="#sns"
             onClick={() => trackEvent("click_sticky_notify")}
-            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.08em] text-[#121318]"
+            className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3 text-center font-[var(--font-sans-mod)] text-xs font-black whitespace-nowrap tracking-[0.06em] text-[#121318]"
           >
-            次回お知らせ登録 ↓
+            公式Xで次回案内 ↓
           </a>
         )}
       </div>

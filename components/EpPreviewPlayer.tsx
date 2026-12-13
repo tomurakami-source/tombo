@@ -3,6 +3,17 @@
 import { formatPreviewTime, useAudioPreview } from "./AudioPreviewContext";
 import HorizontalCarousel from "./HorizontalCarousel";
 
+/**
+ * 将来バナー画像（推奨: 1200x600px / 2:1 WebP）を public/images/tracks/ に配置した際、
+ * 該当曲のパス（例: "/images/tracks/track-01.webp"）を設定してください。
+ * null の間はリンク切れを防ぐため <img> を描画せず、CSS バナーを表示します。
+ */
+const TRACK_BANNERS: Record<string, string | null> = {
+  "machi-no-akari": "/images/tracks/machi-no-akari.jpg",
+  "ano-tsuki-wo-yurase": "/images/tracks/ano-tsuki-wo-yurase.jpg",
+  "shibireru-koi-no-uta": "/images/tracks/shibireru-koi-no-uta.jpg",
+};
+
 export default function EpPreviewPlayer() {
   const { tracks, activeId, isPlaying, currentTime, duration, errorMsg, toggleTrack } =
     useAudioPreview();
@@ -11,27 +22,74 @@ export default function EpPreviewPlayer() {
     const isActive = activeId === track.id;
     const isThisPlaying = isActive && isPlaying;
     const progress = isActive && duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
+    const bannerSrc = TRACK_BANNERS[track.id];
 
     return (
       <article
         key={track.id}
-        className={`flex h-full flex-col justify-between border p-3.5 transition-colors md:p-4 ${
+        className={`flex h-full flex-col justify-between overflow-hidden border transition-colors ${
           isActive
-            ? "border-[#f97316] bg-[#272b38]"
-            : "border-white/12 bg-[#20232e] hover:border-[#fb923c]/60"
+            ? "border-[#FF5500] bg-[#272b38]"
+            : "border-white/12 bg-[#20232e] hover:border-[#FF5500]/60"
         }`}
       >
-        <div>
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
+        {/* Pattern A: Horizontal 2:1 Visual Banner */}
+        <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#1E1E1E]">
+          {/* CSS Dark Charcoal (#1E1E1E) x Orange (#FF5500) gradient fallback */}
+          <div
+            className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(255,85,0,0.28)_0%,rgba(255,85,0,0.08)_42%,transparent_70%),linear-gradient(135deg,#1E1E1E_0%,#15161b_65%,#2a1912_100%)]"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute top-0 right-0 left-0 h-[2px] bg-gradient-to-r from-[#FF5500] via-[#FF5500]/60 to-transparent"
+            aria-hidden="true"
+          />
+
+          {/* Track banner artwork image */}
+          {bannerSrc && (
+            <img
+              src={bannerSrc}
+              alt={`${track.title} バナー`}
+              width={1200}
+              height={675}
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
+            />
+          )}
+
+          {/* Scrim for crisp text contrast over 90s anime artwork */}
+          <div
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121318]/92 via-[#121318]/50 to-[#121318]/35"
+            aria-hidden="true"
+          />
+
+          {/* Banner Foreground: non-overlapping layout */}
+          <div className="relative z-10 flex h-full flex-col justify-between p-3.5 md:p-4">
+            {/* Top row: Track label + Time */}
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-block border border-[#FF5500]/50 bg-[#121318]/80 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.18em] text-[#FF5500] uppercase">
+                {isThisPlaying ? "PLAYING" : `TRACK ${track.number}`}
+              </span>
+              <span className="font-[var(--font-sans-mod)] text-xs font-bold tabular-nums text-[#faf7f2]/90">
+                {isActive ? `${formatPreviewTime(currentTime)} / ${formatPreviewTime(duration)}` : "0:35"}
+              </span>
+            </div>
+
+            {/* Bottom row: Full track title (balanced wrap, no awkward 1-char break) + Play/Pause button */}
+            <div className="flex items-end justify-between gap-2.5">
+              <h3 className="font-[var(--font-serif-ja)] text-[13px] leading-snug font-bold text-[#faf7f2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:text-sm md:text-[13.5px]">
+                {track.title}
+              </h3>
+
               <button
                 type="button"
                 onClick={() => toggleTrack(track, "swipe_cards")}
                 aria-label={`${track.title}を${isThisPlaying ? "一時停止" : "35秒試聴再生"}`}
-                className={`flex h-11 w-11 shrink-0 items-center justify-center border transition-all active:scale-95 ${
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all active:scale-95 ${
                   isThisPlaying
-                    ? "border-[#f97316] bg-[#f97316] text-[#121318]"
-                    : "border-[#faf7f2] bg-[#faf7f2] text-[#121318] hover:border-[#f97316] hover:bg-[#f97316]"
+                    ? "border-[#FF5500] bg-[#FF5500] text-[#121318] shadow-[0_0_16px_rgba(255,85,0,0.45)]"
+                    : "border-[#faf7f2]/80 bg-[#faf7f2] text-[#121318] hover:border-[#FF5500] hover:bg-[#FF5500]"
                 }`}
               >
                 {isThisPlaying ? (
@@ -44,35 +102,21 @@ export default function EpPreviewPlayer() {
                   </svg>
                 )}
               </button>
-              <div className="min-w-0">
-                <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.2em] text-[#fb923c] uppercase">
-                  {isThisPlaying ? "PLAYING" : `TRACK ${track.number}`}
-                </p>
-                <h3 className="truncate font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2] md:text-base">
-                  {track.title}
-                </h3>
-              </div>
             </div>
-
-            <span className="shrink-0 font-[var(--font-sans-mod)] text-xs font-bold tabular-nums text-[#d6d3ce]">
-              {isActive ? `${formatPreviewTime(currentTime)} / ${formatPreviewTime(duration)}` : "0:35"}
-            </span>
           </div>
-
-          <p className="mt-2.5 font-[var(--font-serif-ja)] text-xs font-medium text-[#fb923c]">
-            {track.lyricHook}
-          </p>
-          <p className="mt-0.5 font-[var(--font-serif-ja)] text-[11px] leading-relaxed text-[#d6d3ce]">
-            {track.subtitle}
-          </p>
         </div>
 
-        {/* Progress bar */}
-        <div className="mt-3 h-1.5 w-full overflow-hidden bg-[#121318]">
-          <div
-            className="h-full bg-[#f97316] transition-all duration-150"
-            style={{ width: `${progress}%` }}
-          />
+        {/* Lower caption & progress bar */}
+        <div className="flex flex-1 flex-col justify-between p-3.5 pt-2.5 md:p-4 md:pt-3">
+          <p className="line-clamp-1 font-[var(--font-serif-ja)] text-xs text-[#d6d3ce]">
+            {track.lyricHook}
+          </p>
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden bg-[#121318]">
+            <div
+              className="h-full bg-[#FF5500] transition-all duration-150"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
         </div>
       </article>
     );
@@ -80,17 +124,17 @@ export default function EpPreviewPlayer() {
 
   return (
     <div>
-      <div className="mb-3 flex items-end justify-between gap-2">
+      <div className="mb-3.5 flex items-end justify-between gap-2 md:mb-5">
         <div>
-          <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.28em] text-[#fb923c] uppercase">
+          <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.28em] text-[#fb923c] uppercase md:text-xs">
             35 SEC PREVIEW ／ まず1曲再生
           </p>
-          <h2 className="mt-0.5 font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2] md:text-xl">
+          <h2 className="mt-0.5 whitespace-nowrap font-[var(--font-serif-ja)] text-[13.5px] font-bold text-[#faf7f2] sm:text-base md:text-2xl">
             『何度目かの始まり』オリジナル3曲
           </h2>
         </div>
-        <span className="shrink-0 border border-[#fb923c]/40 bg-[#20232e] px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.08em] text-[#fb923c]">
-          ログイン不要・即再生
+        <span className="shrink-0 border border-[#fb923c]/40 bg-[#20232e] px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#fb923c] md:text-xs">
+          ログイン不要
         </span>
       </div>
 
@@ -98,11 +142,11 @@ export default function EpPreviewPlayer() {
         items={slides}
         ariaLabel="オリジナル3曲 35秒試聴"
         slideWidthClass="w-[84%] sm:w-[66%]"
-        desktopGridClass="md:grid md:grid-cols-3 md:gap-4 md:overflow-visible"
+        desktopGridClass="md:grid md:grid-cols-3 md:gap-5 md:overflow-visible"
       />
 
       {errorMsg && (
-        <p className="mt-2.5 font-[var(--font-serif-ja)] text-xs text-red-400" role="alert">
+        <p className="mt-3 font-[var(--font-serif-ja)] text-xs text-red-400" role="alert">
           {errorMsg}
         </p>
       )}

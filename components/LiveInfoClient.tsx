@@ -170,10 +170,10 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
         <div className="mt-5">
           {isSoldOut ? (
             <a
-              href="#notify"
+              href="#sns"
               className="block w-full border border-[#fb923c]/40 bg-[#181a22] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.12em] text-[#faf7f2] hover:border-[#f97316] hover:text-[#fb923c]"
             >
-              完売しました（次回先行メールへ ↓）
+              完売しました（公式Xで次回案内を見る ↓）
             </a>
           ) : (
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -214,9 +214,9 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
   return (
     <section
       id="live"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-10 md:py-14"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-10 md:px-6 md:py-16"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <div className="mb-5 flex items-end justify-between gap-3">
           <div>
             <p className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.3em] text-[#fb923c] uppercase">
@@ -241,10 +241,10 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
             </p>
             <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
               <a
-                href={effectiveLineUrl || "#notify"}
+                href={effectiveLineUrl || "#sns"}
                 className="inline-block bg-[#f97316] px-6 py-3 font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#121318] hover:bg-[#fb923c]"
               >
-                次回お知らせメールに登録 ↓
+                公式Xで次回案内を見る ↓
               </a>
               <a
                 href={CLUB_VOICE_MAP_URL}

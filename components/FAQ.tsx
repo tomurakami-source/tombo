@@ -25,13 +25,13 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-10 md:py-14"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-10 md:px-6 md:py-16"
     >
       {/* Anchor alias for legacy #guide and #first-time links */}
       <span id="guide" className="sr-only" aria-hidden="true" />
       <span id="first-time" className="sr-only" aria-hidden="true" />
 
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <div className="mb-4">
           <p className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.3em] text-[#fb923c] uppercase">
             FIRST VISIT GUIDE &amp; FAQ

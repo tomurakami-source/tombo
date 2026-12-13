@@ -62,9 +62,9 @@ export default function NotifySignupForm() {
   return (
     <section
       id="notify"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-10 md:py-12"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-10 md:px-6 md:py-14"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <div className="border border-[#fb923c]/35 bg-[#20232e] p-5 md:p-7">
           <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.28em] text-[#fb923c] uppercase">
             SUB-INFO ／ 今回は予定が合わない方へ（無料・月1通以下）

@@ -10,12 +10,6 @@ const PHOTO_GALLERY = [
     caption: "Vo/Gt カミジョウ・B. ヨネ助・Dr. ヨースケ",
   },
   {
-    src: "/images/band/hero-poster.webp",
-    alt: "The Tonbo Bunch 3ピース演奏シーン（カラー）",
-    tag: "LIVE ACTION",
-    caption: "2026年撮影・最新3ピース演奏カット",
-  },
-  {
     src: "/images/band/gallery-live-bw.webp",
     alt: "The Tonbo Bunch 演奏フォト（モノクロ）",
     tag: "LIVE ENERGY",
@@ -78,9 +72,9 @@ export default function Bio() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-10 md:py-14"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-10 md:px-6 md:py-16"
     >
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <div className="mb-4 flex items-end justify-between gap-3">
           <div>
             <p className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.3em] text-[#fb923c] uppercase">

@@ -55,10 +55,10 @@ export default function Hero({ upcomingLives = [] }: Props) {
       />
 
       {/* Full-width MV stage:
-          - Mobile (<768px): edge-to-edge 16:9 (~211px @ 375px) so MV + Reserve CTA + 3-track preview all fit 1st screen
-          - Desktop (>=768px): full-bleed 100% viewport width MV loop
+          - Mobile (<768px): edge-to-edge 16:9 (~211px @ 375px)
+          - Desktop (>=768px): full-bleed wide MV stage with clean PC scale
           - Poster falls back instantly to 3-piece real studio photo (EXIF=0 WebP) */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#181a22] md:aspect-auto md:h-[58vh] md:min-h-[420px] lg:h-[64vh]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#181a22] md:aspect-auto md:h-[56vh] md:min-h-[420px] lg:h-[62vh] lg:min-h-[480px]">
         <video
           ref={videoRef}
           className="h-full w-full object-cover object-[50%_30%]"
@@ -73,86 +73,88 @@ export default function Hero({ upcomingLives = [] }: Props) {
           <source src="/hero.mp4" type="video/mp4" />
         </video>
 
-        {/* Subtle top-right full MV link badge (does not duplicate the 35s audio preview) */}
+        {/* Subtle top-right full MV badge */}
         <a
           href={YOUTUBE_MV_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent("click_hero_full_mv")}
-          className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 border border-white/25 bg-[#121318]/75 px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.08em] text-[#faf7f2] backdrop-blur-sm transition-colors hover:border-[#f97316] hover:text-[#fb923c] md:top-5 md:right-5 md:px-3 md:py-1.5 md:text-xs"
+          className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 border border-white/25 bg-[#121318]/80 px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#faf7f2] backdrop-blur-sm transition-colors hover:border-[#f97316] hover:text-[#fb923c] md:top-5 md:right-6 md:px-3.5 md:py-1.5 md:text-xs"
         >
           <span aria-hidden="true" className="text-[#f97316]">▶</span>
-          <span>フルMV (YouTube) ↗</span>
+          <span>フルMV ↗</span>
         </a>
 
-        {/* Gradient strictly limited to bottom text strip — keeps MV visuals bright and vivid */}
+        {/* Reinforced bottom-only gradient so tagline & title stay crisp even over bright sky frames */}
         <div
-          className="pointer-events-none absolute right-0 bottom-0 left-0 h-28 bg-gradient-to-t from-[#121318] via-[#121318]/65 to-transparent md:h-40"
+          className="pointer-events-none absolute right-0 bottom-0 left-0 h-36 bg-gradient-to-t from-[#121318] via-[#121318]/82 to-transparent md:h-48"
           aria-hidden="true"
         />
 
-        {/* Band name + 1-line catch anchored cleanly at bottom edge */}
-        <div className="absolute right-0 bottom-0 left-0 z-10 mx-auto max-w-4xl px-4 pb-3 md:pb-5">
-          <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.3em] text-[#fb923c] uppercase md:text-xs">
+        {/* Band tagline + name + 1-line catch anchored cleanly at bottom edge */}
+        <div className="absolute right-0 bottom-0 left-0 z-10 mx-auto max-w-5xl px-4 pb-3 md:px-6 md:pb-6">
+          <p className="inline-block border border-[#fb923c]/35 bg-[#121318]/75 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.26em] text-[#fb923c] uppercase backdrop-blur-xs md:px-2.5 md:text-xs">
             Neo-Heisei Soul Rock ／ TOKYO
           </p>
           <h1
-            className="glitch-text mt-0.5 font-[var(--font-sans-mod)] text-[28px] leading-tight font-black tracking-tight text-[#faf7f2] sm:text-4xl md:text-5xl"
+            className="glitch-text mt-1 font-[var(--font-sans-mod)] text-[28px] leading-tight font-black tracking-tight text-[#faf7f2] drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] sm:text-4xl md:text-5xl lg:text-6xl"
             data-text="The Tonbo Bunch"
           >
             The Tonbo Bunch
           </h1>
-          <p className="mt-0.5 font-[var(--font-serif-ja)] text-xs font-medium text-[#faf7f2]/95 sm:text-sm md:text-base">
+          <p className="mt-0.5 font-[var(--font-serif-ja)] text-xs font-medium text-[#faf7f2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)] sm:text-sm md:mt-1 md:text-lg">
             平成の熱狂を、令和のビートで。
           </p>
         </div>
       </div>
 
-      {/* Primary Reserve CTA + 1-line transparent conditions (35s audio preview unified directly below in #discography) */}
-      <div className="mx-auto max-w-4xl px-4 pt-3 pb-4 md:pt-4 md:pb-6">
+      {/* Primary single-focus Reserve CTA (no ambiguous side-by-side button, zero 1-char wrap) */}
+      <div className="mx-auto max-w-5xl px-4 pt-3.5 pb-5 md:px-6 md:pt-5 md:pb-7">
         {hasBookableLive && upcomingLive ? (
-          <div className="space-y-2">
-            <div className="flex items-stretch gap-2">
-              <a
-                href="#live"
-                onClick={() => trackEvent("click_hero_reserve")}
-                className="btn-reserve flex flex-1 items-center justify-center gap-1.5 bg-[#f97316] px-4 py-3 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.08em] text-[#121318] transition-colors hover:bg-[#fb923c]"
-              >
-                <span>次回ライブを予約する（30秒）</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <Link
-                href={`/reserve?live=${encodeURIComponent(upcomingLive.slug)}`}
-                onClick={() => trackEvent("click_hero_live_badge")}
-                className="flex shrink-0 items-center justify-center border border-[#fb923c]/50 bg-[#20232e] px-3.5 py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#fb923c]"
-              >
-                予約画面 ↗
-              </Link>
+          <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-6">
+            <a
+              href="#live"
+              onClick={() => trackEvent("click_hero_reserve")}
+              className="btn-reserve flex w-full items-center justify-center gap-2 whitespace-nowrap bg-[#f97316] px-5 py-3.5 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.06em] text-[#121318] transition-colors hover:bg-[#fb923c] md:w-auto md:min-w-[300px] md:px-8 md:py-4 md:text-base"
+            >
+              <span>次回ライブを予約する（30秒）</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+
+            <div className="flex-1 border-l-2 border-[#f97316] bg-[#181a22] px-3 py-2 font-[var(--font-serif-ja)] text-[11px] leading-relaxed text-[#d6d3ce] md:px-4 md:py-2.5 md:text-xs">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <strong className="text-[#faf7f2]">
+                  {upcomingLive.label} {upcomingLive.venue}
+                </strong>
+                {extraCount > 0 && (
+                  <span className="inline-block bg-[#f97316] px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#121318]">
+                    ＋他{extraCount}公演
+                  </span>
+                )}
+              </div>
+              <p className="mt-0.5">
+                {priceSummary}・当日現金精算・キャンセルは公式X（@the_tonbo_bunch）DMまで
+                <Link
+                  href={`/reserve?live=${encodeURIComponent(upcomingLive.slug)}`}
+                  onClick={() => trackEvent("click_hero_live_badge")}
+                  className="ml-2 whitespace-nowrap font-[var(--font-sans-mod)] font-bold text-[#fb923c] underline underline-offset-2 hover:text-[#faf7f2]"
+                >
+                  専用予約ページ ↗
+                </Link>
+              </p>
             </div>
-            <p className="border-l-2 border-[#f97316] bg-[#181a22] px-3 py-2 font-[var(--font-serif-ja)] text-[11px] leading-snug text-[#d6d3ce]">
-              <strong className="text-[#faf7f2]">
-                {upcomingLive.label} {upcomingLive.venue}
-              </strong>
-              {extraCount > 0 && (
-                <span className="ml-1.5 inline-block bg-[#f97316] px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#121318]">
-                  ＋他{extraCount}公演
-                </span>
-              )}
-              <span className="mx-1 text-[#fb923c]">｜</span>
-              {priceSummary}・当日現金精算・キャンセルは公式X（@the_tonbo_bunch）DMまで
-            </p>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
             <a
-              href="#notify"
+              href="#sns"
               onClick={() => trackEvent("click_hero_notify")}
-              className="btn-reserve block w-full bg-[#f97316] px-5 py-3 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.1em] text-[#121318] transition-colors hover:bg-[#fb923c]"
+              className="btn-reserve block w-full whitespace-nowrap bg-[#f97316] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.08em] text-[#121318] transition-colors hover:bg-[#fb923c] md:w-auto md:px-8 md:py-4 md:text-base"
             >
-              次回ライブ先行案内を受け取る（無料） ↓
+              公式Xで次回ライブ案内を見る ↓
             </a>
-            <p className="text-center font-[var(--font-serif-ja)] text-[11px] text-[#d6d3ce]">
-              現在次回日程を調整中。月1通以下・解除いつでもOKのお知らせメールで最速ご案内します。
+            <p className="font-[var(--font-serif-ja)] text-xs text-[#d6d3ce] md:text-sm">
+              現在次回日程を調整中。最新情報・先行案内は公式X（@the_tonbo_bunch）でお届けします。
             </p>
           </div>
         )}
