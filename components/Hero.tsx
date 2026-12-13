@@ -73,16 +73,17 @@ export default function Hero({ upcomingLives = [] }: Props) {
           <source src="/hero.mp4" type="video/mp4" />
         </video>
 
-        {/* Subtle top-right full MV badge */}
+        {/* Subtle top-right in-page MV link (scrolls smoothly & auto-opens MV toggle) */}
         <a
-          href={YOUTUBE_MV_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackEvent("click_hero_full_mv")}
+          href="#mv-player"
+          onClick={() => {
+            trackEvent("click_hero_full_mv");
+            window.dispatchEvent(new CustomEvent("open-mv-toggle"));
+          }}
           className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 border border-white/25 bg-[#121318]/80 px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#faf7f2] backdrop-blur-sm transition-colors hover:border-[#f97316] hover:text-[#fb923c] md:top-5 md:right-6 md:px-3.5 md:py-1.5 md:text-xs"
         >
           <span aria-hidden="true" className="text-[#f97316]">▶</span>
-          <span>フルMV ↗</span>
+          <span>公式MVを見る ↓</span>
         </a>
 
         {/* Reinforced bottom-only gradient so tagline & title stay crisp even over bright sky frames */}
