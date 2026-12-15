@@ -1,3 +1,4 @@
+import Link from "next/link";
 import LegalModal from "./LegalModal";
 
 export default function Footer() {
@@ -60,6 +61,14 @@ export default function Footer() {
         </p>
         <p className="mt-2 font-[var(--font-serif-ja)] text-xs italic text-[#94a3b8]">
           「技術は音楽を邪魔しない。むしろ、音楽を届けるための最高の懐中電灯になる。」
+        </p>
+        <p className="mt-4">
+          <Link
+            href="/ar-test"
+            className="font-[var(--font-sans-mod)] text-[10px] tracking-[0.2em] text-[#94a3b8]/45 transition-colors hover:text-[#fb923c]"
+          >
+            AR Test
+          </Link>
         </p>
       </div>
     </footer>
