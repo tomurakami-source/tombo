@@ -3,11 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-declare global {
-  interface Window {
-    AFRAME?: unknown;
-  }
-}
+const STANDY_IMAGE_PATH = "/ar/kamijo.png";
+const FALLBACK_IMAGE_PATH = "/images/band/member-kamijo.webp";
+const AR_SOUND_PATH = "/audio/machi-no-akari-preview.mp3";
 
 function loadScript(src: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -27,11 +25,31 @@ function loadScript(src: string): Promise<void> {
 export default function ArTestClient() {
   const sceneRef = useRef<HTMLElement | null>(null);
   const targetRef = useRef<HTMLElement | null>(null);
+  const standyRef = useRef<HTMLElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   const [scriptsReady, setScriptsReady] = useState(false);
   const [arStarted, setArStarted] = useState(false);
   const [targetFound, setTargetFound] = useState(false);
+  const [soundMuted, setSoundMuted] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [standySrc, setStandySrc] = useState<string>(FALLBACK_IMAGE_PATH);
+
+  // Check if /ar/kamijo.png exists; if not, keep fallback without 404 console noise
+  useEffect(() => {
+    let cancelled = false;
+    fetch(STANDY_IMAGE_PATH, { method: "HEAD" })
+      .then((res) => {
+        if (!cancelled && res.ok) {
+          setStandySrc(STANDY_IMAGE_PATH);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,18 +72,49 @@ export default function ArTestClient() {
   useEffect(() => {
     const targetEl = targetRef.current;
     if (!targetEl) return;
-    const onFound = () => setTargetFound(true);
-    const onLost = () => setTargetFound(false);
+
+    const onFound = () => {
+      setTargetFound(true);
+      // Trigger pop-up standy bounce animation on each recognition
+      if (standyRef.current) {
+        standyRef.current.dispatchEvent(new CustomEvent("ar-popup"));
+      }
+      if (audioRef.current && !soundMuted) {
+        audioRef.current.currentTime = 0;
+        audioRef.current.play().catch(() => {});
+      }
+    };
+
+    const onLost = () => {
+      setTargetFound(false);
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+    };
+
     targetEl.addEventListener("targetFound", onFound);
     targetEl.addEventListener("targetLost", onLost);
     return () => {
       targetEl.removeEventListener("targetFound", onFound);
       targetEl.removeEventListener("targetLost", onLost);
     };
-  }, [scriptsReady]);
+  }, [scriptsReady, soundMuted]);
 
   async function handleStartAr() {
     setErrorMsg("");
+    // Unlock audio on user gesture for iOS Safari
+    if (audioRef.current) {
+      try {
+        audioRef.current.muted = true;
+        await audioRef.current.play();
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current.muted = soundMuted;
+      } catch {
+        // Ignore if audio file is unavailable
+      }
+    }
+
     try {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const sceneEl = sceneRef.current as any;
@@ -83,17 +132,19 @@ export default function ArTestClient() {
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-[#121318] text-[#faf7f2]">
-      {/* Start overlay (required for iOS Safari user-gesture camera & inline video permission) */}
+      <audio ref={audioRef} src={AR_SOUND_PATH} preload="none" playsInline />
+
+      {/* Start overlay (required for iOS Safari user-gesture camera & audio unlock) */}
       {!arStarted && (
         <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#121318]/95 px-6 text-center">
           <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.28em] text-[#FF5500] uppercase">
-            WebAR Prototype Test (noindex)
+            WebAR 2.5D / 3D Showcase (noindex)
           </p>
           <h1 className="mt-2 font-[var(--font-serif-ja)] text-2xl font-bold text-[#faf7f2]">
-            The Tonbo Bunch AR検証
+            The Tonbo Bunch 飛び出すAR検証
           </h1>
           <p className="mt-3 max-w-md font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
-            「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。
+            「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
           </p>
 
           <button
@@ -120,7 +171,7 @@ export default function ArTestClient() {
         </div>
       )}
 
-      {/* MindAR + A-Frame Scene (custom elements rendered client-side) */}
+      {/* MindAR + A-Frame 3-Layer Z-Axis Scene */}
       {scriptsReady && (
         // @ts-expect-error A-Frame custom element
         <a-scene
@@ -134,53 +185,132 @@ export default function ArTestClient() {
           style={{ position: "fixed", inset: 0, width: "100%", height: "100%" }}
         >
           {/* @ts-expect-error A-Frame custom element */}
+          <a-assets>
+            <img id="kamijo-standy-tex" src={standySrc} crossOrigin="anonymous" alt="" />
+            {/* 3Dスキャン(.glb)差し替え時は以下に public/ar/kamijo.glb を配置してください
+            <a-asset-item id="kamijo-glb" src="/ar/kamijo.glb" />
+            */}
+          {/* @ts-expect-error A-Frame custom element */}
+          </a-assets>
+
+          {/* @ts-expect-error A-Frame custom element */}
           <a-camera position="0 0 0" look-controls="enabled: false" />
 
           {/* @ts-expect-error A-Frame custom element */}
           <a-entity ref={targetRef} mindar-image-target="targetIndex: 0">
-            {/* Charcoal (#1E1E1E) x Orange (#FF5500) floating overlay panel */}
+            {/* =========================================================
+                1. 背面レイヤー (Z = 0.05): #1E1E1E レコード盤 ＋ #FF5500 ネオンリング回転
+               ========================================================= */}
             {/* @ts-expect-error A-Frame custom element */}
-            <a-plane
-              position="0 0 0.02"
-              width="1.05"
-              height="0.56"
-              color="#1E1E1E"
-              opacity="0.92"
-            />
-            {/* Orange animated border frame */}
+            <a-entity
+              position="0 0 0.05"
+              animation="property: rotation; to: 0 0 -360; loop: true; dur: 9000; easing: linear"
+            >
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-cylinder
+                rotation="90 0 0"
+                radius="0.48"
+                height="0.015"
+                color="#1E1E1E"
+                opacity="0.92"
+              />
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-ring
+                position="0 0 0.01"
+                radius-inner="0.45"
+                radius-outer="0.49"
+                color="#FF5500"
+              />
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-ring
+                position="0 0 0.012"
+                radius-inner="0.16"
+                radius-outer="0.18"
+                color="#FF5500"
+              />
             {/* @ts-expect-error A-Frame custom element */}
-            <a-plane
-              position="0 0.27 0.03"
-              width="1.05"
-              height="0.025"
+            </a-entity>
+
+            {/* =========================================================
+                2. 中間レイヤー (Z = 0.25): 飛び出すアクスタ立ち絵（90度起き上がり＋浮遊）
+               ========================================================= */}
+            {/* @ts-expect-error A-Frame custom element */}
+            <a-entity
+              ref={standyRef}
+              position="0 -0.08 0.25"
+              rotation="90 0 0"
+              animation__popup="property: rotation; from: 90 0 0; to: 0 0 0; dur: 850; easing: easeOutBack; startEvents: ar-popup"
+            >
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-image
+                src="#kamijo-standy-tex"
+                position="0 0.28 0"
+                width="0.56"
+                height="0.56"
+                material="side: double; transparent: true; alphaTest: 0.1"
+                animation__float="property: position; from: 0 0.27 0; to: 0 0.31 0; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"
+              />
+
+              {/* 3Dモデル(.glb)へ差し替える場合は上の <a-image> をコメントアウトし、以下を有効化してください:
+              <a-gltf-model
+                src="#kamijo-glb"
+                position="0 0 0"
+                scale="0.35 0.35 0.35"
+                animation__float="property: position; from: 0 0 0; to: 0 0.04 0; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"
+              />
+              */}
+            {/* @ts-expect-error A-Frame custom element */}
+            </a-entity>
+
+            {/* =========================================================
+                3. 前面レイヤー (Z = 0.45): 視差タイトルプレート ＋ 光のパーティクル
+               ========================================================= */}
+            {/* @ts-expect-error A-Frame custom element */}
+            <a-entity position="0 -0.26 0.45">
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-plane width="0.98" height="0.22" color="#1E1E1E" opacity="0.94" />
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-plane
+                position="0 0.105 0.005"
+                width="0.98"
+                height="0.015"
+                color="#FF5500"
+              />
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-text
+                value="THE TONBO BUNCH"
+                position="0 0.03 0.01"
+                align="center"
+                color="#FF5500"
+                width="1.9"
+              />
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-text
+                value="2027.01.30 KOENJI GREEN APPLE"
+                position="0 -0.05 0.01"
+                align="center"
+                color="#FAF7F2"
+                width="1.35"
+              />
+            {/* @ts-expect-error A-Frame custom element */}
+            </a-entity>
+
+            {/* Floating light particles for parallax depth */}
+            {/* @ts-expect-error A-Frame custom element */}
+            <a-sphere
+              position="-0.38 0.32 0.45"
+              radius="0.022"
               color="#FF5500"
-              animation="property: scale; from: 0.2 1 1; to: 1 1 1; dur: 900; dir: alternate; loop: true"
+              animation="property: position; from: -0.38 0.28 0.45; to: -0.38 0.38 0.45; dur: 1600; dir: alternate; loop: true"
             />
             {/* @ts-expect-error A-Frame custom element */}
-            <a-text
-              value="THE TONBO BUNCH"
-              position="0 0.1 0.04"
-              align="center"
-              color="#FF5500"
-              width="2.2"
-            />
-            {/* @ts-expect-error A-Frame custom element */}
-            <a-text
-              value="2027.01.30 KOENJI GREEN APPLE"
-              position="0 -0.05 0.04"
-              align="center"
+            <a-sphere
+              position="0.38 0.22 0.42"
+              radius="0.018"
               color="#FAF7F2"
-              width="1.65"
+              animation="property: position; from: 0.38 0.20 0.42; to: 0.38 0.30 0.42; dur: 1900; dir: alternate; loop: true"
             />
-            {/* @ts-expect-error A-Frame custom element */}
-            <a-text
-              value="AR TRACKING ACTIVE"
-              position="0 -0.18 0.04"
-              align="center"
-              color="#D6D3CE"
-              width="1.2"
-            />
-            {/* @ts-expect-error A-Frame custom element */}
+          {/* @ts-expect-error A-Frame custom element */}
           </a-entity>
           {/* @ts-expect-error A-Frame custom element */}
         </a-scene>
@@ -190,23 +320,36 @@ export default function ArTestClient() {
       <div className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 flex flex-col items-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {targetFound && (
           <div className="border border-[#FF5500] bg-[#1E1E1E]/90 px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500]">
-            ● ターゲット認識中：THE TONBO BUNCH
+            ● 立体AR再生中：THE TONBO BUNCH
           </div>
         )}
-        <button
-          type="button"
-          onClick={() => setShowHelp((v) => !v)}
-          className="pointer-events-auto border border-[#FF5500]/60 bg-[#1E1E1E]/90 px-4 py-2.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] backdrop-blur-sm hover:border-[#FF5500] hover:text-[#FF5500]"
-        >
-          AR認識テスト中（うまく映らない場合はこちら）
-        </button>
+        <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              const next = !soundMuted;
+              setSoundMuted(next);
+              if (audioRef.current) audioRef.current.muted = next;
+            }}
+            className="border border-white/20 bg-[#1E1E1E]/90 px-3 py-2 font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] backdrop-blur-sm hover:border-[#FF5500]"
+          >
+            {soundMuted ? "♪ 音声OFF" : "♪ 音声ON"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowHelp((v) => !v)}
+            className="border border-[#FF5500]/60 bg-[#1E1E1E]/90 px-4 py-2 font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] backdrop-blur-sm hover:border-[#FF5500] hover:text-[#FF5500]"
+          >
+            AR認識テスト中（うまく映らない場合はこちら）
+          </button>
+        </div>
 
         {showHelp && (
           <div className="pointer-events-auto w-full max-w-md border border-[#FF5500] bg-[#1E1E1E]/95 p-4 text-left text-xs leading-relaxed text-[#d6d3ce]">
             <p className="font-bold text-[#FF5500]">認識しにくい場合のチェックポイント</p>
             <ul className="mt-1.5 list-disc space-y-1 pl-4">
               <li>対象画像（『街のあかり』バナー）を画面いっぱいに映し、20〜30cm離してください。</li>
-              <li>反射や暗すぎる場所を避け、正面からゆっくりかざしてください。</li>
+              <li>斜めから覗き込むと、背面リング・アクスタ・前面プレートの3層立体視差が確認できます。</li>
               <li>iOS Safari でカメラが止まる場合は「設定 &gt; Safari &gt; カメラ」を許可にして再読み込みしてください。</li>
             </ul>
           </div>
