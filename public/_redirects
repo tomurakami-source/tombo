@@ -24,3 +24,6 @@
 
 # リピーター・LINE先行予約用導線
 /line       /?utm_source=line&utm_medium=message&utm_campaign=launch_2026&utm_content=rich_menu         302
+
+# TIGET 主催者ページ（チケット予約一本化）
+/ticket     https://tiget.net/users/2192149                                                              302

@@ -107,11 +107,13 @@ export default function StickyNav({ upcomingLives = [] }: Props) {
 
         {nearestBookable ? (
           <a
-            href="#live"
+            href="/ticket"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => trackEvent("click_sticky_reserve")}
             className="btn-reserve col-span-3 flex items-center justify-center bg-[#f97316] py-3 text-center font-[var(--font-sans-mod)] text-xs font-black whitespace-nowrap tracking-[0.08em] text-[#121318]"
           >
-            {shortDate ? `${shortDate} ライブ予約 →` : "ライブ予約へ →"}
+            {shortDate ? `${shortDate} チケット予約 ↗` : "チケット予約 ↗"}
           </a>
         ) : (
           <a

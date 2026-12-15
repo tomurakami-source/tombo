@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
 import { filterActiveLivesClient } from "@/lib/liveDate";
 
@@ -109,17 +108,19 @@ export default function Hero({ upcomingLives = [] }: Props) {
         </div>
       </div>
 
-      {/* Primary single-focus Reserve CTA (no ambiguous side-by-side button, zero 1-char wrap) */}
+      {/* Primary single-focus TIGET CTA */}
       <div className="mx-auto max-w-5xl px-4 pt-3.5 pb-5 md:px-6 md:pt-5 md:pb-7">
         {hasBookableLive && upcomingLive ? (
           <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between md:gap-6">
             <a
-              href="#live"
+              href="/ticket"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => trackEvent("click_hero_reserve")}
-              className="btn-reserve flex w-full items-center justify-center gap-2 whitespace-nowrap bg-[#f97316] px-5 py-3.5 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.06em] text-[#121318] transition-colors hover:bg-[#fb923c] md:w-auto md:min-w-[300px] md:px-8 md:py-4 md:text-base"
+              className="btn-reserve flex w-full items-center justify-center gap-2 whitespace-nowrap bg-[#f97316] px-5 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.04em] text-[#121318] transition-colors hover:bg-[#fb923c] sm:text-sm md:w-auto md:min-w-[320px] md:px-8 md:py-4 md:text-base"
             >
-              <span>次回ライブを予約する（30秒）</span>
-              <span aria-hidden="true">↓</span>
+              <span>チケットを予約する（TIGET / 電子チケット）</span>
+              <span aria-hidden="true">↗</span>
             </a>
 
             <div className="flex-1 border-l-2 border-[#f97316] bg-[#181a22] px-3 py-2 font-[var(--font-serif-ja)] text-[11px] leading-relaxed text-[#d6d3ce] md:px-4 md:py-2.5 md:text-xs">
@@ -132,16 +133,12 @@ export default function Hero({ upcomingLives = [] }: Props) {
                     ＋他{extraCount}公演
                   </span>
                 )}
+                {priceSummary && <span className="text-[#fb923c]">｜{priceSummary}</span>}
               </div>
-              <p className="mt-0.5">
-                {priceSummary}・当日現金精算・キャンセルは公式X（@the_tonbo_bunch）DMまで
-                <Link
-                  href={`/reserve?live=${encodeURIComponent(upcomingLive.slug)}`}
-                  onClick={() => trackEvent("click_hero_live_badge")}
-                  className="ml-2 whitespace-nowrap font-[var(--font-sans-mod)] font-bold text-[#fb923c] underline underline-offset-2 hover:text-[#faf7f2]"
-                >
-                  専用予約ページ ↗
-                </Link>
+              <p className="mt-1">
+                ※Web事前決済（クレジットカード・デビット/プリペイドカード対応）。当日は電子チケット画面をご提示ください。
+                <br />
+                ※メンバーの知人・関係者の方、またはカードをお持ちでない方は直接連絡・公式XのDMにて当日精算も承ります。
               </p>
             </div>
           </div>

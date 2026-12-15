@@ -4,279 +4,74 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { LivePost } from "@/lib/lives";
 import { filterActiveLivesClient } from "@/lib/liveDate";
-import ReserveForm from "./ReserveForm";
-
-const DEFAULT_VENUE_NAME = "新大久保 CLUB Voice";
-const DEFAULT_VENUE_ADDRESS = "東京都新宿区百人町1-10-7 一番街ビル B1F";
+import ShareInvite from "@/components/ShareInvite";
 
 type Props = {
   initialLives: LivePost[];
-  envLineUrl: string;
+  envLineUrl?: string;
 };
 
-function pickDefaultLive(lives: LivePost[]): LivePost | null {
-  if (lives.length === 0) return null;
-  return lives.find((l) => l.status !== "soldout") ?? lives[0];
-}
-
-export default function ReserveClient({ initialLives, envLineUrl }: Props) {
+export default function ReserveClient({ initialLives }: Props) {
   const [activeLives, setActiveLives] = useState<LivePost[]>(initialLives);
-  const [selectedSlug, setSelectedSlug] = useState<string>(
-    () => pickDefaultLive(initialLives)?.slug || ""
-  );
-  const [expiredNotice, setExpiredNotice] = useState(false);
 
   useEffect(() => {
-    const filtered = filterActiveLivesClient(initialLives);
-    setActiveLives(filtered);
-
-    const params = new URLSearchParams(window.location.search);
-    const requestedSlug = params.get("live");
-    if (requestedSlug && filtered.some((l) => l.slug === requestedSlug)) {
-      setSelectedSlug(requestedSlug);
-      setExpiredNotice(false);
-    } else if (filtered.length > 0) {
-      const fallback = pickDefaultLive(filtered) ?? filtered[0];
-      setSelectedSlug((prev) =>
-        filtered.some((l) => l.slug === prev) ? prev : fallback.slug
-      );
-      if (requestedSlug) {
-        setExpiredNotice(true);
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set("live", fallback.slug);
-          window.history.replaceState({}, "", url.toString());
-        } catch {
-          // URL更新失敗は無視
-        }
-      }
-    }
+    setActiveLives(filterActiveLivesClient(initialLives));
   }, [initialLives]);
 
-  const live = activeLives.find((l) => l.slug === selectedSlug) ?? pickDefaultLive(activeLives);
-
-  if (!live) {
-    return (
-      <div className="mx-auto mb-10 max-w-xl">
-        <div className="mt-8 border border-[#fb923c]/40 bg-[#20232e] p-6">
-          <p className="font-[var(--font-sans-mod)] text-xs tracking-[0.3em] text-[#f97316] uppercase">
-            COMING SOON
-          </p>
-          <p className="mt-3 font-[var(--font-serif-ja)] text-base font-bold text-[#faf7f2]">
-            現在、次回ライブの日程を調整中です
-          </p>
-          <p className="mt-2 font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6d3ce]">
-            新しい日程が決まり次第、トップページおよびお知らせメール・公式SNSにて先行案内をお届けします。
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            {envLineUrl ? (
-              <a
-                href={envLineUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block border border-[#06c755] bg-[#06c755] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#121318] transition-all hover:bg-transparent hover:text-[#06c755]"
-              >
-                公式LINEで次回先行案内を受け取る ↗
-              </a>
-            ) : (
-              <Link
-                href="/#notify"
-                className="inline-block border border-[#f97316] bg-[#f97316] px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#121318] transition-all hover:bg-transparent hover:text-[#f97316]"
-              >
-                お知らせメールに登録する →
-              </Link>
-            )}
-            <Link
-              href="/"
-              className="inline-block border border-[#fb923c]/40 px-6 py-3.5 text-center font-[var(--font-sans-mod)] text-xs tracking-[0.15em] text-[#d6d3ce] transition-colors hover:border-[#f97316] hover:text-[#faf7f2]"
-            >
-              トップページへ戻る
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const liveLabel = live.label;
-  const liveTitle = live.title;
-  const liveVenue = live.venue || DEFAULT_VENUE_NAME;
-  const liveAddress =
-    live.address || (liveVenue.includes("CLUB Voice") ? DEFAULT_VENUE_ADDRESS : "");
-  const liveAccess =
-    live.access || (liveVenue.includes("CLUB Voice") ? "JR新大久保駅 徒歩1〜2分" : undefined);
-  const liveLineup = live.lineup && live.lineup.length > 0 ? live.lineup : undefined;
-  const liveTime = live.openTime
-    ? live.startTime
-      ? `${live.openTime} / ${live.startTime}`
-      : live.openTime
-    : "TIME未定";
-  const price = live.price ?? 3000;
-  const drinkFee = live.drinkFee;
-  const pairPrice = live.pairPrice;
-  const discount = live.discount;
-  const ticketUrl = live.ticketUrl;
-  const pairTicketUrl = live.pairTicketUrl;
-  const lineUrl = live.lineUrl || envLineUrl || undefined;
+  const live = activeLives.find((l) => l.status !== "soldout") ?? activeLives[0] ?? null;
 
   return (
-    <>
-      <div className="mx-auto mb-10 max-w-xl">
-        {/* Notice when user clicked an expired /reserve?live=<old> link */}
-        {expiredNotice && (
-          <p
-            className="mt-6 border border-[#f97316]/40 bg-[#f97316]/10 p-3.5 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#faf7f2]"
-            role="status"
+    <div className="mx-auto mt-6 max-w-xl space-y-6">
+      <div className="border border-[#fb923c]/40 bg-[#20232e] p-6 md:p-8">
+        <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.25em] text-[#f97316] uppercase">
+          OFFICIAL TICKET ／ TIGET
+        </p>
+        <h2 className="mt-2 font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
+          {live ? `${live.label}｜${live.venue}` : "チケット予約（TIGET公式ページ）"}
+        </h2>
+
+        <a
+          href="/ticket"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-reserve mt-5 block w-full bg-[#f97316] px-5 py-4 text-center font-[var(--font-sans-mod)] text-sm font-black tracking-[0.08em] text-[#121318] transition-colors hover:bg-[#fb923c]"
+        >
+          チケットを予約する（TIGET / 電子チケット） ↗
+        </a>
+
+        <p className="mt-3 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
+          ※Web事前決済（クレジットカード・デビット/プリペイドカード対応）。当日は電子チケット画面をご提示ください。
+          <br />
+          ※メンバーの知人・関係者の方、またはカードをお持ちでない方は直接連絡・公式X（
+          <a
+            href="https://twitter.com/the_tonbo_bunch"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#fb923c] underline underline-offset-2"
           >
-            ご指定の公演は受付を終了したため、現在受付中の公演を表示しています。日程をご確認のうえご予約ください。
-          </p>
-        )}
+            @the_tonbo_bunch
+          </a>
+          ）のDMにて当日精算も承ります。
+        </p>
 
-        {/* Multi-live switcher (only shown when 2+ upcoming lives overlap) */}
-        {activeLives.length > 1 && (
-          <div className="mt-6 mb-6">
-            <p className="mb-2.5 font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#f97316]">
-              予約する公演を選択（全{activeLives.length}公演）
-            </p>
-            <div className="grid gap-2.5 sm:grid-cols-2" role="tablist" aria-label="受付中の公演一覧">
-              {activeLives.map((item) => {
-                const isSelected = item.slug === live.slug;
-                const isSoldOut = item.status === "soldout";
-                return (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      setSelectedSlug(item.slug);
-                      setExpiredNotice(false);
-                      try {
-                        const url = new URL(window.location.href);
-                        url.searchParams.set("live", item.slug);
-                        window.history.replaceState({}, "", url.toString());
-                      } catch {
-                        // URL更新失敗は無視
-                      }
-                    }}
-                    className={`border p-3.5 text-left transition-colors ${
-                      isSelected
-                        ? "border-[#f97316] bg-[#f97316]/15 text-[#faf7f2]"
-                        : "border-[#fb923c]/35 bg-[#20232e] text-[#d6d3ce] hover:border-[#f97316]/60 hover:text-[#faf7f2]"
-                    }`}
-                  >
-                    <span className="flex items-center justify-between gap-2 font-[var(--font-serif-ja)] text-sm font-bold">
-                      <span>{item.label}</span>
-                      {isSoldOut && (
-                        <span className="bg-red-600 px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black text-[#faf7f2]">
-                          SOLD OUT
-                        </span>
-                      )}
-                    </span>
-                    <span className="mt-0.5 block text-xs opacity-90">
-                      {item.venue}
-                      {item.openTime ? `（${item.openTime}）` : ""}
-                    </span>
-                    {item.title && (
-                      <span className="mt-0.5 block truncate text-[11px] opacity-75">
-                        {item.title}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* Selected live info card */}
-        <div className="mt-6 border border-[#fb923c]/40 bg-[#20232e] p-6">
-          <div className="mb-1 flex flex-wrap items-center gap-2">
-            {live.status === "soldout" && (
-              <span className="bg-red-600 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.14em] text-[#faf7f2]">
-                SOLD OUT
-              </span>
-            )}
-            {liveTitle && (
-              <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.18em] text-[#f97316]">
-                {liveTitle}
-              </p>
-            )}
-          </div>
-          <p className="font-[var(--font-serif-ja)] text-xl font-bold text-[#faf7f2]">
-            {liveLabel}
-          </p>
-          <p className="mt-1 text-sm text-[#d6d3ce]">{liveVenue}</p>
-          {(liveAddress || liveAccess) && (
-            <p className="mt-1 text-xs text-[#d6d3ce]/70">
-              {liveAddress}
-              {liveAccess ? (liveAddress ? `（${liveAccess}）` : liveAccess) : ""}
-            </p>
-          )}
-          {liveLineup && (
-            <p className="mt-3 text-xs text-[#faf7f2]/90">
-              <span className="mr-2 font-[var(--font-sans-mod)] text-[10px] tracking-[0.2em] text-[#f97316]">
-                ACT
-              </span>
-              {liveLineup.join(" / ")}
-            </p>
-          )}
-          <div className="mt-4 flex flex-wrap gap-2 text-xs">
-            <span className="border border-[#fb923c]/40 px-3 py-1 text-[#f97316]">
-              {liveTime}
-            </span>
-            <span className="border border-[#fb923c]/40 px-3 py-1 text-[#faf7f2]">
-              {drinkFee !== null ? (
-                <>
-                  通常 ¥{price.toLocaleString()}＋1D ¥{drinkFee.toLocaleString()} ＝{" "}
-                  <strong className="text-[#f97316]">
-                    総額 ¥{(price + drinkFee).toLocaleString()}
-                  </strong>
-                </>
-              ) : (
-                <>通常 ¥{price.toLocaleString()}（別途ドリンク代）</>
-              )}
-            </span>
-            {typeof pairPrice === "number" && (
-              <span className="border border-[#f97316] bg-[#f97316]/10 px-3 py-1 text-[#faf7f2]">
-                {drinkFee !== null ? (
-                  <>
-                    ペア割（2名）¥{pairPrice.toLocaleString()}＋1D×2 ＝{" "}
-                    <strong className="text-[#f97316]">
-                      1名あたり ¥{Math.round(pairPrice / 2 + drinkFee).toLocaleString()}
-                    </strong>
-                  </>
-                ) : (
-                  <>ペア割（2名）¥{pairPrice.toLocaleString()}（別途ドリンク代×2）</>
-                )}
-              </span>
-            )}
-          </div>
-          <p className="mt-3 text-[11px] leading-relaxed text-[#d6d3ce]">
-            {drinkFee !== null
-              ? `※決済手数料の扱いは各公演の販売ページをご確認ください。入場時に会場でドリンク代 ¥${drinkFee.toLocaleString()} を別途お支払いください。`
-              : "※決済手数料の扱いは各公演の販売ページをご確認ください。入場時に会場所定のドリンク代を別途お支払いください。"}
-          </p>
+        <div className="mt-5 border-t border-white/10 pt-4 text-center">
+          <Link
+            href="/"
+            className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#d6d3ce] transition-colors hover:text-[#f97316]"
+          >
+            ← TOPページへ戻る
+          </Link>
         </div>
       </div>
 
-      {/* key={live.slug} ensures clean form state reset whenever switching between overlapping lives */}
-      <ReserveForm
-        key={live.slug}
-        liveSlug={live.slug}
-        liveLabel={liveLabel}
-        liveVenue={liveVenue}
-        liveTime={liveTime}
-        status={live.status}
-        price={price}
-        drinkFee={drinkFee}
-        pairPrice={pairPrice}
-        discount={discount}
-        ticketUrl={ticketUrl}
-        pairTicketUrl={pairTicketUrl}
-        enableReserveForm={live.enableReserveForm}
-        lineUrl={lineUrl}
-      />
-    </>
+      {live && (
+        <ShareInvite
+          campaign={live.slug}
+          liveLabel={live.label}
+          liveVenue={live.venue}
+          compact
+        />
+      )}
+    </div>
   );
 }
