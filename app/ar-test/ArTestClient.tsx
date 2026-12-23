@@ -26,7 +26,6 @@ export default function ArTestClient() {
   const sceneRef = useRef<HTMLElement | null>(null);
   const targetRef = useRef<HTMLElement | null>(null);
   const standyRef = useRef<HTMLElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const [scriptsReady, setScriptsReady] = useState(false);
@@ -36,18 +35,6 @@ export default function ArTestClient() {
   const [showHelp, setShowHelp] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [standySrc, setStandySrc] = useState<string>(FALLBACK_IMAGE_PATH);
-
-  // Make html & body transparent on /ar-test so MindAR's camera <video> (z-index: -2) is never hidden
-  useEffect(() => {
-    const prevHtmlBg = document.documentElement.style.backgroundColor;
-    const prevBodyBg = document.body.style.backgroundColor;
-    document.documentElement.style.backgroundColor = "transparent";
-    document.body.style.backgroundColor = "transparent";
-    return () => {
-      document.documentElement.style.backgroundColor = prevHtmlBg;
-      document.body.style.backgroundColor = prevBodyBg;
-    };
-  }, []);
 
   // Check if /ar/kamijo.png exists; if not, keep fallback without 404 console noise
   useEffect(() => {
@@ -92,10 +79,6 @@ export default function ArTestClient() {
       if (standyRef.current) {
         standyRef.current.dispatchEvent(new CustomEvent("ar-popup"));
       }
-      if (videoRef.current) {
-        videoRef.current.muted = soundMuted;
-        videoRef.current.play().catch(() => {});
-      }
       if (audioRef.current && !soundMuted) {
         audioRef.current.currentTime = 0;
         audioRef.current.play().catch(() => {});
@@ -104,9 +87,6 @@ export default function ArTestClient() {
 
     const onLost = () => {
       setTargetFound(false);
-      if (videoRef.current) {
-        videoRef.current.pause();
-      }
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -122,18 +102,7 @@ export default function ArTestClient() {
 
   async function handleStartAr() {
     setErrorMsg("");
-    // Unlock video and audio on user gesture for iOS Safari
-    if (videoRef.current) {
-      try {
-        videoRef.current.muted = true;
-        await videoRef.current.play();
-        videoRef.current.pause();
-        videoRef.current.currentTime = 0;
-        videoRef.current.muted = soundMuted;
-      } catch {
-        // Ignore if video is unavailable
-      }
-    }
+    // Unlock audio on user gesture for iOS Safari
     if (audioRef.current) {
       try {
         audioRef.current.muted = true;
@@ -155,13 +124,6 @@ export default function ArTestClient() {
         return;
       }
       await system.start();
-      // Ensure MindAR's camera <video> is above body background and plays inline
-      document.querySelectorAll("video").forEach((v) => {
-        if (v.id !== "ar-video") {
-          v.style.zIndex = "0";
-          v.setAttribute("playsinline", "");
-        }
-      });
       setArStarted(true);
     } catch {
       setErrorMsg("カメラの起動が許可されませんでした。ブラウザのカメラ権限を許可して再試行してください。");
@@ -169,7 +131,7 @@ export default function ArTestClient() {
   }
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-transparent text-[#faf7f2]">
+    <div className="relative h-screen w-screen overflow-hidden bg-[#121318] text-[#faf7f2]">
       <audio ref={audioRef} src={AR_SOUND_PATH} preload="none" playsInline />
 
       {/* Start overlay (required for iOS Safari user-gesture camera & audio unlock) */}
@@ -182,7 +144,7 @@ export default function ArTestClient() {
             The Tonbo Bunch 飛び出すAR検証
           </h1>
           <p className="mt-3 max-w-md font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
-            「ARカメラを起動する」をタップし、対象画像（1/30 高円寺グリーンアップル フライヤー）をカメラにかざしてください。認識すると映像が立体的に浮かび上がります。
+            「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
           </p>
 
           <button
@@ -225,15 +187,6 @@ export default function ArTestClient() {
           {/* @ts-expect-error A-Frame custom element */}
           <a-assets>
             <img id="kamijo-standy-tex" src={standySrc} crossOrigin="anonymous" alt="" />
-            <video
-              ref={videoRef}
-              id="ar-video"
-              src="/ar/AR.mp4"
-              preload="auto"
-              loop
-              playsInline
-              crossOrigin="anonymous"
-            />
             {/* 3Dスキャン(.glb)差し替え時は以下に public/ar/kamijo.glb を配置してください
             <a-asset-item id="kamijo-glb" src="/ar/kamijo.glb" />
             */}
@@ -289,12 +242,12 @@ export default function ArTestClient() {
               animation__popup="property: rotation; from: 90 0 0; to: 0 0 0; dur: 850; easing: easeOutBack; startEvents: ar-popup"
             >
               {/* @ts-expect-error A-Frame custom element */}
-              <a-video
-                src="#ar-video"
+              <a-image
+                src="#kamijo-standy-tex"
                 position="0 0.28 0"
-                width="0.85"
-                height="0.48"
-                material="side: double"
+                width="0.56"
+                height="0.56"
+                material="side: double; transparent: true; alphaTest: 0.1"
                 animation__float="property: position; from: 0 0.27 0; to: 0 0.31 0; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"
               />
 
