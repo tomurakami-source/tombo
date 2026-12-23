@@ -26,6 +26,7 @@ export default function ArTestClient() {
   const sceneRef = useRef<HTMLElement | null>(null);
   const targetRef = useRef<HTMLElement | null>(null);
   const standyRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const [scriptsReady, setScriptsReady] = useState(false);
@@ -79,6 +80,10 @@ export default function ArTestClient() {
       if (standyRef.current) {
         standyRef.current.dispatchEvent(new CustomEvent("ar-popup"));
       }
+      if (videoRef.current) {
+        videoRef.current.muted = soundMuted;
+        videoRef.current.play().catch(() => {});
+      }
       if (audioRef.current && !soundMuted) {
         audioRef.current.currentTime = 0;
         audioRef.current.play().catch(() => {});
@@ -87,6 +92,9 @@ export default function ArTestClient() {
 
     const onLost = () => {
       setTargetFound(false);
+      if (videoRef.current) {
+        videoRef.current.pause();
+      }
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -102,7 +110,18 @@ export default function ArTestClient() {
 
   async function handleStartAr() {
     setErrorMsg("");
-    // Unlock audio on user gesture for iOS Safari
+    // Unlock video and audio on user gesture for iOS Safari
+    if (videoRef.current) {
+      try {
+        videoRef.current.muted = true;
+        await videoRef.current.play();
+        videoRef.current.pause();
+        videoRef.current.currentTime = 0;
+        videoRef.current.muted = soundMuted;
+      } catch {
+        // Ignore if video is unavailable
+      }
+    }
     if (audioRef.current) {
       try {
         audioRef.current.muted = true;
@@ -187,6 +206,15 @@ export default function ArTestClient() {
           {/* @ts-expect-error A-Frame custom element */}
           <a-assets>
             <img id="kamijo-standy-tex" src={standySrc} crossOrigin="anonymous" alt="" />
+            <video
+              ref={videoRef}
+              id="ar-video"
+              src="/ar/AR.mp4"
+              preload="auto"
+              loop
+              playsInline
+              crossOrigin="anonymous"
+            />
             {/* 3Dスキャン(.glb)差し替え時は以下に public/ar/kamijo.glb を配置してください
             <a-asset-item id="kamijo-glb" src="/ar/kamijo.glb" />
             */}
@@ -242,12 +270,12 @@ export default function ArTestClient() {
               animation__popup="property: rotation; from: 90 0 0; to: 0 0 0; dur: 850; easing: easeOutBack; startEvents: ar-popup"
             >
               {/* @ts-expect-error A-Frame custom element */}
-              <a-image
-                src="#kamijo-standy-tex"
+              <a-video
+                src="#ar-video"
                 position="0 0.28 0"
-                width="0.56"
-                height="0.56"
-                material="side: double; transparent: true; alphaTest: 0.1"
+                width="0.85"
+                height="0.48"
+                material="side: double"
                 animation__float="property: position; from: 0 0.27 0; to: 0 0.31 0; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"
               />
 
