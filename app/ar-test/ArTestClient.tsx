@@ -143,14 +143,19 @@ export default function ArTestClient() {
           v.setAttribute("muted", "");
           v.setAttribute("autoplay", "");
           v.muted = true;
-          v.style.position = "fixed";
-          v.style.inset = "0";
-          v.style.width = "100%";
-          v.style.height = "100%";
-          v.style.objectFit = "cover";
-          v.style.zIndex = "0";
-          v.style.opacity = "1";
-          v.style.display = "block";
+          Object.assign(v.style, {
+            position: "fixed",
+            top: "0",
+            left: "0",
+            width: "100vw",
+            height: "100vh",
+            objectFit: "cover",
+            display: "block",
+            visibility: "visible",
+            opacity: "1",
+            zIndex: "0",
+            pointerEvents: "none",
+          });
         });
         const canvas = sceneEl?.querySelector("canvas");
         if (canvas) {
@@ -158,6 +163,9 @@ export default function ArTestClient() {
           canvas.style.inset = "0";
           canvas.style.zIndex = "1";
           canvas.style.background = "transparent";
+        }
+        if (sceneEl?.renderer?.domElement) {
+          sceneEl.renderer.domElement.style.background = "transparent";
         }
       };
       enforceCameraVideoStyle();
