@@ -264,6 +264,15 @@ export default function ArTestClient() {
             「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
           </p>
 
+          <div className="mt-4 w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-1.5">
+            <img
+              src="/images/tracks/machi-no-akari.jpg"
+              alt="街のあかり ターゲット画像"
+              className="h-auto w-full rounded-sm object-cover"
+            />
+            <p className="mt-1 text-[10px] text-[#d6d3ce]">▲ かざす対象画像（『街のあかり』）</p>
+          </div>
+
           <button
             type="button"
             disabled={!scriptsReady}
