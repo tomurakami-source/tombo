@@ -31,10 +31,15 @@ export default function ArTestClient() {
   const [scriptsReady, setScriptsReady] = useState(false);
   const [arStarted, setArStarted] = useState(false);
   const [targetFound, setTargetFound] = useState(false);
+  const [manualActive, setManualActive] = useState(false);
+  const [lastTrigger, setLastTrigger] = useState<"none" | "mindar" | "light" | "manual">("none");
+  const [holdRemainingMs, setHoldRemainingMs] = useState(0);
+  const [showDebug, setShowDebug] = useState(false);
   const [soundMuted, setSoundMuted] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [standySrc, setStandySrc] = useState<string>(FALLBACK_IMAGE_PATH);
+  const holdUntilRef = useRef<number>(0);
 
   // Make html & body transparent on /ar-test so MindAR's camera <video> is never hidden
   useEffect(() => {
@@ -85,9 +90,10 @@ export default function ArTestClient() {
     const targetEl = targetRef.current;
     if (!targetEl) return;
 
-    const onFound = () => {
+    const triggerHold = (source: "mindar" | "light") => {
+      holdUntilRef.current = Date.now() + 4000;
+      setLastTrigger(source);
       setTargetFound(true);
-      // Trigger pop-up standy bounce animation on each recognition
       if (standyRef.current) {
         standyRef.current.dispatchEvent(new CustomEvent("ar-popup"));
       }
@@ -97,11 +103,9 @@ export default function ArTestClient() {
       }
     };
 
+    const onFound = () => triggerHold("mindar");
     const onLost = () => {
-      setTargetFound(false);
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
+      // Do not immediately hide; holdUntilRef keeps it stable
     };
 
     targetEl.addEventListener("targetFound", onFound);
@@ -111,6 +115,63 @@ export default function ArTestClient() {
       targetEl.removeEventListener("targetLost", onLost);
     };
   }, [scriptsReady, soundMuted]);
+
+  // Light-reactive detection (streetlights / neon / bright lights) + 4s hold timer
+  useEffect(() => {
+    if (!arStarted) return;
+    const probeCanvas = document.createElement("canvas");
+    probeCanvas.width = 16;
+    probeCanvas.height = 16;
+    const ctx = probeCanvas.getContext("2d", { willReadFrequently: true });
+
+    const runLightProbe = () => {
+      const now = Date.now();
+      const remaining = Math.max(0, holdUntilRef.current - now);
+      setHoldRemainingMs(remaining);
+
+      if (remaining === 0 && !manualActive) {
+        setTargetFound(false);
+        if (audioRef.current && !audioRef.current.paused) {
+          audioRef.current.pause();
+        }
+      }
+
+      if (!ctx) return;
+      const video = document.querySelector("video");
+      if (!video || video.readyState < 2 || video.videoWidth === 0) return;
+
+      try {
+        ctx.drawImage(video, 0, 0, 16, 16);
+        const data = ctx.getImageData(0, 0, 16, 16).data;
+        let brightPixels = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const luma = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          if (luma >= 215) brightPixels++;
+        }
+        const brightRatio = brightPixels / (16 * 16);
+        if (brightRatio >= 0.06) {
+          holdUntilRef.current = now + 4000;
+          setLastTrigger("light");
+          setTargetFound((prev) => {
+            if (!prev && standyRef.current) {
+              standyRef.current.dispatchEvent(new CustomEvent("ar-popup"));
+            }
+            return true;
+          });
+          if (audioRef.current && !soundMuted && audioRef.current.paused) {
+            audioRef.current.play().catch(() => {});
+          }
+        }
+      } catch {
+        // Ignore cross-origin or transient frame errors
+      }
+    };
+
+    runLightProbe();
+    const interval = window.setInterval(runLightProbe, 180);
+
+    return () => window.clearInterval(interval);
+  }, [arStarted, manualActive, soundMuted]);
 
   async function handleStartAr() {
     setErrorMsg("");
@@ -250,7 +311,34 @@ export default function ArTestClient() {
           </a-assets>
 
           {/* @ts-expect-error A-Frame custom element */}
-          <a-camera position="0 0 0" look-controls="enabled: false" />
+          <a-camera position="0 0 0" look-controls="enabled: false">
+            {/* 街の明かり / 手動トリガー時に見切れず・途切れず表示するカメラ正面AR */}
+            {/* @ts-expect-error A-Frame custom element */}
+            <a-entity visible={targetFound || manualActive} position="0 -0.05 -1.65">
+              {/* リムライト風の暖色ポイントライト */}
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-light type="point" color="#FF5500" intensity="2.0" position="0 0.6 0.4" />
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-ring
+                position="0 0.1 -0.15"
+                radius-inner="0.42"
+                radius-outer="0.46"
+                color="#FF5500"
+                animation="property: rotation; to: 0 0 -360; loop: true; dur: 9000; easing: linear"
+              />
+              {/* @ts-expect-error A-Frame custom element */}
+              <a-image
+                src="#kamijo-standy-tex"
+                position="0 0.12 0"
+                width="0.62"
+                height="0.62"
+                material="side: double; transparent: true; alphaTest: 0.1"
+                animation__float="property: position; from: 0 0.10 0; to: 0 0.15 0; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"
+              />
+            {/* @ts-expect-error A-Frame custom element */}
+            </a-entity>
+          {/* @ts-expect-error A-Frame custom element */}
+          </a-camera>
 
           {/* @ts-expect-error A-Frame custom element */}
           <a-entity ref={targetRef} mindar-image-target="targetIndex: 0">
@@ -372,14 +460,45 @@ export default function ArTestClient() {
         </a-scene>
       )}
 
+      {/* Top-right Debug toggle */}
+      {arStarted && (
+        <div className="fixed top-3 right-3 z-30 flex flex-col items-end gap-1.5">
+          <button
+            type="button"
+            onClick={() => setShowDebug((v) => !v)}
+            className="rounded border border-white/25 bg-[#121318]/80 px-2.5 py-1 font-mono text-[10px] text-[#faf7f2] backdrop-blur-sm"
+          >
+            {showDebug ? "Debug: ON" : "Debug"}
+          </button>
+          {showDebug && (
+            <div className="rounded border border-[#FF5500]/50 bg-[#121318]/85 px-2.5 py-1.5 font-mono text-[10px] leading-tight text-green-400">
+              <div>status: {targetFound || manualActive ? "ACTIVE" : "SCANNING"}</div>
+              <div>lastTrigger: {lastTrigger}</div>
+              <div>holdTimer: {(holdRemainingMs / 1000).toFixed(1)}s</div>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Fixed bottom HTML overlay UI */}
       <div className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 flex flex-col items-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        {targetFound && (
+        {(targetFound || manualActive) && (
           <div className="border border-[#FF5500] bg-[#1E1E1E]/90 px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500]">
             ● 立体AR再生中：THE TONBO BUNCH
           </div>
         )}
         <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              const next = !manualActive;
+              setManualActive(next);
+              if (next) setLastTrigger("manual");
+            }}
+            className="border border-[#FF5500] bg-[#1E1E1E]/90 px-3 py-2 font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500] backdrop-blur-sm hover:bg-[#FF5500] hover:text-[#121318]"
+          >
+            {manualActive ? "手動表示: ON" : "明かりテスト表示"}
+          </button>
           <button
             type="button"
             onClick={() => {
