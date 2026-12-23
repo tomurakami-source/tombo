@@ -511,6 +511,29 @@ export default function ArTestClient() {
         </div>
       )}
 
+      {/* Guaranteed 2.5D Kamijo + Neon Ring overlay when targetFound / light / manualActive */}
+      {arStarted && (targetFound || manualActive) && (
+        <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center">
+          <div className="relative flex flex-col items-center">
+            <div className="h-56 w-56 animate-spin rounded-full border-4 border-dashed border-[#FF5500]/80 shadow-[0_0_30px_rgba(255,85,0,0.45)]" style={{ animationDuration: "9s" }} />
+            <img
+              src={standySrc}
+              alt="カミジョウ 立体AR"
+              className="absolute top-1/2 left-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 animate-bounce rounded-full object-cover shadow-[0_12px_32px_rgba(0,0,0,0.75)] ring-2 ring-[#FF5500]"
+              style={{ animationDuration: "2.4s" }}
+            />
+            <div className="mt-4 border border-[#FF5500] bg-[#1E1E1E]/90 px-4 py-1.5 text-center shadow-lg">
+              <p className="font-[var(--font-sans-mod)] text-xs font-black tracking-widest text-[#FF5500]">
+                THE TONBO BUNCH
+              </p>
+              <p className="font-[var(--font-sans-mod)] text-[10px] text-[#faf7f2]">
+                2027.01.30 KOENJI GREEN APPLE
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Fixed bottom HTML overlay UI */}
       <div className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 flex flex-col items-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {(targetFound || manualActive) && (
