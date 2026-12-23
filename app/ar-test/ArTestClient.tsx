@@ -25,8 +25,10 @@ function loadScript(src: string): Promise<void> {
 export default function ArTestClient() {
   const sceneRef = useRef<HTMLElement | null>(null);
   const targetRef = useRef<HTMLElement | null>(null);
+  const dangerTargetRef = useRef<HTMLElement | null>(null);
   const standyRef = useRef<HTMLElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const dangerVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const [scriptsReady, setScriptsReady] = useState(false);
   const [arStarted, setArStarted] = useState(false);
@@ -125,12 +127,31 @@ export default function ArTestClient() {
     const onArReady = () => setMindarEvent("arReady");
     sceneEl?.addEventListener("arReady", onArReady);
 
+    const onDangerFound = () => {
+      setMindarEvent("targetFound(1)");
+      if (dangerVideoRef.current) {
+        dangerVideoRef.current.muted = soundMuted;
+        dangerVideoRef.current.play().catch(() => {});
+      }
+    };
+    const onDangerLost = () => {
+      setMindarEvent("targetLost(1)");
+      if (dangerVideoRef.current) {
+        dangerVideoRef.current.pause();
+      }
+    };
+    const dangerEl = dangerTargetRef.current;
+    dangerEl?.addEventListener("targetFound", onDangerFound);
+    dangerEl?.addEventListener("targetLost", onDangerLost);
+
     targetEl.addEventListener("targetFound", onFound);
     targetEl.addEventListener("targetLost", onLost);
     return () => {
       sceneEl?.removeEventListener("arReady", onArReady);
       targetEl.removeEventListener("targetFound", onFound);
       targetEl.removeEventListener("targetLost", onLost);
+      dangerEl?.removeEventListener("targetFound", onDangerFound);
+      dangerEl?.removeEventListener("targetLost", onDangerLost);
     };
   }, [scriptsReady, soundMuted]);
 
@@ -321,7 +342,7 @@ export default function ArTestClient() {
         // @ts-expect-error A-Frame custom element
         <a-scene
           ref={sceneRef}
-          mindar-image="imageTargetSrc: /ar/targets.mind?v=machi2; autoStart: false; uiScanning: no; uiLoading: no;"
+          mindar-image="imageTargetSrc: /ar/targets.mind?v=multi1; autoStart: false; uiScanning: no; uiLoading: no;"
           color-space="sRGB"
           renderer="alpha: true; antialias: true; colorManagement: true; physicallyCorrectLights: true;"
           vr-mode-ui="enabled: false"
@@ -332,6 +353,16 @@ export default function ArTestClient() {
           {/* @ts-expect-error A-Frame custom element */}
           <a-assets>
             <img id="kamijo-standy-tex" src={standySrc} crossOrigin="anonymous" alt="" />
+            <video
+              ref={dangerVideoRef}
+              id="ar-video-danger"
+              src="/ar/AR.mp4"
+              preload="metadata"
+              loop
+              muted
+              playsInline
+              crossOrigin="anonymous"
+            />
             {/* 3Dスキャン(.glb)差し替え時は以下に public/ar/kamijo.glb を配置してください
             <a-asset-item id="kamijo-glb" src="/ar/kamijo.glb" />
             */}
@@ -486,6 +517,19 @@ export default function ArTestClient() {
             />
           {/* @ts-expect-error A-Frame custom element */}
           </a-entity>
+
+          {/* 2つ目のターゲット (targetIndex: 1): 「まぜるな危険」フライヤー → AR.mp4 再生 */}
+          {/* @ts-expect-error A-Frame custom element */}
+          <a-entity ref={dangerTargetRef} mindar-image-target="targetIndex: 1">
+            {/* @ts-expect-error A-Frame custom element */}
+            <a-video
+              src="#ar-video-danger"
+              width="1"
+              height="0.5625"
+              position="0 0 0"
+            />
+          {/* @ts-expect-error A-Frame custom element */}
+          </a-entity>
           {/* @ts-expect-error A-Frame custom element */}
         </a-scene>
       )}
@@ -559,6 +603,7 @@ export default function ArTestClient() {
               const next = !soundMuted;
               setSoundMuted(next);
               if (audioRef.current) audioRef.current.muted = next;
+              if (dangerVideoRef.current) dangerVideoRef.current.muted = next;
             }}
             className="border border-white/20 bg-[#1E1E1E]/90 px-3 py-2 font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] backdrop-blur-sm hover:border-[#FF5500]"
           >
