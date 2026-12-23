@@ -150,7 +150,7 @@ export default function ArTestClient() {
   }
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#121318] text-[#faf7f2]">
+    <div className="relative h-screen w-screen overflow-hidden bg-transparent text-[#faf7f2]">
       <audio ref={audioRef} src={AR_SOUND_PATH} preload="none" playsInline />
 
       {/* Start overlay (required for iOS Safari user-gesture camera & audio unlock) */}
@@ -163,7 +163,7 @@ export default function ArTestClient() {
             The Tonbo Bunch 飛び出すAR検証
           </h1>
           <p className="mt-3 max-w-md font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
-            「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
+            「ARカメラを起動する」をタップし、対象画像（1/30 高円寺グリーンアップル フライヤー）をカメラにかざしてください。認識すると映像が立体的に浮かび上がります。
           </p>
 
           <button
