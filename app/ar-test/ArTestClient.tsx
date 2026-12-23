@@ -36,6 +36,18 @@ export default function ArTestClient() {
   const [errorMsg, setErrorMsg] = useState("");
   const [standySrc, setStandySrc] = useState<string>(FALLBACK_IMAGE_PATH);
 
+  // Make html & body transparent on /ar-test so MindAR's camera <video> is never hidden
+  useEffect(() => {
+    const prevHtmlBg = document.documentElement.style.backgroundColor;
+    const prevBodyBg = document.body.style.backgroundColor;
+    document.documentElement.style.backgroundColor = "transparent";
+    document.body.style.backgroundColor = "transparent";
+    return () => {
+      document.documentElement.style.backgroundColor = prevHtmlBg;
+      document.body.style.backgroundColor = prevBodyBg;
+    };
+  }, []);
+
   // Check if /ar/kamijo.png exists; if not, keep fallback without 404 console noise
   useEffect(() => {
     let cancelled = false;
@@ -124,6 +136,15 @@ export default function ArTestClient() {
         return;
       }
       await system.start();
+      // Ensure MindAR's camera <video> is visible above body and behind A-Frame canvas
+      document.querySelectorAll("video").forEach((v) => {
+        v.style.zIndex = "0";
+        v.setAttribute("playsinline", "");
+      });
+      const canvas = sceneEl?.querySelector("canvas");
+      if (canvas) {
+        canvas.style.zIndex = "1";
+      }
       setArStarted(true);
     } catch {
       setErrorMsg("カメラの起動が許可されませんでした。ブラウザのカメラ権限を許可して再試行してください。");
@@ -131,7 +152,7 @@ export default function ArTestClient() {
   }
 
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-[#121318] text-[#faf7f2]">
+    <div className="relative h-screen w-screen overflow-hidden bg-transparent text-[#faf7f2]">
       <audio ref={audioRef} src={AR_SOUND_PATH} preload="none" playsInline />
 
       {/* Start overlay (required for iOS Safari user-gesture camera & audio unlock) */}
@@ -144,7 +165,7 @@ export default function ArTestClient() {
             The Tonbo Bunch 飛び出すAR検証
           </h1>
           <p className="mt-3 max-w-md font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
-            「ARカメラを起動する」をタップし、対象画像（1/30 高円寺グリーンアップル フライヤー）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
+            「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
           </p>
 
           <button
