@@ -341,30 +341,32 @@ export default function ArTestClient() {
           {/* @ts-expect-error A-Frame custom element */}
           <a-camera position="0 0 0" look-controls="enabled: false">
             {/* 街の明かり / 手動トリガー時に見切れず・途切れず表示するカメラ正面AR */}
-            {/* @ts-expect-error A-Frame custom element */}
-            <a-entity visible={targetFound || manualActive} position="0 -0.05 -1.65">
-              {/* リムライト風の暖色ポイントライト */}
+            {(targetFound || manualActive) && (
+              // @ts-expect-error A-Frame custom element
+              <a-entity position="0 -0.05 -1.5">
+                {/* リムライト風の暖色ポイントライト */}
+                {/* @ts-expect-error A-Frame custom element */}
+                <a-light type="point" color="#FF5500" intensity="2.0" position="0 0.6 0.4" />
+                {/* @ts-expect-error A-Frame custom element */}
+                <a-ring
+                  position="0 0.1 -0.15"
+                  radius-inner="0.42"
+                  radius-outer="0.46"
+                  color="#FF5500"
+                  animation="property: rotation; to: 0 0 -360; loop: true; dur: 9000; easing: linear"
+                />
+                {/* @ts-expect-error A-Frame custom element */}
+                <a-image
+                  src="#kamijo-standy-tex"
+                  position="0 0.12 0"
+                  width="0.62"
+                  height="0.62"
+                  material="side: double; transparent: true; alphaTest: 0.1"
+                  animation__float="property: position; from: 0 0.10 0; to: 0 0.15 0; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"
+                />
               {/* @ts-expect-error A-Frame custom element */}
-              <a-light type="point" color="#FF5500" intensity="2.0" position="0 0.6 0.4" />
-              {/* @ts-expect-error A-Frame custom element */}
-              <a-ring
-                position="0 0.1 -0.15"
-                radius-inner="0.42"
-                radius-outer="0.46"
-                color="#FF5500"
-                animation="property: rotation; to: 0 0 -360; loop: true; dur: 9000; easing: linear"
-              />
-              {/* @ts-expect-error A-Frame custom element */}
-              <a-image
-                src="#kamijo-standy-tex"
-                position="0 0.12 0"
-                width="0.62"
-                height="0.62"
-                material="side: double; transparent: true; alphaTest: 0.1"
-                animation__float="property: position; from: 0 0.10 0; to: 0 0.15 0; dur: 1400; dir: alternate; loop: true; easing: easeInOutSine"
-              />
-            {/* @ts-expect-error A-Frame custom element */}
-            </a-entity>
+              </a-entity>
+            )}
           {/* @ts-expect-error A-Frame custom element */}
           </a-camera>
 
