@@ -37,6 +37,18 @@ export default function ArTestClient() {
   const [errorMsg, setErrorMsg] = useState("");
   const [standySrc, setStandySrc] = useState<string>(FALLBACK_IMAGE_PATH);
 
+  // Make html & body transparent on /ar-test so MindAR's camera <video> (z-index: -2) is never hidden
+  useEffect(() => {
+    const prevHtmlBg = document.documentElement.style.backgroundColor;
+    const prevBodyBg = document.body.style.backgroundColor;
+    document.documentElement.style.backgroundColor = "transparent";
+    document.body.style.backgroundColor = "transparent";
+    return () => {
+      document.documentElement.style.backgroundColor = prevHtmlBg;
+      document.body.style.backgroundColor = prevBodyBg;
+    };
+  }, []);
+
   // Check if /ar/kamijo.png exists; if not, keep fallback without 404 console noise
   useEffect(() => {
     let cancelled = false;
@@ -143,6 +155,13 @@ export default function ArTestClient() {
         return;
       }
       await system.start();
+      // Ensure MindAR's camera <video> is above body background and plays inline
+      document.querySelectorAll("video").forEach((v) => {
+        if (v.id !== "ar-video") {
+          v.style.zIndex = "0";
+          v.setAttribute("playsinline", "");
+        }
+      });
       setArStarted(true);
     } catch {
       setErrorMsg("カメラの起動が許可されませんでした。ブラウザのカメラ権限を許可して再試行してください。");
