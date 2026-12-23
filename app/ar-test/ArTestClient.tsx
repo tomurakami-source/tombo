@@ -101,7 +101,7 @@ export default function ArTestClient() {
     if (!targetEl) return;
 
     const triggerHold = (source: "mindar" | "light") => {
-      holdUntilRef.current = Date.now() + 4000;
+      holdUntilRef.current = Date.now() + 2000;
       setLastTrigger(source);
       setTargetFound(true);
       if (standyRef.current) {
@@ -168,7 +168,7 @@ export default function ArTestClient() {
         }
         const brightRatio = brightPixels / (16 * 16);
         if (brightRatio >= 0.06) {
-          holdUntilRef.current = now + 4000;
+          holdUntilRef.current = now + 2000;
           setLastTrigger("light");
           setTargetFound((prev) => {
             if (!prev && standyRef.current) {
