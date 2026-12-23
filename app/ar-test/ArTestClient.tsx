@@ -137,14 +137,41 @@ export default function ArTestClient() {
       }
       await system.start();
       // Ensure MindAR's camera <video> is visible above body and behind A-Frame canvas
-      document.querySelectorAll("video").forEach((v) => {
-        v.style.zIndex = "0";
-        v.setAttribute("playsinline", "");
-      });
-      const canvas = sceneEl?.querySelector("canvas");
-      if (canvas) {
-        canvas.style.zIndex = "1";
+      const enforceCameraVideoStyle = () => {
+        document.querySelectorAll("video").forEach((v) => {
+          v.setAttribute("playsinline", "");
+          v.setAttribute("muted", "");
+          v.setAttribute("autoplay", "");
+          v.muted = true;
+          v.style.position = "fixed";
+          v.style.inset = "0";
+          v.style.width = "100%";
+          v.style.height = "100%";
+          v.style.objectFit = "cover";
+          v.style.zIndex = "0";
+          v.style.opacity = "1";
+          v.style.display = "block";
+        });
+        const canvas = sceneEl?.querySelector("canvas");
+        if (canvas) {
+          canvas.style.position = "fixed";
+          canvas.style.inset = "0";
+          canvas.style.zIndex = "1";
+          canvas.style.background = "transparent";
+        }
+      };
+      enforceCameraVideoStyle();
+      const observer = new MutationObserver(() => enforceCameraVideoStyle());
+      observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style"] });
+      if (sceneEl?.renderer) {
+        sceneEl.renderer.setClearColor(0x000000, 0);
       }
+      sceneEl?.addEventListener("renderstart", () => {
+        if (sceneEl?.renderer) {
+          sceneEl.renderer.setClearColor(0x000000, 0);
+        }
+        enforceCameraVideoStyle();
+      });
       setArStarted(true);
     } catch {
       setErrorMsg("カメラの起動が許可されませんでした。ブラウザのカメラ権限を許可して再試行してください。");
@@ -199,7 +226,7 @@ export default function ArTestClient() {
           ref={sceneRef}
           mindar-image="imageTargetSrc: /ar/targets.mind; autoStart: false; uiScanning: no; uiLoading: no;"
           color-space="sRGB"
-          renderer="colorManagement: true, physicallyCorrectLights"
+          renderer="alpha: true; antialias: true; colorManagement: true; physicallyCorrectLights: true;"
           vr-mode-ui="enabled: false"
           device-orientation-permission-ui="enabled: false"
           playsinline=""
