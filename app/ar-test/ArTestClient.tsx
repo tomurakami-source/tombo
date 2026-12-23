@@ -35,6 +35,9 @@ export default function ArTestClient() {
   const [lastTrigger, setLastTrigger] = useState<"none" | "mindar" | "light" | "manual">("none");
   const [holdRemainingMs, setHoldRemainingMs] = useState(0);
   const [showDebug, setShowDebug] = useState(false);
+  const [targetsStatus, setTargetsStatus] = useState<string>("checking");
+  const [mindarEvent, setMindarEvent] = useState<string>("init");
+  const [cameraState, setCameraState] = useState<string>("idle");
   const [soundMuted, setSoundMuted] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -56,6 +59,13 @@ export default function ArTestClient() {
   // Check if /ar/kamijo.png exists; if not, keep fallback without 404 console noise
   useEffect(() => {
     let cancelled = false;
+    fetch("/ar/targets.mind?v=machi2", { method: "HEAD" })
+      .then((res) => {
+        if (!cancelled) setTargetsStatus(`${res.status} ${res.ok ? "OK" : "ERR"}`);
+      })
+      .catch(() => {
+        if (!cancelled) setTargetsStatus("ERR");
+      });
     fetch(STANDY_IMAGE_PATH, { method: "HEAD" })
       .then((res) => {
         if (!cancelled && res.ok) {
@@ -103,14 +113,22 @@ export default function ArTestClient() {
       }
     };
 
-    const onFound = () => triggerHold("mindar");
+    const onFound = () => {
+      setMindarEvent("targetFound");
+      triggerHold("mindar");
+    };
     const onLost = () => {
+      setMindarEvent("targetLost");
       // Do not immediately hide; holdUntilRef keeps it stable
     };
+    const sceneEl = sceneRef.current;
+    const onArReady = () => setMindarEvent("arReady");
+    sceneEl?.addEventListener("arReady", onArReady);
 
     targetEl.addEventListener("targetFound", onFound);
     targetEl.addEventListener("targetLost", onLost);
     return () => {
+      sceneEl?.removeEventListener("arReady", onArReady);
       targetEl.removeEventListener("targetFound", onFound);
       targetEl.removeEventListener("targetLost", onLost);
     };
@@ -197,6 +215,7 @@ export default function ArTestClient() {
         return;
       }
       await system.start();
+      setCameraState("active");
       // Ensure MindAR's camera <video> is visible above body and behind A-Frame canvas
       const enforceCameraVideoStyle = () => {
         document.querySelectorAll("video").forEach((v) => {
@@ -302,7 +321,7 @@ export default function ArTestClient() {
         // @ts-expect-error A-Frame custom element
         <a-scene
           ref={sceneRef}
-          mindar-image="imageTargetSrc: /ar/targets.mind; autoStart: false; uiScanning: no; uiLoading: no;"
+          mindar-image="imageTargetSrc: /ar/targets.mind?v=machi2; autoStart: false; uiScanning: no; uiLoading: no;"
           color-space="sRGB"
           renderer="alpha: true; antialias: true; colorManagement: true; physicallyCorrectLights: true;"
           vr-mode-ui="enabled: false"
@@ -481,9 +500,10 @@ export default function ArTestClient() {
           </button>
           {showDebug && (
             <div className="rounded border border-[#FF5500]/50 bg-[#121318]/85 px-2.5 py-1.5 font-mono text-[10px] leading-tight text-green-400">
-              <div>status: {targetFound || manualActive ? "ACTIVE" : "SCANNING"}</div>
-              <div>lastTrigger: {lastTrigger}</div>
-              <div>holdTimer: {(holdRemainingMs / 1000).toFixed(1)}s</div>
+              <div>cam: {cameraState} | mindar: {scriptsReady ? "ready" : "loading"}</div>
+              <div>targets.mind: {targetsStatus}</div>
+              <div>event: {mindarEvent} | trig: {lastTrigger}</div>
+              <div>visible: {String(targetFound || manualActive)} | scale: 1 | hold: {(holdRemainingMs / 1000).toFixed(1)}s</div>
             </div>
           )}
         </div>
