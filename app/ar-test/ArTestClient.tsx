@@ -255,6 +255,7 @@ export default function ArTestClient() {
       // Ensure MindAR's camera <video> is visible above body and behind A-Frame canvas
       const enforceCameraVideoStyle = () => {
         document.querySelectorAll("video").forEach((v) => {
+          if (v.id === "ar-video-danger" || v.dataset.arContent === "true") return;
           v.setAttribute("playsinline", "");
           v.setAttribute("muted", "");
           v.setAttribute("autoplay", "");
@@ -609,6 +610,7 @@ export default function ArTestClient() {
           <div className="w-full max-w-sm overflow-hidden rounded border-2 border-[#FF5500] bg-[#121318]/90 shadow-[0_0_30px_rgba(255,85,0,0.5)]">
             <video
               src="/ar/AR.mp4"
+              data-ar-content="true"
               autoPlay
               loop
               muted={soundMuted}
