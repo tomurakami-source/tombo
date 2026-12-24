@@ -304,13 +304,23 @@ export default function ArTestClient() {
             「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
           </p>
 
-          <div className="mt-4 w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-1.5">
-            <img
-              src="/images/tracks/machi-no-akari.jpg"
-              alt="街のあかり ターゲット画像"
-              className="h-auto w-full rounded-sm object-cover"
-            />
-            <p className="mt-1 text-[10px] text-[#d6d3ce]">▲ かざす対象画像（『街のあかり』）</p>
+          <div className="mt-4 flex flex-wrap items-start justify-center gap-3">
+            <div className="w-40 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-1.5">
+              <img
+                src="/images/tracks/machi-no-akari.jpg"
+                alt="街のあかり ターゲット画像"
+                className="h-28 w-full rounded-sm object-cover"
+              />
+              <p className="mt-1 text-[10px] text-[#d6d3ce]">▲ ①『街のあかり』（立体カミジョウ）</p>
+            </div>
+            <div className="w-40 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-1.5">
+              <img
+                src="/ar/flyer-target.jpg"
+                alt="まぜるな危険 フライヤー ターゲット画像"
+                className="h-28 w-full rounded-sm object-contain bg-white"
+              />
+              <p className="mt-1 text-[10px] text-[#d6d3ce]">▲ ②『まぜるな危険』（AR.mp4 再生）</p>
+            </div>
           </div>
 
           <button
