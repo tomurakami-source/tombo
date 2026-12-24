@@ -309,7 +309,7 @@ export default function ArTestClient() {
 
       {/* Start overlay (required for iOS Safari user-gesture camera & audio unlock) */}
       {!arStarted && (
-        <div className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#121318]/95 px-6 text-center">
+        <div className="fixed inset-0 z-40 flex flex-col items-center overflow-y-auto bg-[#121318]/95 px-6 py-10 text-center">
           <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.28em] text-[#FF5500] uppercase">
             WebAR 2.5D / 3D Showcase (noindex)
           </p>
@@ -320,22 +320,22 @@ export default function ArTestClient() {
             「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
           </p>
 
-          <div className="mt-4 flex flex-wrap items-start justify-center gap-3">
-            <div className="w-40 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-1.5">
+          <div className="mt-6 flex w-full max-w-xs flex-col items-center gap-24 pb-8">
+            <div className="w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-2">
               <img
                 src="/images/tracks/machi-no-akari.jpg"
                 alt="街のあかり ターゲット画像"
-                className="h-28 w-full rounded-sm object-cover"
+                className="h-auto w-full rounded-sm object-cover"
               />
-              <p className="mt-1 text-[10px] text-[#d6d3ce]">▲ ①『街のあかり』（立体カミジョウ）</p>
+              <p className="mt-1.5 text-[11px] text-[#d6d3ce]">▲ ①『街のあかり』（立体カミジョウ）</p>
             </div>
-            <div className="w-40 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-1.5">
+            <div className="w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-2">
               <img
                 src="/ar/flyer-target.jpg"
                 alt="まぜるな危険 フライヤー ターゲット画像"
-                className="h-28 w-full rounded-sm object-contain bg-white"
+                className="h-auto w-full rounded-sm bg-white object-contain"
               />
-              <p className="mt-1 text-[10px] text-[#d6d3ce]">▲ ②『まぜるな危険』（AR.mp4 再生）</p>
+              <p className="mt-1.5 text-[11px] text-[#d6d3ce]">▲ ②『まぜるな危険』（AR.mp4 再生）</p>
             </div>
           </div>
 
