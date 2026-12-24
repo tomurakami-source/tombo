@@ -107,13 +107,8 @@ export default function ArTestClient() {
     const targetEl = targetRef.current;
     if (!targetEl) return;
 
-    const getKamijoHoldMs = () => {
-      const dur = audioRef.current?.duration;
-      return dur && Number.isFinite(dur) && dur > 0 ? Math.ceil(dur * 1000) : 35000;
-    };
-
     const triggerHold = (source: "mindar" | "light") => {
-      holdUntilRef.current = Date.now() + getKamijoHoldMs();
+      holdUntilRef.current = source === "mindar" ? Number.MAX_SAFE_INTEGER : Date.now() + 2000;
       setLastTrigger(source);
       setTargetFound(true);
       if (standyRef.current) {
@@ -131,7 +126,7 @@ export default function ArTestClient() {
     };
     const onLost = () => {
       setMindarEvent("targetLost");
-      // Do not immediately hide; holdUntilRef keeps it stable
+      holdUntilRef.current = Date.now() + 1500;
     };
     const sceneEl = sceneRef.current;
     const onArReady = () => setMindarEvent("arReady");
@@ -219,9 +214,7 @@ export default function ArTestClient() {
         }
         const brightRatio = brightPixels / (16 * 16);
         if (brightRatio >= 0.06) {
-          const aDur = audioRef.current?.duration;
-          const holdMs = aDur && Number.isFinite(aDur) && aDur > 0 ? Math.ceil(aDur * 1000) : 35000;
-          holdUntilRef.current = now + holdMs;
+          holdUntilRef.current = now + 2000;
           setLastTrigger("light");
           setTargetFound((prev) => {
             if (!prev && standyRef.current) {
