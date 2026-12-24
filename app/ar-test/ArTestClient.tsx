@@ -33,7 +33,10 @@ export default function ArTestClient() {
   const [scriptsReady, setScriptsReady] = useState(false);
   const [arStarted, setArStarted] = useState(false);
   const [targetFound, setTargetFound] = useState(false);
+  const [dangerFound, setDangerFound] = useState(false);
   const [manualActive, setManualActive] = useState(false);
+  const [manualDanger, setManualDanger] = useState(false);
+  const dangerHoldUntilRef = useRef<number>(0);
   const [lastTrigger, setLastTrigger] = useState<"none" | "mindar" | "light" | "manual">("none");
   const [holdRemainingMs, setHoldRemainingMs] = useState(0);
   const [showDebug, setShowDebug] = useState(false);
@@ -129,6 +132,10 @@ export default function ArTestClient() {
 
     const onDangerFound = () => {
       setMindarEvent("targetFound(1)");
+      setLastTrigger("mindar");
+      dangerHoldUntilRef.current = Date.now() + 2000;
+      setDangerFound(true);
+      setTargetFound(false);
       if (dangerVideoRef.current) {
         dangerVideoRef.current.muted = soundMuted;
         dangerVideoRef.current.play().catch(() => {});
@@ -136,9 +143,6 @@ export default function ArTestClient() {
     };
     const onDangerLost = () => {
       setMindarEvent("targetLost(1)");
-      if (dangerVideoRef.current) {
-        dangerVideoRef.current.pause();
-      }
     };
     const dangerEl = dangerTargetRef.current;
     dangerEl?.addEventListener("targetFound", onDangerFound);
@@ -168,12 +172,23 @@ export default function ArTestClient() {
       const remaining = Math.max(0, holdUntilRef.current - now);
       setHoldRemainingMs(remaining);
 
+      const dangerRemaining = Math.max(0, dangerHoldUntilRef.current - now);
+      if (dangerRemaining === 0 && !manualDanger) {
+        setDangerFound(false);
+        if (dangerVideoRef.current && !dangerVideoRef.current.paused) {
+          dangerVideoRef.current.pause();
+        }
+      }
+
       if (remaining === 0 && !manualActive) {
         setTargetFound(false);
         if (audioRef.current && !audioRef.current.paused) {
           audioRef.current.pause();
         }
       }
+
+      // Skip light-probe Kamijo trigger while targetIndex 1 (AR.mp4) is active
+      if (dangerRemaining > 0 || manualDanger) return;
 
       if (!ctx) return;
       const video = document.querySelector("video");
@@ -210,7 +225,7 @@ export default function ArTestClient() {
     const interval = window.setInterval(runLightProbe, 180);
 
     return () => window.clearInterval(interval);
-  }, [arStarted, manualActive, soundMuted]);
+  }, [arStarted, manualActive, manualDanger, soundMuted]);
 
   async function handleStartAr() {
     setErrorMsg("");
@@ -565,8 +580,8 @@ export default function ArTestClient() {
         </div>
       )}
 
-      {/* Guaranteed 2.5D Kamijo + Neon Ring overlay when targetFound / light / manualActive */}
-      {arStarted && (targetFound || manualActive) && (
+      {/* Guaranteed 2.5D Kamijo + Neon Ring overlay when targetIndex 0 / light / manualActive */}
+      {arStarted && (targetFound || manualActive) && !(dangerFound || manualDanger) && (
         <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center">
           <div className="relative flex flex-col items-center">
             <div className="h-56 w-56 animate-spin rounded-full border-4 border-dashed border-[#FF5500]/80 shadow-[0_0_30px_rgba(255,85,0,0.45)]" style={{ animationDuration: "9s" }} />
@@ -588,6 +603,27 @@ export default function ArTestClient() {
         </div>
       )}
 
+      {/* Guaranteed AR.mp4 video overlay when targetIndex 1 (flyer) or manualDanger is active */}
+      {arStarted && (dangerFound || manualDanger) && (
+        <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center px-4">
+          <div className="w-full max-w-sm overflow-hidden rounded border-2 border-[#FF5500] bg-[#121318]/90 shadow-[0_0_30px_rgba(255,85,0,0.5)]">
+            <video
+              src="/ar/AR.mp4"
+              autoPlay
+              loop
+              muted={soundMuted}
+              playsInline
+              className="aspect-video w-full object-cover"
+            />
+            <div className="border-t border-[#FF5500]/40 bg-[#1E1E1E] px-3 py-1.5 text-center">
+              <p className="font-[var(--font-sans-mod)] text-xs font-black tracking-wider text-[#FF5500]">
+                まぜるな危険 — 2027.01.30 高円寺グリーンアップル
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Fixed bottom HTML overlay UI */}
       <div className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 flex flex-col items-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {(targetFound || manualActive) && (
@@ -601,11 +637,28 @@ export default function ArTestClient() {
             onClick={() => {
               const next = !manualActive;
               setManualActive(next);
-              if (next) setLastTrigger("manual");
+              if (next) {
+                setManualDanger(false);
+                setLastTrigger("manual");
+              }
             }}
             className="border border-[#FF5500] bg-[#1E1E1E]/90 px-3 py-2 font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500] backdrop-blur-sm hover:bg-[#FF5500] hover:text-[#121318]"
           >
-            {manualActive ? "手動表示: ON" : "明かりテスト表示"}
+            {manualActive ? "①カミジョウ: ON" : "①カミジョウテスト"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              const next = !manualDanger;
+              setManualDanger(next);
+              if (next) {
+                setManualActive(false);
+                setLastTrigger("manual");
+              }
+            }}
+            className="border border-[#FF5500] bg-[#1E1E1E]/90 px-3 py-2 font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500] backdrop-blur-sm hover:bg-[#FF5500] hover:text-[#121318]"
+          >
+            {manualDanger ? "②AR.mp4: ON" : "②AR.mp4テスト"}
           </button>
           <button
             type="button"
