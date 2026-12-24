@@ -29,6 +29,8 @@ export default function ArTestClient() {
   const standyRef = useRef<HTMLElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const dangerVideoRef = useRef<HTMLVideoElement | null>(null);
+  const overlayDangerVideoRef = useRef<HTMLVideoElement | null>(null);
+  const resetDangerVideoOnLost = false; // false: 一時停止のまま維持 / true: 先頭に戻す
 
   const [scriptsReady, setScriptsReady] = useState(false);
   const [arStarted, setArStarted] = useState(false);
@@ -138,18 +140,21 @@ export default function ArTestClient() {
     const onDangerFound = () => {
       setMindarEvent("targetFound(1)");
       setLastTrigger("mindar");
-      const vDur = dangerVideoRef.current?.duration;
-      const holdMs = vDur && Number.isFinite(vDur) && vDur > 0 ? Math.ceil(vDur * 1000) : 25000;
-      dangerHoldUntilRef.current = Date.now() + holdMs;
+      // 映している間は再生を維持（targetLost 時に 1.5秒猶予へ切り替え）
+      dangerHoldUntilRef.current = Number.MAX_SAFE_INTEGER;
       setDangerFound(true);
       setTargetFound(false);
-      if (dangerVideoRef.current) {
-        dangerVideoRef.current.muted = soundMuted;
-        dangerVideoRef.current.play().catch(() => {});
-      }
+      [dangerVideoRef.current, overlayDangerVideoRef.current].forEach((v) => {
+        if (v) {
+          v.muted = soundMuted;
+          v.play().catch(() => {});
+        }
+      });
     };
     const onDangerLost = () => {
       setMindarEvent("targetLost(1)");
+      // 手ブレ対策の1.5秒猶予後に必ず pause() & 非表示
+      dangerHoldUntilRef.current = Date.now() + 1500;
     };
     const dangerEl = dangerTargetRef.current;
     dangerEl?.addEventListener("targetFound", onDangerFound);
@@ -182,9 +187,12 @@ export default function ArTestClient() {
       const dangerRemaining = Math.max(0, dangerHoldUntilRef.current - now);
       if (dangerRemaining === 0 && !manualDanger) {
         setDangerFound(false);
-        if (dangerVideoRef.current && !dangerVideoRef.current.paused) {
-          dangerVideoRef.current.pause();
-        }
+        [dangerVideoRef.current, overlayDangerVideoRef.current].forEach((v) => {
+          if (v && !v.paused) {
+            v.pause();
+            if (resetDangerVideoOnLost) v.currentTime = 0;
+          }
+        });
       }
 
       if (remaining === 0 && !manualActive) {
@@ -618,6 +626,7 @@ export default function ArTestClient() {
         <div className="pointer-events-none fixed inset-0 z-20 flex items-center justify-center px-4">
           <div className="w-full max-w-sm overflow-hidden rounded border-2 border-[#FF5500] bg-[#121318]/90 shadow-[0_0_30px_rgba(255,85,0,0.5)]">
             <video
+              ref={overlayDangerVideoRef}
               src="/ar/AR.mp4"
               data-ar-content="true"
               autoPlay
