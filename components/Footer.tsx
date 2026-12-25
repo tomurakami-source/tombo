@@ -52,6 +52,12 @@ export default function Footer() {
           >
             Spotify
           </a>
+          <Link
+            href="/column"
+            className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.15em] text-[#f97316] transition-colors hover:text-[#fb923c]"
+          >
+            カミジョウ一刀両断（コラム） →
+          </Link>
         </div>
 
         <LegalModal />

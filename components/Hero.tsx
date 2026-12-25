@@ -26,10 +26,30 @@ export default function Hero({ upcomingLives = [] }: Props) {
   const [activeLives, setActiveLives] = useState<HeroLiveSummary[]>(upcomingLives);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
+    const v = videoRef.current;
+    if (v) {
+      v.play().catch(() => {});
     }
     setActiveLives(filterActiveLivesClient(upcomingLives));
+
+    const handleResume = () => {
+      if (document.visibilityState && document.visibilityState !== "visible") return;
+      const vid = videoRef.current;
+      if (!vid) return;
+      if (vid.readyState === 0) {
+        vid.load();
+      }
+      if (vid.paused) {
+        vid.play().catch(() => {});
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleResume);
+    window.addEventListener("pageshow", handleResume);
+    return () => {
+      document.removeEventListener("visibilitychange", handleResume);
+      window.removeEventListener("pageshow", handleResume);
+    };
   }, [upcomingLives]);
 
   const bookableLives = activeLives.filter((l) => l.status !== "soldout");
@@ -60,7 +80,10 @@ export default function Hero({ upcomingLives = [] }: Props) {
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#181a22] md:aspect-auto md:h-[56vh] md:min-h-[420px] lg:h-[62vh] lg:min-h-[480px]">
         <video
           ref={videoRef}
+          width={640}
+          height={272}
           className="h-full w-full object-cover object-[50%_30%]"
+          style={{ width: "100%", height: "100%" }}
           poster="/images/band/band-group-studio.webp"
           muted
           autoPlay
