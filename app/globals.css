@@ -129,3 +129,18 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* White portal theme overrides for lower sections */
+.portal-white section:not(:first-of-type),
+.portal-white footer {
+  background-color: #ffffff !important;
+  color: #181a22 !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.portal-white section:not(:first-of-type) h2,
+.portal-white section:not(:first-of-type) h3,
+.portal-white footer p,
+.portal-white footer a {
+  color: #181a22;
+}

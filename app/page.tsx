@@ -92,7 +92,7 @@ export default function Home() {
       )}
       <LoadingScreen />
       <AudioPreviewProvider>
-        <main>
+        <main className="portal-white bg-white text-[#181A22]">
           <PortalHeader />
           {/* Block 1: First View (MV Stage + Band Catch + Primary CTA) */}
           <Hero
