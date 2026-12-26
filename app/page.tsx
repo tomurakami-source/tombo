@@ -1,8 +1,10 @@
+import Link from "next/link";
 import { AudioPreviewProvider } from "@/components/AudioPreviewContext";
 import LoadingScreen from "@/components/LoadingScreen";
 import Hero from "@/components/Hero";
 import Discography from "@/components/Discography";
 import LiveInfo from "@/components/LiveInfo";
+import EditorialNav from "@/components/EditorialNav";
 import Bio from "@/components/Bio";
 import FAQ from "@/components/FAQ";
 import TwitterTimeline from "@/components/TwitterTimeline";
@@ -89,6 +91,37 @@ export default function Home() {
       <LoadingScreen />
       <AudioPreviewProvider>
         <main>
+          {/* Slim Top Navigation Bar (Live / Column / Live Report) */}
+          <nav
+            aria-label="ページ内および読みものナビゲーション"
+            className="border-b border-white/10 bg-[#121318]"
+          >
+            <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2 md:px-6">
+              <span className="font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.26em] text-[#fb923c] uppercase">
+                THE TONBO BUNCH
+              </span>
+              <div className="flex items-center gap-3 font-[var(--font-sans-mod)] text-[11px] font-bold sm:gap-5 sm:text-xs">
+                <a
+                  href="#live"
+                  className="text-[#d6d3ce] transition-colors hover:text-[#fb923c]"
+                >
+                  ライブ
+                </a>
+                <Link
+                  href="/column"
+                  className="text-[#faf7f2] transition-colors hover:text-[#fb923c]"
+                >
+                  コラム
+                </Link>
+                <Link
+                  href="/live-report"
+                  className="text-[#faf7f2] transition-colors hover:text-[#fb923c]"
+                >
+                  ライブレポ
+                </Link>
+              </div>
+            </div>
+          </nav>
           {/* Block 1: First View (Real Band Photo + 1-line Catch + Instant 35s Play + Primary CTA + 1-line Transparency) */}
           <Hero
             upcomingLives={upcomingLives.map((live) => ({
@@ -104,8 +137,10 @@ export default function Home() {
           />
           {/* Block 2: 35s 3-Track Horizontal Swipe + Collapsible Streaming/MV */}
           <Discography />
-          {/* Block 3: Live Schedule Horizontal Swipe + Inline Foldable Reserve Form */}
+          {/* Block 3: Ultra-Compact Live Summary + TIGET CTA */}
           <LiveInfo />
+          {/* Block 3.5: Column & Live Report Entry Cards */}
+          <EditorialNav />
           {/* Block 4: Real Band Photo Horizontal Swipe Gallery (6 WebP) + Compact Bio */}
           <Bio />
           {/* Block 5: Unified First-Visit Guide & FAQ Accordion */}
