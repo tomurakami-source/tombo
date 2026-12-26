@@ -1,6 +1,7 @@
 import { AudioPreviewProvider } from "@/components/AudioPreviewContext";
 import PortalHeader from "@/components/PortalHeader";
 import NewsSection from "@/components/NewsSection";
+import ScrollReveal from "@/components/ScrollReveal";
 import LoadingScreen from "@/components/LoadingScreen";
 import Hero from "@/components/Hero";
 import Discography from "@/components/Discography";
@@ -107,19 +108,31 @@ export default function Home() {
             }))}
           />
           {/* Block 1.5: Official News Feed */}
-          <NewsSection />
+          <ScrollReveal>
+            <NewsSection />
+          </ScrollReveal>
           {/* Block 2: 35s 3-Track Horizontal Swipe + Collapsible Streaming/MV */}
-          <div id="discography">
-            <Discography />
-          </div>
+          <ScrollReveal>
+            <div id="discography">
+              <Discography />
+            </div>
+          </ScrollReveal>
           {/* Block 3: Ultra-Compact Live Summary + TIGET CTA */}
-          <LiveInfo />
+          <ScrollReveal>
+            <LiveInfo />
+          </ScrollReveal>
           {/* Block 3.5: Column & Live Report Entry Cards */}
-          <EditorialNav />
+          <ScrollReveal>
+            <EditorialNav />
+          </ScrollReveal>
           {/* Block 4: Real Band Photo Horizontal Swipe Gallery (6 WebP) + Compact Bio */}
-          <Bio />
+          <ScrollReveal>
+            <Bio />
+          </ScrollReveal>
           {/* Block 5: Unified First-Visit Guide & FAQ Accordion */}
-          <FAQ />
+          <ScrollReveal>
+            <FAQ />
+          </ScrollReveal>
           {/* Block 6: Official SNS Follow + Legal Footer */}
           <TwitterTimeline />
           <Footer />
