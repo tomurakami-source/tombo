@@ -31,7 +31,7 @@ export default function Hero({ upcomingLives = [] }: Props) {
   const hasBookableLive = bookableLives.length > 0;
 
   return (
-    <section className="relative w-full overflow-hidden border-b border-black/10 bg-white">
+    <section className="portal-hero relative w-full overflow-hidden border-b border-black/10 bg-white">
       {/* Full-bleed Main Visual (mrsgreenapple.com style) */}
       <div className="relative h-[58vh] min-h-[380px] w-full md:h-[72vh] md:min-h-[520px]">
         <img
