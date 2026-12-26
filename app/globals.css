@@ -41,7 +41,8 @@ html {
 }
 
 body {
-  background-color: #121318;
+  background-color: #ffffff;
+  color: #181a22;
   color: #faf7f2;
   font-family: "Noto Serif JP", "Georgia", serif;
   -webkit-font-smoothing: antialiased;
