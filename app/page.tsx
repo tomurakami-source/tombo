@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { AudioPreviewProvider } from "@/components/AudioPreviewContext";
+import PortalHeader from "@/components/PortalHeader";
+import NewsSection from "@/components/NewsSection";
 import LoadingScreen from "@/components/LoadingScreen";
 import Hero from "@/components/Hero";
 import Discography from "@/components/Discography";
@@ -91,38 +92,8 @@ export default function Home() {
       <LoadingScreen />
       <AudioPreviewProvider>
         <main>
-          {/* Slim Top Navigation Bar (Live / Column / Live Report) */}
-          <nav
-            aria-label="ページ内および読みものナビゲーション"
-            className="border-b border-white/10 bg-[#121318]"
-          >
-            <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2 md:px-6">
-              <span className="font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.26em] text-[#fb923c] uppercase">
-                THE TONBO BUNCH
-              </span>
-              <div className="flex items-center gap-3 font-[var(--font-sans-mod)] text-[11px] font-bold sm:gap-5 sm:text-xs">
-                <a
-                  href="#live"
-                  className="text-[#d6d3ce] transition-colors hover:text-[#fb923c]"
-                >
-                  ライブ
-                </a>
-                <Link
-                  href="/column"
-                  className="text-[#faf7f2] transition-colors hover:text-[#fb923c]"
-                >
-                  コラム
-                </Link>
-                <Link
-                  href="/live-report"
-                  className="text-[#faf7f2] transition-colors hover:text-[#fb923c]"
-                >
-                  ライブレポ
-                </Link>
-              </div>
-            </div>
-          </nav>
-          {/* Block 1: First View (Real Band Photo + 1-line Catch + Instant 35s Play + Primary CTA + 1-line Transparency) */}
+          <PortalHeader />
+          {/* Block 1: First View (MV Stage + Band Catch + Primary CTA) */}
           <Hero
             upcomingLives={upcomingLives.map((live) => ({
               slug: live.slug,
@@ -135,8 +106,12 @@ export default function Home() {
               status: live.status,
             }))}
           />
+          {/* Block 1.5: Official News Feed */}
+          <NewsSection />
           {/* Block 2: 35s 3-Track Horizontal Swipe + Collapsible Streaming/MV */}
-          <Discography />
+          <div id="discography">
+            <Discography />
+          </div>
           {/* Block 3: Ultra-Compact Live Summary + TIGET CTA */}
           <LiveInfo />
           {/* Block 3.5: Column & Live Report Entry Cards */}
