@@ -58,6 +58,12 @@ export default function Footer() {
           >
             カミジョウ一刀両断（コラム） →
           </Link>
+          <Link
+            href="/live-report"
+            className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.15em] text-[#f97316] transition-colors hover:text-[#fb923c]"
+          >
+            ライブレポート →
+          </Link>
         </div>
 
         <LegalModal />
