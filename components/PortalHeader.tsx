@@ -15,11 +15,11 @@ export default function PortalHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#121318]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 md:px-6">
+    <header className="sticky top-0 z-40 border-b border-black/10 bg-white/95 text-[#181A22] backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 md:px-6">
         <Link
           href="/"
-          className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.28em] text-[#faf7f2] uppercase transition-colors hover:text-[#f97316] md:text-sm"
+          className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.26em] text-[#181A22] uppercase transition-colors hover:text-[#FF5500] md:text-sm"
         >
           THE TONBO BUNCH
         </Link>
@@ -27,14 +27,14 @@ export default function PortalHeader() {
         {/* Desktop Nav */}
         <nav
           aria-label="メインナビゲーション"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-7 md:flex"
         >
           {NAV_ITEMS.map((item) =>
             item.href.startsWith("#") ? (
               <a
                 key={item.label}
                 href={item.href}
-                className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.18em] text-[#d6d3ce] transition-colors hover:text-[#f97316]"
+                className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.18em] text-[#181A22]/80 transition-colors hover:text-[#FF5500]"
               >
                 {item.label}
               </a>
@@ -42,7 +42,7 @@ export default function PortalHeader() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.18em] text-[#d6d3ce] transition-colors hover:text-[#f97316]"
+                className="font-[var(--font-sans-mod)] text-[11px] font-bold tracking-[0.18em] text-[#181A22]/80 transition-colors hover:text-[#FF5500]"
               >
                 {item.label}
               </Link>
@@ -52,19 +52,19 @@ export default function PortalHeader() {
             href="/ticket"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#f97316] px-4 py-1.5 font-[var(--font-sans-mod)] text-[11px] font-black tracking-[0.15em] text-[#121318] transition-colors hover:bg-[#fb923c]"
+            className="rounded-full bg-[#FF5500] px-5 py-2 font-[var(--font-sans-mod)] text-[11px] font-black tracking-[0.14em] text-white transition-colors hover:bg-[#e04a00]"
           >
             TICKET
           </a>
         </nav>
 
         {/* Mobile Menu Button */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2.5 md:hidden">
           <a
             href="/ticket"
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#f97316] px-3 py-1 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.12em] text-[#121318]"
+            className="rounded-full bg-[#FF5500] px-3.5 py-1.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.12em] text-white"
           >
             TICKET
           </a>
@@ -72,7 +72,7 @@ export default function PortalHeader() {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="メニューを開く"
-            className="border border-white/20 px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-widest text-[#faf7f2]"
+            className="rounded-full border border-black/20 px-3 py-1.5 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-widest text-[#181A22]"
           >
             {menuOpen ? "CLOSE" : "MENU"}
           </button>
@@ -83,16 +83,16 @@ export default function PortalHeader() {
       {menuOpen && (
         <nav
           aria-label="モバイルナビゲーション"
-          className="border-t border-white/10 bg-[#121318] px-4 py-4 md:hidden"
+          className="border-t border-black/10 bg-white px-4 py-4 md:hidden"
         >
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3.5">
             {NAV_ITEMS.map((item) =>
               item.href.startsWith("#") ? (
                 <a
                   key={item.label}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#faf7f2]"
+                  className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#181A22]"
                 >
                   {item.label}
                 </a>
@@ -101,7 +101,7 @@ export default function PortalHeader() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#faf7f2]"
+                  className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#181A22]"
                 >
                   {item.label}
                 </Link>
