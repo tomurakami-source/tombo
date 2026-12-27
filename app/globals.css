@@ -130,7 +130,7 @@ body {
   display: none;
 }
 
-/* White portal theme overrides for lower sections */
+/* White portal theme overrides for lower sections & inner cards */
 .portal-white section:not(.portal-hero),
 .portal-white footer {
   background-color: #ffffff !important;
@@ -138,9 +138,22 @@ body {
   border-color: rgba(0, 0, 0, 0.08) !important;
 }
 
+.portal-white section:not(.portal-hero) [class*="bg-[#121318]"],
+.portal-white section:not(.portal-hero) [class*="bg-[#181a22]"],
+.portal-white section:not(.portal-hero) [class*="bg-[#181A22]"],
+.portal-white section:not(.portal-hero) [class*="bg-[#1e1e1e]"],
+.portal-white section:not(.portal-hero) [class*="bg-[#1E1E1E]"] {
+  background-color: #f8fafc !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #181a22 !important;
+}
+
 .portal-white section:not(.portal-hero) h2,
 .portal-white section:not(.portal-hero) h3,
 .portal-white section:not(.portal-hero) p,
+.portal-white section:not(.portal-hero) summary,
+.portal-white section:not(.portal-hero) dt,
+.portal-white section:not(.portal-hero) dd,
 .portal-white footer p,
 .portal-white footer a {
   color: #181a22;
