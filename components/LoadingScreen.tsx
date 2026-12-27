@@ -1,86 +1,43 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-
-const BAND_NAME = "The Tonbo Bunch";
 
 export default function LoadingScreen() {
-  const [visible, setVisible] = useState(true);
-  const [charIndex, setCharIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [exiting, setExiting] = useState(false);
+  const [done, setDone] = useState(false);
 
-  // 文字を1文字ずつ表示（テンポよく約0.8秒で完了）
   useEffect(() => {
-    if (charIndex >= BAND_NAME.length) return;
-    const timer = setTimeout(() => setCharIndex((i) => i + 1), 55);
-    return () => clearTimeout(timer);
-  }, [charIndex]);
+    const t1 = window.setTimeout(() => setProgress(100), 60);
+    const t2 = window.setTimeout(() => setExiting(true), 850);
+    const t3 = window.setTimeout(() => setDone(true), 1350);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, []);
 
-  // 全文字表示後、テンポよくフェードアウト
-  useEffect(() => {
-    if (charIndex < BAND_NAME.length) return;
-    const timer = setTimeout(() => setVisible(false), 450);
-    return () => clearTimeout(timer);
-  }, [charIndex]);
+  if (done) return null;
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          onClick={() => setVisible(false)}
-          className="fixed inset-0 z-[9998] flex cursor-pointer flex-col items-center justify-center bg-[#121318]"
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: "easeInOut" }}
-        >
-          {/* Film grain */}
-          <div className="absolute inset-0 opacity-30 mix-blend-overlay pointer-events-none"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")`,
-              backgroundSize: "200px 200px",
-            }}
+    <div
+      aria-hidden="true"
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-white transition-all duration-500 ease-in-out ${
+        exiting ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
+      }`}
+    >
+      <div className="w-56 text-center">
+        <p className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.32em] text-[#181A22] uppercase">
+          THE TONBO BUNCH
+        </p>
+        <div className="mt-4 h-[2px] w-full overflow-hidden bg-black/10">
+          <div
+            className="h-full bg-[#FF5500] transition-all duration-700 ease-out"
+            style={{ width: `${progress}%` }}
           />
-
-          {/* Top orange bar */}
-          <motion.div
-            className="absolute top-0 left-0 h-[3px] bg-[#f97316]"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-          />
-
-          {/* Label */}
-          <motion.p
-            className="mb-4 font-[var(--font-sans-mod)] text-xs tracking-[0.5em] text-[#f97316] uppercase"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
-          >
-            Neo-Heisei Soul Rock
-          </motion.p>
-
-          {/* Band name typewriter */}
-          <h1 className="font-[var(--font-sans-mod)] text-3xl font-black tracking-tight text-[#faf7f2] md:text-5xl">
-            {BAND_NAME.split("").map((char, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: i < charIndex ? 1 : 0 }}
-                transition={{ duration: 0.05 }}
-              >
-                {char}
-              </motion.span>
-            ))}
-            {/* カーソル */}
-            {charIndex < BAND_NAME.length && (
-              <motion.span
-                className="inline-block w-[3px] h-8 bg-[#f97316] ml-1 align-middle"
-                animate={{ opacity: [1, 0] }}
-                transition={{ duration: 0.5, repeat: Infinity }}
-              />
-            )}
-          </h1>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+      </div>
+    </div>
   );
 }
