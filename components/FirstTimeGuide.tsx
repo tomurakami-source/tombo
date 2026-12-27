@@ -22,7 +22,7 @@ export default function FirstTimeGuide() {
   return (
     <section
       id="first-time"
-      className="relative scroll-mt-8 border-t border-[#f97316]/15 bg-[#0e1424] py-24 px-4"
+      className="relative scroll-mt-8 border-t border-[#f97316]/15 bg-[#f8fafc] py-24 px-4"
     >
       {/* Section divider */}
       <div className="mx-auto mb-14 max-w-4xl">
@@ -55,7 +55,7 @@ export default function FirstTimeGuide() {
           {GUIDE_CARDS.map((card) => (
             <article
               key={card.num}
-              className="border border-[#fb923c]/30 bg-[#1c263d] p-6 transition-colors duration-300 hover:border-[#f97316]/45"
+              className="border border-[#fb923c]/30 bg-[#f8fafc] p-6 transition-colors duration-300 hover:border-[#f97316]/45"
             >
               <span className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.25em] text-[#f97316]">
                 POINT {card.num}

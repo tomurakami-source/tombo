@@ -26,7 +26,7 @@ export default function EditorialNav() {
           {/* Column card */}
           <Link
             href="/column"
-            className="group flex flex-col justify-between border border-[#fb923c]/35 bg-[#20232e] p-4 transition-colors hover:border-[#f97316] hover:bg-[#272b38] md:p-5"
+            className="group flex flex-col justify-between border border-[#fb923c]/35 bg-[#f8fafc] p-4 transition-colors hover:border-[#f97316] hover:bg-[#f8fafc] md:p-5"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2 font-[var(--font-sans-mod)] text-[10px]">
@@ -56,7 +56,7 @@ export default function EditorialNav() {
           {/* Live Report card */}
           <Link
             href="/live-report"
-            className="group flex flex-col justify-between border border-[#fb923c]/35 bg-[#20232e] p-4 transition-colors hover:border-[#f97316] hover:bg-[#272b38] md:p-5"
+            className="group flex flex-col justify-between border border-[#fb923c]/35 bg-[#f8fafc] p-4 transition-colors hover:border-[#f97316] hover:bg-[#f8fafc] md:p-5"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2 font-[var(--font-sans-mod)] text-[10px]">

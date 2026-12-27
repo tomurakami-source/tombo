@@ -60,7 +60,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
         </div>
 
         {orderedLives.length === 0 ? (
-          <div className="flex flex-col gap-3 border border-[#fb923c]/35 bg-[#20232e] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border border-[#fb923c]/35 bg-[#f8fafc] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="font-[var(--font-serif-ja)] text-xs text-[#d6d3ce] md:text-sm">
               <strong className="mr-2 text-[#faf7f2]">次回ライブ日程を調整中です</strong>
               最新日程は公式X（@the_tonbo_bunch）でお届けします。
@@ -83,7 +83,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
               return (
                 <div
                   key={item.slug}
-                  className="flex flex-col gap-3 border border-[#fb923c]/40 bg-[#20232e] px-4 py-3.5 md:flex-row md:items-center md:justify-between md:gap-4 md:px-5"
+                  className="flex flex-col gap-3 border border-[#fb923c]/40 bg-[#f8fafc] px-4 py-3.5 md:flex-row md:items-center md:justify-between md:gap-4 md:px-5"
                 >
                   {/* 1-line summary: Date/Time + Venue + Price */}
                   <p className="min-w-0 font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#faf7f2] sm:text-sm">

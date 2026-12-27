@@ -5,7 +5,7 @@ export default function LiveArchive() {
   if (lives.length === 0) return null;
 
   return (
-    <section id="archive" className="relative bg-[#0e1424] py-24 px-4">
+    <section id="archive" className="relative bg-[#f8fafc] py-24 px-4">
       {/* Section divider */}
       <div className="mx-auto mb-16 max-w-4xl">
         <div className="flex items-center gap-4">
@@ -34,7 +34,7 @@ export default function LiveArchive() {
                 {live.photos.map((src, i) => (
                   <div
                     key={i}
-                    className="aspect-square overflow-hidden bg-[#1c263d]"
+                    className="aspect-square overflow-hidden bg-[#f8fafc]"
                   >
                     <img
                       src={src}

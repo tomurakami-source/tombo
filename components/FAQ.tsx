@@ -49,7 +49,7 @@ export default function FAQ() {
           {GUIDE_ITEMS.map((item) => (
             <details
               key={item.q}
-              className="group border border-[#fb923c]/30 bg-[#20232e] transition-colors open:border-[#f97316]"
+              className="group border border-[#fb923c]/30 bg-[#f8fafc] transition-colors open:border-[#f97316]"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2] [&::-webkit-details-marker]:hidden">
                 <span>{item.q}</span>

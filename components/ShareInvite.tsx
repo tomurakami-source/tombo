@@ -73,7 +73,7 @@ export default function ShareInvite({
 
   return (
     <div
-      className={`border border-[#fb923c]/35 bg-[#20232e] ${compact ? "p-5" : "p-6 md:p-8"}`}
+      className={`border border-[#fb923c]/35 bg-[#f8fafc] ${compact ? "p-5" : "p-6 md:p-8"}`}
     >
       <p className="font-[var(--font-sans-mod)] text-[11px] tracking-[0.3em] text-[#f97316] uppercase">
         INVITE A FRIEND

@@ -22,7 +22,7 @@ export default function TwitterTimeline() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-col items-center justify-center border border-[#fb923c]/35 bg-[#20232e] px-3 py-3 text-center transition-colors hover:border-[#f97316] hover:bg-[#272b38]"
+              className="flex flex-col items-center justify-center border border-[#fb923c]/35 bg-[#f8fafc] px-3 py-3 text-center transition-colors hover:border-[#f97316] hover:bg-[#f8fafc]"
             >
               <span className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.12em] text-[#faf7f2]">
                 {item.label} ↗

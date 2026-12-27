@@ -61,7 +61,7 @@ export default function Discography() {
               href={LINKS.spotify}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[#1db954]/45 bg-[#20232e] px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#1db954] transition-colors hover:border-[#1db954] hover:bg-[#1db954]/10 md:px-4 md:py-2"
+              className="inline-flex items-center gap-1.5 border border-[#1db954]/45 bg-[#f8fafc] px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#1db954] transition-colors hover:border-[#1db954] hover:bg-[#1db954]/10 md:px-4 md:py-2"
             >
               <span>Spotify ↗</span>
             </a>
@@ -69,7 +69,7 @@ export default function Discography() {
               href={LINKS.appleMusic}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[#fc3c44]/45 bg-[#20232e] px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#fc3c44] transition-colors hover:border-[#fc3c44] hover:bg-[#fc3c44]/10 md:px-4 md:py-2"
+              className="inline-flex items-center gap-1.5 border border-[#fc3c44]/45 bg-[#f8fafc] px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#fc3c44] transition-colors hover:border-[#fc3c44] hover:bg-[#fc3c44]/10 md:px-4 md:py-2"
             >
               <span>Apple Music ↗</span>
             </a>
@@ -77,19 +77,19 @@ export default function Discography() {
               href={LINKS.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-white/15 bg-[#20232e] px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#fb923c] md:px-4 md:py-2"
+              className="inline-flex items-center gap-1.5 border border-white/15 bg-[#f8fafc] px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#fb923c] md:px-4 md:py-2"
             >
               <span>YouTube 公式MV ↗</span>
             </a>
           </div>
 
           {/* Card-style collapsible MV & Spotify player (closed by default, lazy-loads iframes on open) */}
-          <div id="mv-player" className="mt-3.5 scroll-mt-6 border border-[#fb923c]/35 bg-[#20232e]">
+          <div id="mv-player" className="mt-3.5 scroll-mt-6 border border-[#fb923c]/35 bg-[#f8fafc]">
             <button
               type="button"
               onClick={() => setIsMvOpen((prev) => !prev)}
               aria-expanded={isMvOpen}
-              className="flex w-full items-center justify-between gap-3 p-3.5 text-left transition-colors hover:bg-[#272b38] md:p-4"
+              className="flex w-full items-center justify-between gap-3 p-3.5 text-left transition-colors hover:bg-[#f8fafc] md:p-4"
             >
               <div className="flex min-w-0 items-center gap-3">
                 <span

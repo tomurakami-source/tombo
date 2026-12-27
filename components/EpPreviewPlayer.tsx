@@ -29,8 +29,8 @@ export default function EpPreviewPlayer() {
         key={track.id}
         className={`flex h-full flex-col justify-between overflow-hidden border transition-colors ${
           isActive
-            ? "border-[#FF5500] bg-[#272b38]"
-            : "border-white/12 bg-[#20232e] hover:border-[#FF5500]/60"
+            ? "border-[#FF5500] bg-[#f8fafc]"
+            : "border-white/12 bg-[#f8fafc] hover:border-[#FF5500]/60"
         }`}
       >
         {/* Pattern A: Horizontal 2:1 Visual Banner */}
@@ -133,7 +133,7 @@ export default function EpPreviewPlayer() {
             『何度目かの始まり』オリジナル3曲
           </h2>
         </div>
-        <span className="shrink-0 border border-[#fb923c]/40 bg-[#20232e] px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#fb923c] md:text-xs">
+        <span className="shrink-0 border border-[#fb923c]/40 bg-[#f8fafc] px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#fb923c] md:text-xs">
           ログイン不要
         </span>
       </div>

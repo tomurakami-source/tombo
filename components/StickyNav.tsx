@@ -89,7 +89,7 @@ export default function StickyNav({ upcomingLives = [] }: Props) {
               toggleTrack(activeTrack, "sticky_nav");
             }}
             aria-label="35秒試聴を一時停止"
-            className="col-span-2 flex items-center justify-center gap-1.5 border-r border-white/15 bg-[#20232e] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold whitespace-nowrap tracking-[0.04em] text-[#fb923c]"
+            className="col-span-2 flex items-center justify-center gap-1.5 border-r border-white/15 bg-[#f8fafc] py-3 text-center font-[var(--font-sans-mod)] text-xs font-bold whitespace-nowrap tracking-[0.04em] text-[#fb923c]"
           >
             <span aria-hidden="true">❚❚</span>
             <span>試聴を停止</span>

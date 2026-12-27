@@ -31,7 +31,7 @@ export default function LyricsQuote() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[60vh] items-center justify-center overflow-hidden bg-[#0e1424] px-6 py-24"
+      className="relative flex min-h-[60vh] items-center justify-center overflow-hidden bg-[#f8fafc] px-6 py-24"
     >
       {/* 背景グラデーション */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#151d30] via-[#0e1424] to-[#151d30]" />

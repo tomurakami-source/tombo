@@ -2,7 +2,7 @@ const VIDEO_ID = "kQqYu2FCxfo";
 
 export default function YouTubeSection() {
   return (
-    <section id="music" className="relative bg-[#151d30] py-24 px-4">
+    <section id="music" className="relative bg-[#f8fafc] py-24 px-4">
       {/* Section header */}
       <div className="mx-auto mb-16 max-w-4xl">
         <div className="flex items-center gap-4">
@@ -23,7 +23,7 @@ export default function YouTubeSection() {
       </div>
 
       <div className="mx-auto max-w-4xl">
-        <div className="relative aspect-video w-full overflow-hidden border border-[#fb923c]/30 bg-[#0e1424]">
+        <div className="relative aspect-video w-full overflow-hidden border border-[#fb923c]/30 bg-[#f8fafc]">
           <div className="scanlines absolute inset-0 z-10 pointer-events-none" />
           <iframe
             className="absolute inset-0 h-full w-full"

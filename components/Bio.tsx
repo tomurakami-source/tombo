@@ -45,7 +45,7 @@ export default function Bio() {
   const gallerySlides = PHOTO_GALLERY.map((item) => (
     <figure
       key={item.src}
-      className="h-full overflow-hidden border border-[#fb923c]/30 bg-[#20232e]"
+      className="h-full overflow-hidden border border-[#fb923c]/30 bg-[#f8fafc]"
     >
       <div className="aspect-[4/3] w-full overflow-hidden bg-[#f8fafc]">
         <img
@@ -95,7 +95,7 @@ export default function Bio() {
         />
 
         {/* Compact 2-line concept + collapsible full bio */}
-        <div className="mt-5 border-l-2 border-[#f97316] bg-[#20232e] px-4 py-3.5">
+        <div className="mt-5 border-l-2 border-[#f97316] bg-[#f8fafc] px-4 py-3.5">
           <p className="font-[var(--font-serif-ja)] text-sm font-bold text-[#faf7f2]">
             「平成×ロック×ソウル」— 2021年結成、東京拠点の3ピース・ロックバンド。
           </p>
