@@ -319,33 +319,33 @@ export default function ArTestClient() {
 
       {/* Start overlay (required for iOS Safari user-gesture camera & audio unlock) */}
       {!arStarted && (
-        <div className="fixed inset-0 z-40 flex flex-col items-center overflow-y-auto bg-[#121318]/95 px-6 py-10 text-center">
+        <div className="fixed inset-0 z-40 flex flex-col items-center overflow-y-auto bg-white/95 px-6 py-10 text-center text-[#181A22]">
           <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.28em] text-[#FF5500] uppercase">
             WebAR 2.5D / 3D Showcase (noindex)
           </p>
-          <h1 className="mt-2 font-[var(--font-serif-ja)] text-2xl font-bold text-[#faf7f2]">
+          <h1 className="mt-2 font-[var(--font-serif-ja)] text-2xl font-bold text-[#181A22]">
             The Tonbo Bunch 飛び出すAR検証
           </h1>
-          <p className="mt-3 max-w-md font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#d6d3ce]">
+          <p className="mt-3 max-w-md font-[var(--font-serif-ja)] text-xs leading-relaxed text-[#475569]">
             「ARカメラを起動する」をタップし、対象画像（『街のあかり』バナー画像）をカメラにかざしてください。認識するとカミジョウが立体的に起き上がります。
           </p>
 
           <div className="mt-6 flex w-full max-w-xs flex-col items-center gap-24 pb-8">
-            <div className="w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-2">
+            <div className="w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#f8fafc] p-2">
               <img
                 src="/images/tracks/machi-no-akari.jpg"
                 alt="街のあかり ターゲット画像"
                 className="h-auto w-full rounded-sm object-cover"
               />
-              <p className="mt-1.5 text-[11px] text-[#d6d3ce]">▲ ①『街のあかり』（立体カミジョウ）</p>
+              <p className="mt-1.5 text-[11px] text-[#475569]">▲ ①『街のあかり』（立体カミジョウ）</p>
             </div>
-            <div className="w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#1E1E1E] p-2">
+            <div className="w-56 overflow-hidden rounded border border-[#FF5500]/50 bg-[#f8fafc] p-2">
               <img
                 src="/ar/flyer-target.jpg"
                 alt="まぜるな危険 フライヤー ターゲット画像"
                 className="h-auto w-full rounded-sm bg-white object-contain"
               />
-              <p className="mt-1.5 text-[11px] text-[#d6d3ce]">▲ ②『まぜるな危険』（AR.mp4 再生）</p>
+              <p className="mt-1.5 text-[11px] text-[#475569]">▲ ②『まぜるな危険』（AR.mp4 再生）</p>
             </div>
           </div>
 

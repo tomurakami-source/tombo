@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function ColumnIndexPage() {
   return (
-    <main className="min-h-screen bg-[#121318] text-[#faf7f2]">
+    <main className="min-h-screen bg-white text-[#181A22]">
       <div className="mx-auto max-w-3xl px-5 py-12 md:py-16">
         <div className="mb-8 flex items-center justify-between">
           <Link
             href="/"
-            className="font-[var(--font-sans-mod)] text-xs font-bold tracking-wider text-[#d6d3ce] underline underline-offset-4 hover:text-[#FF5500]"
+            className="font-[var(--font-sans-mod)] text-xs font-bold tracking-wider text-[#475569] underline underline-offset-4 hover:text-[#FF5500]"
           >
             ← The Tonbo Bunch トップへ
           </Link>
@@ -25,7 +25,7 @@ export default function ColumnIndexPage() {
         </div>
 
         {/* Header */}
-        <header className="mb-10 border-b border-white/10 pb-8">
+        <header className="mb-10 border-b border-black/15 pb-8">
           <div className="flex items-center gap-4">
             <img
               src="/images/band/member-kamijo.webp"
@@ -36,12 +36,12 @@ export default function ColumnIndexPage() {
               <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#FF5500]">
                 THE TONBO BUNCH PRESENTS
               </p>
-              <h1 className="mt-1 font-[var(--font-serif-ja)] text-2xl font-black tracking-tight text-[#faf7f2] md:text-3xl">
+              <h1 className="mt-1 font-[var(--font-serif-ja)] text-2xl font-black tracking-tight text-[#181A22] md:text-3xl">
                 カミジョウ一刀両断
               </h1>
             </div>
           </div>
-          <p className="mt-4 font-[var(--font-serif-ja)] text-sm leading-relaxed text-[#d6d3ce]">
+          <p className="mt-4 font-[var(--font-serif-ja)] text-sm leading-relaxed text-[#475569]">
             音楽シーンの流行、ライブハウスの現実、40代バンドマンの本音まで。忖度なしでぶった斬るコラム連載。
           </p>
         </header>
@@ -52,21 +52,21 @@ export default function ColumnIndexPage() {
             <Link
               key={article.slug}
               href={`/column/${article.slug}`}
-              className="block border border-white/15 bg-[#181A22] p-6 transition-colors hover:border-[#FF5500]"
+              className="block border border-black/15 bg-white p-6 transition-colors hover:border-[#FF5500]"
             >
               <div className="flex flex-wrap items-center gap-2 font-[var(--font-sans-mod)] text-xs">
                 <span className="bg-[#FF5500] px-2 py-0.5 font-black text-[#121318]">
                   {article.vol}
                 </span>
-                <span className="text-[#d6d3ce]">{article.date}</span>
-                <span className="border border-white/20 px-2 py-0.5 text-[10px] text-[#d6d3ce]">
+                <span className="text-[#475569]">{article.date}</span>
+                <span className="border border-black/15 px-2 py-0.5 text-[10px] text-[#475569]">
                   {article.category}
                 </span>
               </div>
-              <h2 className="mt-3 font-[var(--font-serif-ja)] text-xl font-bold leading-snug text-[#faf7f2]">
+              <h2 className="mt-3 font-[var(--font-serif-ja)] text-xl font-bold leading-snug text-[#181A22]">
                 {article.title}
               </h2>
-              <p className="mt-2 font-[var(--font-serif-ja)] text-sm leading-relaxed text-[#d6d3ce]">
+              <p className="mt-2 font-[var(--font-serif-ja)] text-sm leading-relaxed text-[#475569]">
                 {article.lead}
               </p>
               <p className="mt-4 font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500]">
@@ -77,8 +77,8 @@ export default function ColumnIndexPage() {
         </section>
 
         {/* Footer CTA */}
-        <footer className="mt-14 border-t border-white/10 pt-8 text-center">
-          <p className="font-[var(--font-serif-ja)] text-xs text-[#d6d3ce]">
+        <footer className="mt-14 border-t border-black/15 pt-8 text-center">
+          <p className="font-[var(--font-serif-ja)] text-xs text-[#475569]">
             2027.01.30 (土) 高円寺グリーンアップル「まぜるな危険」
           </p>
           <a
