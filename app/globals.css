@@ -138,13 +138,22 @@ body {
   border-color: rgba(0, 0, 0, 0.08) !important;
 }
 
-.portal-white section:not(.portal-hero) [class*="bg-[#121318]"],
-.portal-white section:not(.portal-hero) [class*="bg-[#181a22]"],
-.portal-white section:not(.portal-hero) [class*="bg-[#181A22]"],
-.portal-white section:not(.portal-hero) [class*="bg-[#1e1e1e]"],
-.portal-white section:not(.portal-hero) [class*="bg-[#1E1E1E]"] {
+.portal-white section:not(.portal-hero) .bg-\[\#121318\],
+.portal-white section:not(.portal-hero) .bg-\[\#181a22\],
+.portal-white section:not(.portal-hero) .bg-\[\#181A22\],
+.portal-white section:not(.portal-hero) .bg-\[\#1e1e1e\],
+.portal-white section:not(.portal-hero) .bg-\[\#1E1E1E\],
+.portal-white section:not(.portal-hero) .bg-\[\#1e2028\],
+.portal-white section:not(.portal-hero) .bg-\[\#121318\]\/80,
+.portal-white section:not(.portal-hero) .bg-\[\#181a22\]\/90 {
   background-color: #f8fafc !important;
   border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #181a22 !important;
+}
+
+.portal-white section:not(.portal-hero) .text-\[\#faf7f2\],
+.portal-white section:not(.portal-hero) .text-\[\#d6d3ce\],
+.portal-white section:not(.portal-hero) .text-\[\#d6cdc0\] {
   color: #181a22 !important;
 }
 
