@@ -32,15 +32,15 @@ export default function Hero({ upcomingLives = [] }: Props) {
 
   return (
     <section className="portal-hero relative w-full overflow-hidden border-b border-black/10 bg-white">
-      {/* Full-bleed Main Visual (mrsgreenapple.com style) */}
-      <div className="relative h-[58vh] min-h-[380px] w-full md:h-[72vh] md:min-h-[520px]">
+      {/* Full-bleed Main Visual (full image without cropping) */}
+      <div className="relative w-full bg-[#121318]">
         <img
           src="/images/hero-main.jpg"
           alt="The Tonbo Bunch メインビジュアル"
-          className="h-full w-full object-cover object-center"
+          className="block h-auto w-full"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
           aria-hidden="true"
         />
 
