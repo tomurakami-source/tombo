@@ -25,7 +25,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-10 md:px-6 md:py-16"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#f8fafc] px-4 py-10 md:px-6 md:py-16"
     >
       {/* Anchor alias for legacy #guide and #first-time links */}
       <span id="guide" className="sr-only" aria-hidden="true" />
@@ -57,7 +57,7 @@ export default function FAQ() {
                   +
                 </span>
               </summary>
-              <div className="border-t border-[#fb923c]/25 bg-[#181a22] px-4 py-3.5">
+              <div className="border-t border-[#fb923c]/25 bg-[#f8fafc] px-4 py-3.5">
                 <p className="font-[var(--font-serif-ja)] text-xs leading-loose text-[#d6d3ce] md:text-sm">
                   {item.a}
                 </p>

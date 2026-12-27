@@ -45,7 +45,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
   return (
     <section
       id="live"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#121318] px-4 py-7 md:px-6 md:py-10"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#f8fafc] px-4 py-7 md:px-6 md:py-10"
     >
       <div className="mx-auto max-w-5xl">
         <div className="mb-3.5 flex items-baseline justify-between gap-2">
@@ -112,7 +112,7 @@ export default function LiveInfoClient({ initialLives, envLineUrl }: Props) {
                   {isSoldOut ? (
                     <a
                       href="#sns"
-                      className="shrink-0 border border-[#fb923c]/40 bg-[#181a22] px-4 py-2.5 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.08em] text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#fb923c]"
+                      className="shrink-0 border border-[#fb923c]/40 bg-[#f8fafc] px-4 py-2.5 text-center font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.08em] text-[#faf7f2] transition-colors hover:border-[#f97316] hover:text-[#fb923c]"
                     >
                       完売（公式Xで次回案内 ↓）
                     </a>

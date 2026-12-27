@@ -34,7 +34,7 @@ export default function EpPreviewPlayer() {
         }`}
       >
         {/* Pattern A: Horizontal 2:1 Visual Banner */}
-        <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#1E1E1E]">
+        <div className="relative aspect-[2/1] w-full overflow-hidden bg-[#f8fafc]">
           {/* CSS Dark Charcoal (#1E1E1E) x Orange (#FF5500) gradient fallback */}
           <div
             className="absolute inset-0 bg-[radial-gradient(circle_at_85%_20%,rgba(255,85,0,0.28)_0%,rgba(255,85,0,0.08)_42%,transparent_70%),linear-gradient(135deg,#1E1E1E_0%,#15161b_65%,#2a1912_100%)]"
@@ -68,7 +68,7 @@ export default function EpPreviewPlayer() {
           <div className="relative z-10 flex h-full flex-col justify-between p-3.5 md:p-4">
             {/* Top row: Track label + Time */}
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-block border border-[#FF5500]/50 bg-[#121318]/80 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.18em] text-[#FF5500] uppercase">
+              <span className="inline-block border border-[#FF5500]/50 bg-[#f8fafc]/80 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.18em] text-[#FF5500] uppercase">
                 {isThisPlaying ? "PLAYING" : `TRACK ${track.number}`}
               </span>
               <span className="font-[var(--font-sans-mod)] text-xs font-bold tabular-nums text-[#faf7f2]/90">
@@ -111,7 +111,7 @@ export default function EpPreviewPlayer() {
           <p className="line-clamp-1 font-[var(--font-serif-ja)] text-xs text-[#d6d3ce]">
             {track.lyricHook}
           </p>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden bg-[#121318]">
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden bg-[#f8fafc]">
             <div
               className="h-full bg-[#FF5500] transition-all duration-150"
               style={{ width: `${progress}%` }}

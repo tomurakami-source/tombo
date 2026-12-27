@@ -47,7 +47,7 @@ export default function Bio() {
       key={item.src}
       className="h-full overflow-hidden border border-[#fb923c]/30 bg-[#20232e]"
     >
-      <div className="aspect-[4/3] w-full overflow-hidden bg-[#121318]">
+      <div className="aspect-[4/3] w-full overflow-hidden bg-[#f8fafc]">
         <img
           src={item.src}
           alt={item.alt}
@@ -72,7 +72,7 @@ export default function Bio() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-10 md:px-6 md:py-16"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#f8fafc] px-4 py-10 md:px-6 md:py-16"
     >
       <div className="mx-auto max-w-5xl">
         <div className="mb-4 flex items-end justify-between gap-3">
@@ -104,7 +104,7 @@ export default function Bio() {
           </p>
         </div>
 
-        <details className="mt-3 border border-[#fb923c]/25 bg-[#121318]/80">
+        <details className="mt-3 border border-[#fb923c]/25 bg-[#f8fafc]/80">
           <summary className="cursor-pointer px-4 py-3 font-[var(--font-serif-ja)] text-xs font-bold text-[#d6d3ce] hover:text-[#fb923c]">
             詳しいプロフィール・過去所属バンドを見る
           </summary>

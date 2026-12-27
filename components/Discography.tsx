@@ -45,7 +45,7 @@ export default function Discography() {
   return (
     <section
       id="discography"
-      className="relative scroll-mt-4 border-t border-white/10 bg-[#181a22] px-4 pt-6 pb-10 md:px-6 md:py-14"
+      className="relative scroll-mt-4 border-t border-white/10 bg-[#f8fafc] px-4 pt-6 pb-10 md:px-6 md:py-14"
     >
       <div className="mx-auto max-w-5xl">
         {/* Unified 2026 EP Instant 35-second Swipe Audio Preview */}
@@ -93,7 +93,7 @@ export default function Discography() {
             >
               <div className="flex min-w-0 items-center gap-3">
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#f97316]/50 bg-[#121318] text-[#f97316]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#f97316]/50 bg-[#f8fafc] text-[#f97316]"
                   aria-hidden="true"
                 >
                   <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -105,7 +105,7 @@ export default function Discography() {
                     <span className="bg-[#f97316]/20 px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.1em] text-[#fb923c]">
                       公式MV 2本
                     </span>
-                    <span className="border border-white/15 bg-[#121318] px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] text-[#d6d3ce]">
+                    <span className="border border-white/15 bg-[#f8fafc] px-1.5 py-0.5 font-[var(--font-sans-mod)] text-[10px] text-[#d6d3ce]">
                       SILTサンドアートMV含む
                     </span>
                   </div>
@@ -115,18 +115,18 @@ export default function Discography() {
                 </div>
               </div>
 
-              <span className="shrink-0 border border-[#fb923c]/40 bg-[#121318] px-2.5 py-1 font-[var(--font-sans-mod)] text-[11px] font-bold text-[#fb923c]">
+              <span className="shrink-0 border border-[#fb923c]/40 bg-[#f8fafc] px-2.5 py-1 font-[var(--font-sans-mod)] text-[11px] font-bold text-[#fb923c]">
                 {isMvOpen ? "閉じる ▲" : "開く ▼"}
               </span>
             </button>
 
             {isMvOpen && (
-              <div className="space-y-4 border-t border-white/10 bg-[#121318]/90 p-3.5 sm:p-4 md:p-5">
+              <div className="space-y-4 border-t border-white/10 bg-[#f8fafc]/90 p-3.5 sm:p-4 md:p-5">
                 <div className="grid gap-4 md:grid-cols-2 md:gap-5">
                   {OFFICIAL_MVS.map((mv) => (
                     <div
                       key={mv.id}
-                      className="min-w-0 border border-white/12 bg-[#181a22] p-3"
+                      className="min-w-0 border border-white/12 bg-[#f8fafc] p-3"
                     >
                       <div className="mb-2 flex items-center justify-between gap-2">
                         <p className="min-w-0 truncate font-[var(--font-serif-ja)] text-xs font-bold text-[#faf7f2] md:text-sm">
@@ -141,7 +141,7 @@ export default function Discography() {
                           YouTube ↗
                         </a>
                       </div>
-                      <div className="aspect-video w-full overflow-hidden bg-[#121318]">
+                      <div className="aspect-video w-full overflow-hidden bg-[#f8fafc]">
                         <iframe
                           src={mv.embedUrl}
                           title={`${mv.title} - The Tonbo Bunch Official Music Video`}

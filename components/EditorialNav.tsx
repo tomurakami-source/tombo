@@ -10,7 +10,7 @@ export default function EditorialNav() {
     <section
       id="editorial"
       aria-label="コラム・ライブレポート"
-      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#181a22] px-4 py-8 md:px-6 md:py-10"
+      className="relative scroll-mt-4 border-t border-[#fb923c]/20 bg-[#f8fafc] px-4 py-8 md:px-6 md:py-10"
     >
       <div className="mx-auto max-w-5xl">
         <div className="mb-4">
@@ -60,7 +60,7 @@ export default function EditorialNav() {
           >
             <div>
               <div className="flex flex-wrap items-center gap-2 font-[var(--font-sans-mod)] text-[10px]">
-                <span className="border border-[#fb923c]/60 bg-[#121318] px-2 py-0.5 font-black tracking-wider text-[#fb923c]">
+                <span className="border border-[#fb923c]/60 bg-[#f8fafc] px-2 py-0.5 font-black tracking-wider text-[#fb923c]">
                   LIVE REPORT
                 </span>
                 {latestReport && (
