@@ -11,7 +11,6 @@ import Bio from "@/components/Bio";
 import FAQ from "@/components/FAQ";
 import TwitterTimeline from "@/components/TwitterTimeline";
 import Footer from "@/components/Footer";
-import StickyNav from "@/components/StickyNav";
 import { getUpcomingLives, type LivePost } from "@/lib/lives";
 import { getSiteUrl } from "@/lib/site";
 
@@ -136,13 +135,6 @@ export default function Home() {
           {/* Block 6: Official SNS Follow + Legal Footer */}
           <TwitterTimeline />
           <Footer />
-          {/* Mobile Thumb-Friendly Fixed Bottom Bar (Play/Pause + Reserve) */}
-          <StickyNav
-            upcomingLives={upcomingLives.map((live) => ({
-              date: live.date,
-              status: live.status,
-            }))}
-          />
         </main>
       </AudioPreviewProvider>
     </>

@@ -6,6 +6,19 @@ export const metadata: Metadata = {
   title: "カミジョウ一刀両断 | The Tonbo Bunch",
   description:
     "The Tonbo Bunch Vo/Gt カミジョウが現代の音楽シーンを独自の視点でぶった斬るロックコラム。",
+  openGraph: {
+    title: "カミジョウ一刀両断 | The Tonbo Bunch",
+    description:
+      "The Tonbo Bunch Vo/Gt カミジョウが現代の音楽シーンを独自の視点でぶった斬るロックコラム。",
+    images: ["/images/hero-main.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "カミジョウ一刀両断 | The Tonbo Bunch",
+    description:
+      "The Tonbo Bunch Vo/Gt カミジョウが現代の音楽シーンを独自の視点でぶった斬るロックコラム。",
+    images: ["/images/hero-main.jpg"],
+  },
 };
 
 export default function ColumnIndexPage() {
