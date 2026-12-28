@@ -20,6 +20,17 @@ export async function generateMetadata({
   return {
     title: `${article.vol} ${article.title} | カミジョウ一刀両断`,
     description: article.lead,
+    openGraph: {
+      title: `${article.vol} ${article.title} | カミジョウ一刀両断`,
+      description: article.lead,
+      images: ["/images/hero-main.jpg"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${article.vol} ${article.title} | カミジョウ一刀両断`,
+      description: article.lead,
+      images: ["/images/hero-main.jpg"],
+    },
   };
 }
 
