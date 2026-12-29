@@ -80,11 +80,8 @@ export default function EpPreviewPlayer() {
               </span>
             </div>
 
-            {/* Bottom row: Full track title (balanced wrap, no awkward 1-char break) + Play/Pause button */}
-            <div className="flex items-end justify-between gap-2.5">
-              <h3 className="font-[var(--font-serif-ja)] text-[13px] leading-snug font-bold text-[#faf7f2] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] sm:text-sm md:text-[13.5px]">
-                {track.title}
-              </h3>
+            {/* Bottom row: Play/Pause button */}
+            <div className="flex items-end justify-end gap-2.5">
 
               <button
                 type="button"
@@ -110,11 +107,11 @@ export default function EpPreviewPlayer() {
           </div>
         </div>
 
-        {/* Lower caption & progress bar */}
+        {/* Lower title & progress bar */}
         <div className="flex flex-1 flex-col justify-between p-3.5 pt-2.5 md:p-4 md:pt-3">
-          <p className="line-clamp-1 font-[var(--font-serif-ja)] text-xs text-[#d6d3ce]">
-            {track.lyricHook}
-          </p>
+          <h3 className="line-clamp-1 font-[var(--font-serif-ja)] text-sm font-bold text-[#181A22]">
+            {track.title}
+          </h3>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden bg-[#f8fafc]">
             <div
               className="h-full bg-[#FF5500] transition-all duration-150"
@@ -133,9 +130,6 @@ export default function EpPreviewPlayer() {
           <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.28em] text-[#fb923c] uppercase md:text-xs">
             35 SEC PREVIEW ／ まず1曲再生
           </p>
-          <h2 className="mt-0.5 whitespace-nowrap font-[var(--font-serif-ja)] text-[13.5px] font-bold text-[#faf7f2] sm:text-base md:text-2xl">
-            『何度目かの始まり』オリジナル3曲
-          </h2>
         </div>
         <span className="shrink-0 border border-[#fb923c]/40 bg-[#f8fafc] px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#fb923c] md:text-xs">
           ログイン不要
