@@ -29,7 +29,7 @@ export default function LoadingScreen() {
     >
       <div className="w-56 text-center">
         <p className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.32em] text-[#181A22] uppercase">
-          THE TONBO BUNCH
+          The Tonbo Bunch
         </p>
         <div className="mt-4 h-[2px] w-full overflow-hidden bg-black/10">
           <div

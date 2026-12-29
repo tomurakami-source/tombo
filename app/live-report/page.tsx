@@ -48,7 +48,7 @@ export default function LiveReportIndexPage() {
         {/* Header */}
         <header className="mb-10 border-b border-black/15 pb-8">
           <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.22em] text-[#fb923c] uppercase">
-            THE TONBO BUNCH ARCHIVE
+            The Tonbo Bunch ARCHIVE
           </p>
           <h1 className="mt-1.5 font-[var(--font-serif-ja)] text-2xl font-black tracking-tight text-[#181A22] md:text-3xl">
             ライブレポート

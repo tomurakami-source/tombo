@@ -113,6 +113,32 @@ export default async function LiveReportDetailPage({
           </section>
         )}
 
+        {/* 1-min Live Clip + Full Video Link */}
+        <section className="mt-10 border border-black/15 bg-[#f8fafc] p-5">
+          <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.22em] text-[#FF5500] uppercase">
+            LIVE DIGEST CLIP (1 MIN)
+          </p>
+          <div className="mt-3 aspect-video w-full overflow-hidden rounded bg-black">
+            <iframe
+              src="https://www.youtube.com/embed/vvxiO3Uda64?start=2519&end=2579"
+              title="The Tonbo Bunch ライブダイジェスト（1分切り抜き）"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full border-0"
+            />
+          </div>
+          <div className="mt-3 text-right">
+            <a
+              href="https://www.youtube.com/watch?v=vvxiO3Uda64&t=2519s"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500] underline underline-offset-4 hover:text-[#e04a00]"
+            >
+              全編を YouTube で見る ↗
+            </a>
+          </div>
+        </section>
+
         {/* Highlight / Closing Note */}
         {report.highlight && (
           <aside className="mt-8 border-l-4 border-[#f97316] bg-white p-5">

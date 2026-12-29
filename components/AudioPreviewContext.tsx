@@ -24,12 +24,12 @@ export type TrackItem = {
 
 export const EP_TRACKS: TrackItem[] = [
   {
-    id: "machi-no-akari",
+    id: "yakousei-no-jounetsu",
     number: "01",
-    title: "街のあかり",
-    subtitle: "終電帰りの夜に沁みるソウルロック・バラード",
-    lyricHook: "「傷だらけでいいから凛と前を向け」",
-    src: "/audio/machi-no-akari-preview.mp3",
+    title: "夜行性の情熱",
+    subtitle: "夜の街を駆け抜ける疾走ロックチューン",
+    lyricHook: "「眠らない夜に火をつけろ」",
+    src: "/audio/yakousei-no-jounetsu-preview.mp3",
     durationSec: 35,
   },
   {

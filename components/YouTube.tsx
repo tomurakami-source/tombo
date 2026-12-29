@@ -28,7 +28,7 @@ export default function YouTubeSection() {
           <iframe
             className="absolute inset-0 h-full w-full"
             src={`https://www.youtube.com/embed/${VIDEO_ID}?rel=0&modestbranding=1`}
-            title="THE TONBO BUNCH Official MV"
+            title="The Tonbo Bunch Official MV"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
             loading="lazy"

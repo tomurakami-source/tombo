@@ -21,7 +21,7 @@ export default function PortalHeader() {
           href="/"
           className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.26em] text-[#181A22] uppercase transition-colors hover:text-[#FF5500] md:text-sm"
         >
-          THE TONBO BUNCH
+          The Tonbo Bunch
         </Link>
 
         {/* Desktop Nav */}

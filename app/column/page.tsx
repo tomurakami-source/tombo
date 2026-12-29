@@ -47,7 +47,7 @@ export default function ColumnIndexPage() {
             />
             <div>
               <p className="font-[var(--font-sans-mod)] text-xs font-bold tracking-[0.2em] text-[#FF5500]">
-                THE TONBO BUNCH PRESENTS
+                The Tonbo Bunch PRESENTS
               </p>
               <h1 className="mt-1 font-[var(--font-serif-ja)] text-2xl font-black tracking-tight text-[#181A22] md:text-3xl">
                 カミジョウ一刀両断

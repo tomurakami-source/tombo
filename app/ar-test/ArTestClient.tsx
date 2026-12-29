@@ -519,7 +519,7 @@ export default function ArTestClient() {
               />
               {/* @ts-expect-error A-Frame custom element */}
               <a-text
-                value="THE TONBO BUNCH"
+                value="The Tonbo Bunch"
                 position="0 0.03 0.01"
                 align="center"
                 color="#FF5500"
@@ -604,7 +604,7 @@ export default function ArTestClient() {
             />
             <div className="mt-4 border border-[#FF5500] bg-[#1E1E1E]/90 px-4 py-1.5 text-center shadow-lg">
               <p className="font-[var(--font-sans-mod)] text-xs font-black tracking-widest text-[#FF5500]">
-                THE TONBO BUNCH
+                The Tonbo Bunch
               </p>
               <p className="font-[var(--font-sans-mod)] text-[10px] text-[#faf7f2]">
                 2027.01.30 KOENJI GREEN APPLE
@@ -641,7 +641,7 @@ export default function ArTestClient() {
       <div className="pointer-events-none fixed right-0 bottom-0 left-0 z-30 flex flex-col items-center gap-2 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         {(targetFound || manualActive) && (
           <div className="border border-[#FF5500] bg-[#1E1E1E]/90 px-3 py-1.5 font-[var(--font-sans-mod)] text-xs font-bold text-[#FF5500]">
-            ● 立体AR再生中：THE TONBO BUNCH
+            ● 立体AR再生中：The Tonbo Bunch
           </div>
         )}
         <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2">

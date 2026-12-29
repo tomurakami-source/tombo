@@ -9,7 +9,7 @@ import HorizontalCarousel from "./HorizontalCarousel";
  * null の間はリンク切れを防ぐため <img> を描画せず、CSS バナーを表示します。
  */
 const TRACK_BANNERS: Record<string, string | null> = {
-  "machi-no-akari": "/images/tracks/machi-no-akari.jpg",
+  "yakousei-no-jounetsu": "/images/tracks/yakousei-no-jounetsu.jpg",
   "ano-tsuki-wo-yurase": "/images/tracks/ano-tsuki-wo-yurase.jpg",
   "shibireru-koi-no-uta": "/images/tracks/shibireru-koi-no-uta.jpg",
 };
@@ -68,9 +68,13 @@ export default function EpPreviewPlayer() {
           <div className="relative z-10 flex h-full flex-col justify-between p-3.5 md:p-4">
             {/* Top row: Track label + Time */}
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-block border border-[#FF5500]/50 bg-[#f8fafc]/80 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.18em] text-[#FF5500] uppercase">
-                {isThisPlaying ? "PLAYING" : `TRACK ${track.number}`}
-              </span>
+              {isThisPlaying ? (
+                <span className="inline-block border border-[#FF5500]/50 bg-[#f8fafc]/80 px-2 py-0.5 font-[var(--font-sans-mod)] text-[10px] font-black tracking-[0.18em] text-[#FF5500] uppercase">
+                  PLAYING
+                </span>
+              ) : (
+                <span />
+              )}
               <span className="font-[var(--font-sans-mod)] text-xs font-bold tabular-nums text-[#faf7f2]/90">
                 {isActive ? `${formatPreviewTime(currentTime)} / ${formatPreviewTime(duration)}` : "0:35"}
               </span>

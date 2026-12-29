@@ -1,0 +1,33 @@
+name: Factory Task
+description: 単一AIエージェントに実装・修正を依頼するタスク
+labels: ["factory:ready"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: ゴール（何を実現したいか）
+      placeholder: 例：/ar-test の targetIndex:1 で被写体から外したら AR.mp4 を一時停止する
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件（完了の定義）
+      placeholder: |
+        - ビルド・型チェックが通る
+        - targetIndex:0（街の明かり）と背景透過が維持されている
+        - スマホ実機で確認する手順をPR本文に記載する
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: 触ってよいパス（カンマ区切り）
+      placeholder: public/ar-test/, src/
+    validations:
+      required: true
+  - type: input
+    id: max_attempts
+    attributes:
+      label: 最大試行回数
+      value: "3"
