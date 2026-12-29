@@ -16,7 +16,7 @@ export default function PortalHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/10 bg-white/95 text-[#181A22] backdrop-blur-md">
+    <header className="sticky top-0 z-[60] border-b border-black/10 bg-white/95 text-[#181A22] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 md:px-6">
         <Link
           href="/"

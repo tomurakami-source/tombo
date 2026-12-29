@@ -64,29 +64,6 @@ export default async function LiveReportDetailPage({
           </p>
         </header>
 
-        {/* Photos */}
-        {report.photos && report.photos.length > 0 && (
-          <div className="mt-8 space-y-4">
-            {report.photos.map((photo) => (
-              <figure
-                key={photo.src}
-                className="overflow-hidden border border-black/15 bg-white"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="w-full object-cover"
-                />
-                {photo.caption && (
-                  <figcaption className="px-4 py-2.5 font-[var(--font-serif-ja)] text-xs text-[#475569]">
-                    {photo.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
-        )}
-
         {/* Body */}
         <div className="mt-8 space-y-6 font-[var(--font-serif-ja)] text-base leading-[1.9] text-[#181A22]/95">
           {report.body.map((paragraph, idx) => (
