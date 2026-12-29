@@ -19,7 +19,7 @@ export default function PortalHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 md:px-6">
         <Link
           href="/"
-          className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.26em] text-[#181A22] uppercase transition-colors hover:text-[#FF5500] md:text-sm"
+          className="font-[var(--font-sans-mod)] text-xs font-black tracking-[0.26em] text-[#181A22] transition-colors hover:text-[#FF5500] md:text-sm"
         >
           The Tonbo Bunch
         </Link>
