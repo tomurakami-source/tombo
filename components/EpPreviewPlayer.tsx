@@ -54,13 +54,13 @@ export default function EpPreviewPlayer() {
               height={675}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-center opacity-90"
+              className="absolute inset-0 h-full w-full object-cover object-center brightness-110"
             />
           )}
 
-          {/* Scrim for crisp text contrast over 90s anime artwork */}
+          {/* Light bottom-only scrim for crisp title contrast without darkening artwork */}
           <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121318]/92 via-[#121318]/50 to-[#121318]/35"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
             aria-hidden="true"
           />
 
