@@ -15,7 +15,7 @@ const TRACK_BANNERS: Record<string, string | null> = {
 };
 
 export default function EpPreviewPlayer() {
-  const { tracks, activeId, isPlaying, currentTime, duration, errorMsg, toggleTrack } =
+  const { tracks, activeId, isPlaying, currentTime, duration, volume, setVolume, errorMsg, toggleTrack } =
     useAudioPreview();
 
   const slides = tracks.map((track) => {
@@ -131,9 +131,34 @@ export default function EpPreviewPlayer() {
             35 SEC PREVIEW ／ まず1曲再生
           </p>
         </div>
-        <span className="shrink-0 border border-[#fb923c]/40 bg-[#f8fafc] px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#fb923c] md:text-xs">
-          ログイン不要
-        </span>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 border border-[#E6E6EA] bg-white px-2.5 py-1 rounded-md">
+            <button
+              type="button"
+              onClick={() => setVolume(volume > 0 ? 0 : 0.55)}
+              aria-label={volume === 0 ? "ミュート解除" : "ミュート"}
+              className="text-xs text-[#5A5E6B] hover:text-[#181A22]"
+            >
+              {volume === 0 ? "🔇" : "🔊"}
+            </button>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={volume}
+              onChange={(e) => setVolume(Number(e.target.value))}
+              aria-label="試聴音量"
+              className="h-1.5 w-20 cursor-pointer accent-[#FF5500] md:w-24"
+            />
+            <span className="w-8 text-right font-[var(--font-sans-mod)] text-[10px] font-semibold tabular-nums text-[#5A5E6B]">
+              {Math.round(volume * 100)}%
+            </span>
+          </div>
+          <span className="shrink-0 border border-[#fb923c]/40 bg-[#f8fafc] px-2.5 py-1 font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.06em] text-[#fb923c] md:text-xs">
+            ログイン不要
+          </span>
+        </div>
       </div>
 
       <HorizontalCarousel

@@ -59,6 +59,8 @@ type AudioPreviewContextValue = {
   isPlaying: boolean;
   currentTime: number;
   duration: number;
+  volume: number;
+  setVolume: (v: number) => void;
   errorMsg: string;
   toggleTrack: (track?: TrackItem, sourceLocation?: string) => void;
 };
@@ -78,7 +80,22 @@ export function AudioPreviewProvider({ children }: { children: ReactNode }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(35);
+  const [volume, setVolumeState] = useState(0.55);
   const [errorMsg, setErrorMsg] = useState("");
+
+  const setVolume = useCallback((v: number) => {
+    const clamped = Math.min(1, Math.max(0, v));
+    setVolumeState(clamped);
+    if (audioRef.current) {
+      audioRef.current.volume = clamped;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
+  }, [volume]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -207,10 +224,12 @@ export function AudioPreviewProvider({ children }: { children: ReactNode }) {
       isPlaying,
       currentTime,
       duration,
+      volume,
+      setVolume,
       errorMsg,
       toggleTrack,
     }),
-    [activeId, activeTrack, isPlaying, currentTime, duration, errorMsg, toggleTrack]
+    [activeId, activeTrack, isPlaying, currentTime, duration, volume, setVolume, errorMsg, toggleTrack]
   );
 
   return (
