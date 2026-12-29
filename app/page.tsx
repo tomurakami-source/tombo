@@ -5,7 +5,6 @@ import ScrollReveal from "@/components/ScrollReveal";
 import LoadingScreen from "@/components/LoadingScreen";
 import Hero from "@/components/Hero";
 import Discography from "@/components/Discography";
-import LiveDigestSection from "@/components/LiveDigestSection";
 import LiveInfo from "@/components/LiveInfo";
 import EditorialNav from "@/components/EditorialNav";
 import Bio from "@/components/Bio";
@@ -116,10 +115,6 @@ export default function Home() {
             <div id="discography">
               <Discography />
             </div>
-          </ScrollReveal>
-          {/* Block 2.5: Live Digest Video */}
-          <ScrollReveal>
-            <LiveDigestSection />
           </ScrollReveal>
           {/* Block 3: Ultra-Compact Live Summary + TIGET CTA */}
           <ScrollReveal>
