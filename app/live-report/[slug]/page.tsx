@@ -119,12 +119,12 @@ export default async function LiveReportDetailPage({
             LIVE DIGEST CLIP (1 MIN)
           </p>
           <div className="mt-3 aspect-video w-full overflow-hidden rounded bg-black">
-            <iframe
-              src="https://www.youtube.com/embed/vvxiO3Uda64?start=2519&end=2579"
-              title="The Tonbo Bunch ライブダイジェスト（1分切り抜き）"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="h-full w-full border-0"
+            <video
+              src="/videos/live-clip-1m.mp4"
+              controls
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-contain"
             />
           </div>
           <div className="mt-3 text-right">
