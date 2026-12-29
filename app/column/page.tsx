@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PortalHeader from "@/components/PortalHeader";
 import { COLUMN_ARTICLES } from "@/data/columns";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function ColumnIndexPage() {
   return (
     <main className="min-h-screen bg-white text-[#181A22]">
+      <PortalHeader />
       <div className="mx-auto max-w-3xl px-5 py-12 md:py-16">
         <div className="mb-8 flex items-center justify-between">
           <Link

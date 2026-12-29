@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PortalHeader from "@/components/PortalHeader";
 import ArTestClient from "./ArTestClient";
 
 export const metadata: Metadata = {
@@ -10,5 +11,10 @@ export const metadata: Metadata = {
 };
 
 export default function ArTestPage() {
-  return <ArTestClient />;
+  return (
+    <>
+      <PortalHeader />
+      <ArTestClient />
+    </>
+  );
 }

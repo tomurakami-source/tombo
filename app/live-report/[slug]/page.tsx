@@ -121,6 +121,7 @@ export default async function LiveReportDetailPage({
           <div className="mt-3 aspect-video w-full overflow-hidden rounded bg-black">
             <video
               src="/videos/tonbo-live-digest.mp4"
+              poster="/images/live-digest-poster.jpg"
               controls
               playsInline
               preload="metadata"
