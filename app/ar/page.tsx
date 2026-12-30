@@ -25,7 +25,7 @@ export default function ArProductionPage() {
   return (
     <>
       <PortalHeader />
-      <section className="border-b border-black/10 bg-[#f8fafc] px-4 py-5 text-[#181A22]">
+      <section className="relative z-50 border-b border-black/10 bg-[#f8fafc] px-4 py-5 text-[#181A22]">
         <div className="mx-auto max-w-3xl">
           <p className="text-[10px] font-bold tracking-[0.2em] text-[#FF5500] uppercase">
             HOW TO PLAY
