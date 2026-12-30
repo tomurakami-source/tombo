@@ -25,11 +25,6 @@ export default function ArProductionClient() {
 
   const [scriptsReady, setScriptsReady] = useState(false);
   const [arStarted, setArStarted] = useState(false);
-  const [targetFound, setTargetFound] = useState(false);
-  const [dangerFound, setDangerFound] = useState(false);
-  const [targetsStatus, setTargetsStatus] = useState<string>("checking");
-  const [mindarEvent, setMindarEvent] = useState<string>("init");
-  const [cameraState, setCameraState] = useState<string>("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
@@ -43,20 +38,6 @@ export default function ArProductionClient() {
       document.body.style.backgroundColor = prevBodyBg;
     };
   }, [arStarted]);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/ar/targets.mind?v=machi2", { method: "HEAD" })
-      .then((res) => {
-        if (!cancelled) setTargetsStatus(`${res.status} ${res.ok ? "OK" : "ERR"}`);
-      })
-      .catch(() => {
-        if (!cancelled) setTargetsStatus("ERR");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -84,38 +65,39 @@ export default function ArProductionClient() {
     if (!sceneEl) return;
 
     const onArReady = () => {
-      setMindarEvent("arReady");
-      setCameraState("active");
+      // Ensure MindAR camera <video> fills the viewport cleanly
+      const videos = document.querySelectorAll("video");
+      videos.forEach((v) => {
+        if (v.id !== "ar-danger-video") {
+          v.style.position = "fixed";
+          v.style.top = "0";
+          v.style.left = "0";
+          v.style.width = "100vw";
+          v.style.height = "100vh";
+          v.style.objectFit = "cover";
+          v.style.zIndex = "0";
+        }
+      });
     };
     const onArError = () => {
-      setMindarEvent("arError");
-      setCameraState("error");
       setErrorMsg("カメラの起動に失敗しました。ブラウザのカメラ許可をご確認ください。");
     };
 
-    const onFound0 = () => setTargetFound(true);
-    const onLost0 = () => setTargetFound(false);
     const onFound1 = () => {
-      setDangerFound(true);
       dangerVideoRef.current?.play().catch(() => {});
     };
     const onLost1 = () => {
-      setDangerFound(false);
       dangerVideoRef.current?.pause();
     };
 
     sceneEl.addEventListener("arReady", onArReady);
     sceneEl.addEventListener("arError", onArError);
-    targetEl?.addEventListener("targetFound", onFound0);
-    targetEl?.addEventListener("targetLost", onLost0);
     dangerEl?.addEventListener("targetFound", onFound1);
     dangerEl?.addEventListener("targetLost", onLost1);
 
     return () => {
       sceneEl.removeEventListener("arReady", onArReady);
       sceneEl.removeEventListener("arError", onArError);
-      targetEl?.removeEventListener("targetFound", onFound0);
-      targetEl?.removeEventListener("targetLost", onLost0);
       dangerEl?.removeEventListener("targetFound", onFound1);
       dangerEl?.removeEventListener("targetLost", onLost1);
     };
@@ -123,7 +105,6 @@ export default function ArProductionClient() {
 
   const handleStartAr = () => {
     setErrorMsg("");
-    setCameraState("starting");
     setArStarted(true);
   };
 
@@ -185,15 +166,6 @@ export default function ArProductionClient() {
         </main>
       ) : (
         <>
-          {/* Debug info only after camera start */}
-          <div className="fixed top-16 left-3 z-50 rounded bg-black/75 px-3 py-2 font-mono text-[11px] leading-relaxed text-white backdrop-blur-sm">
-            <div>camera: {cameraState}</div>
-            <div>mindar: {mindarEvent}</div>
-            <div>targets.mind: {targetsStatus}</div>
-            <div>target0: {targetFound ? "FOUND" : "lost"}</div>
-            <div>target1: {dangerFound ? "FOUND" : "lost"}</div>
-          </div>
-
           <button
             type="button"
             onClick={() => window.location.reload()}
