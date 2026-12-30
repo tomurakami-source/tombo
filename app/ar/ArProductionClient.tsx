@@ -20,7 +20,6 @@ function loadScript(src: string): Promise<void> {
 export default function ArProductionClient() {
   const sceneRef = useRef<HTMLElement | null>(null);
   const targetRef = useRef<HTMLElement | null>(null);
-  const dangerTargetRef = useRef<HTMLElement | null>(null);
   const dangerVideoRef = useRef<HTMLVideoElement | null>(null);
 
   const [scriptsReady, setScriptsReady] = useState(false);
@@ -61,7 +60,6 @@ export default function ArProductionClient() {
     if (!scriptsReady || !arStarted) return;
     const sceneEl = sceneRef.current;
     const targetEl = targetRef.current;
-    const dangerEl = dangerTargetRef.current;
     if (!sceneEl) return;
 
     const onArReady = () => {
@@ -83,23 +81,23 @@ export default function ArProductionClient() {
       setErrorMsg("カメラの起動に失敗しました。ブラウザのカメラ許可をご確認ください。");
     };
 
-    const onFound1 = () => {
+    const onFound0 = () => {
       dangerVideoRef.current?.play().catch(() => {});
     };
-    const onLost1 = () => {
+    const onLost0 = () => {
       dangerVideoRef.current?.pause();
     };
 
     sceneEl.addEventListener("arReady", onArReady);
     sceneEl.addEventListener("arError", onArError);
-    dangerEl?.addEventListener("targetFound", onFound1);
-    dangerEl?.addEventListener("targetLost", onLost1);
+    targetEl?.addEventListener("targetFound", onFound0);
+    targetEl?.addEventListener("targetLost", onLost0);
 
     return () => {
       sceneEl.removeEventListener("arReady", onArReady);
       sceneEl.removeEventListener("arError", onArError);
-      dangerEl?.removeEventListener("targetFound", onFound1);
-      dangerEl?.removeEventListener("targetLost", onLost1);
+      targetEl?.removeEventListener("targetFound", onFound0);
+      targetEl?.removeEventListener("targetLost", onLost0);
     };
   }, [scriptsReady, arStarted]);
 
@@ -181,7 +179,7 @@ export default function ArProductionClient() {
           {/* @ts-expect-error A-Frame custom element */}
           <a-scene
             ref={sceneRef}
-            mindar-image="imageTargetSrc: /ar/targets.mind?v=machi2; autoStart: true; uiLoading: no; uiScanning: yes;"
+            mindar-image="imageTargetSrc: /ar/targets-ar.mind?v=1; autoStart: true; uiLoading: no; uiScanning: yes;"
             color-space="sRGB"
             renderer="colorManagement: true; physicallyCorrectLights: true; alpha: true;"
             vr-mode-ui="enabled: false"
@@ -209,14 +207,7 @@ export default function ArProductionClient() {
             {/* @ts-expect-error A-Frame custom element */}
             <a-entity ref={targetRef} mindar-image-target="targetIndex: 0">
               {/* @ts-expect-error A-Frame custom element */}
-              <a-plane position="0 0 0" height="1" width="1" material="src: /images/band/member-kamijo.webp; transparent: true" />
-            {/* @ts-expect-error A-Frame custom element */}
-            </a-entity>
-
-            {/* @ts-expect-error A-Frame custom element */}
-            <a-entity ref={dangerTargetRef} mindar-image-target="targetIndex: 1">
-              {/* @ts-expect-error A-Frame custom element */}
-              <a-video src="#ar-danger-video" width="1" height="1.4" position="0 0 0" />
+              <a-video src="#ar-danger-video" width="1" height="1.77" position="0 0 0" />
             {/* @ts-expect-error A-Frame custom element */}
             </a-entity>
           {/* @ts-expect-error A-Frame custom element */}
