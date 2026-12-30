@@ -6,7 +6,7 @@ import { useState } from "react";
 const NAV_ITEMS = [
   { label: "NEWS", href: "/#news" },
   { label: "DISCOGRAPHY", href: "/#discography" },
-  { label: "LIVE", href: "/#live" },
+  { label: "LIVE", href: "/live-report" },
   { label: "COLUMN", href: "/column" },
   { label: "REPORT", href: "/live-report" },
   { label: "AR特典", href: "/ar-test" },
