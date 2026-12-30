@@ -141,11 +141,18 @@ export default function ArProductionClient() {
             </div>
           </div>
 
-          <div className="mt-8 border border-dashed border-black/25 bg-[#f8fafc] p-6 text-center">
-            <p className="text-xs font-bold tracking-wider text-[#475569]">サンプル画像（準備中）</p>
-            <p className="mt-1 text-[11px] text-[#64748b]">
-              新しいターゲット画像が確定次第、ここに表示されます。
+          <div className="mt-8 border border-black/15 bg-[#f8fafc] p-5 text-center">
+            <p className="text-xs font-bold tracking-wider text-[#181A22]">サンプル画像</p>
+            <p className="mt-1 text-[11px] text-[#475569]">
+              カメラ起動後、この画像にスマホをかざしてください。
             </p>
+            <div className="mt-4 flex justify-center">
+              <img
+                src="/ar/sample-target.jpg"
+                alt="AR サンプル画像"
+                className="w-56 rounded border border-black/10 bg-white p-1.5 object-contain shadow-sm"
+              />
+            </div>
           </div>
 
           <div className="mt-8 flex flex-col items-center">
@@ -189,7 +196,7 @@ export default function ArProductionClient() {
               <video
                 ref={dangerVideoRef}
                 id="ar-danger-video"
-                src="/ar/AR.mp4"
+                src="/ar/ar-short-dot.mp4"
                 preload="auto"
                 loop
                 playsInline
