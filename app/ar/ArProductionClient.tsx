@@ -113,6 +113,19 @@ export default function ArProductionClient() {
 
   return (
     <div className={arStarted ? "relative h-screen w-screen overflow-hidden bg-transparent" : "min-h-screen bg-white text-[#181A22]"}>
+      {/* Keep video element mounted before user gesture so Android/iOS unlock succeeds */}
+      <video
+        ref={dangerVideoRef}
+        id="ar-danger-video"
+        src="/ar/ar-short-dot.mp4"
+        preload="auto"
+        loop
+        playsInline
+        webkit-playsinline="true"
+        muted
+        crossOrigin="anonymous"
+        className="pointer-events-none fixed top-0 left-0 h-px w-px opacity-0"
+      />
       {!arStarted ? (
         <main className="mx-auto max-w-3xl px-5 py-10 md:py-14">
           <p className="font-[var(--font-sans-mod)] text-[10px] font-bold tracking-[0.26em] text-[#FF5500] uppercase">
@@ -191,21 +204,6 @@ export default function ArProductionClient() {
             device-orientation-permission-ui="enabled: false"
             className="fixed inset-0 h-full w-full"
           >
-            {/* @ts-expect-error A-Frame custom element */}
-            <a-assets>
-              <video
-                ref={dangerVideoRef}
-                id="ar-danger-video"
-                src="/ar/ar-short-dot.mp4"
-                preload="auto"
-                loop
-                playsInline
-                webkit-playsinline="true"
-                muted
-              />
-            {/* @ts-expect-error A-Frame custom element */}
-            </a-assets>
-
             {/* @ts-expect-error A-Frame custom element */}
             <a-camera position="0 0 0" look-controls="enabled: false" />
 
