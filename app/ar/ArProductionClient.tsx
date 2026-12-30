@@ -103,6 +103,11 @@ export default function ArProductionClient() {
 
   const handleStartAr = () => {
     setErrorMsg("");
+    // Unlock video playback on iOS Safari within user gesture
+    const v = dangerVideoRef.current;
+    if (v) {
+      v.play().then(() => v.pause()).catch(() => {});
+    }
     setArStarted(true);
   };
 
