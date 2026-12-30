@@ -144,6 +144,13 @@ export default function ArProductionClient() {
               <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
                 お手持ちのスマートフォンやタブレットで二次元バーコードをスキャンしてください。「ARで見る」を押下してください。
               </p>
+              <div className="mt-3 flex justify-center">
+                <img
+                  src="/images/ar-qr.png"
+                  alt="AR特典ページ 二次元バーコード"
+                  className="h-32 w-32 rounded border border-black/10 bg-white p-1.5 object-contain"
+                />
+              </div>
             </div>
             <div className="border border-black/15 bg-[#f8fafc] p-4">
               <p className="text-xs font-bold text-[#181A22]">2. サンプル画像を認識</p>
