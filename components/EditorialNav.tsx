@@ -85,7 +85,7 @@ export default function EditorialNav() {
 
           {/* AR Special card */}
           <Link
-            href="/ar-test"
+            href="/ar"
             className="group flex flex-col justify-between border border-[#fb923c]/35 bg-[#f8fafc] p-4 transition-colors hover:border-[#f97316] hover:bg-[#f8fafc] md:p-5"
           >
             <div>

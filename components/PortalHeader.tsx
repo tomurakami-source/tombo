@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: "LIVE", href: "/live-report" },
   { label: "COLUMN", href: "/column" },
   { label: "REPORT", href: "/live-report" },
-  { label: "AR特典", href: "/ar-test" },
+  { label: "AR特典", href: "/ar" },
 ];
 
 export default function PortalHeader() {
