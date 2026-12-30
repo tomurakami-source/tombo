@@ -101,7 +101,7 @@ export default async function LiveReportDetailPage({
               poster="/images/live-digest-poster.jpg"
               controls
               playsInline
-              preload="metadata"
+              preload="auto"
               className="h-full w-full object-contain"
             />
           </div>
