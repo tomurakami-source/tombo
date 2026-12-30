@@ -119,39 +119,36 @@ export default function ArProductionClient() {
             AR動画の楽しみ方
           </h1>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            <div className="border border-black/15 bg-[#f8fafc] p-4">
-              <p className="text-xs font-bold text-[#181A22]">1. 二次元バーコードをスキャン</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
-                お手持ちのスマートフォンやタブレットで二次元バーコードをスキャンしてください。「ARで見る」を押下してください。
-              </p>
-              <div className="mt-3 flex justify-center">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="flex flex-col justify-between border border-black/15 bg-[#f8fafc] p-5">
+              <div>
+                <p className="text-xs font-bold text-[#181A22]">1. 二次元バーコードをスキャン</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                  お手持ちのスマートフォンやタブレットで二次元バーコードをスキャンしてください。「ARで見る」を押下してください。
+                </p>
+              </div>
+              <div className="mt-4 flex justify-center">
                 <img
                   src="/images/ar-qr.png"
                   alt="AR特典ページ 二次元バーコード"
-                  className="h-32 w-32 rounded border border-black/10 bg-white p-1.5 object-contain"
+                  className="h-40 w-40 rounded border border-black/10 bg-white p-2 object-contain shadow-sm"
                 />
               </div>
             </div>
-            <div className="border border-black/15 bg-[#f8fafc] p-4">
-              <p className="text-xs font-bold text-[#181A22]">2. サンプル画像を認識</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
-                カメラが起動して確認画面が出ましたら、ページ内の「サンプル画像」を認識させてください。
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 border border-black/15 bg-[#f8fafc] p-5 text-center">
-            <p className="text-xs font-bold tracking-wider text-[#181A22]">サンプル画像</p>
-            <p className="mt-1 text-[11px] text-[#475569]">
-              カメラ起動後、この画像にスマホをかざしてください。
-            </p>
-            <div className="mt-4 flex justify-center">
-              <img
-                src="/ar/sample-target.jpg"
-                alt="AR サンプル画像"
-                className="w-56 rounded border border-black/10 bg-white p-1.5 object-contain shadow-sm"
-              />
+            <div className="flex flex-col justify-between border border-black/15 bg-[#f8fafc] p-5">
+              <div>
+                <p className="text-xs font-bold text-[#181A22]">2. サンプル画像を認識</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">
+                  カメラが起動して確認画面が出ましたら、下の「サンプル画像」を認識させてください。
+                </p>
+              </div>
+              <div className="mt-4 flex justify-center">
+                <img
+                  src="/ar/sample-target.jpg"
+                  alt="AR サンプル画像"
+                  className="h-40 w-40 rounded border border-black/10 bg-white p-1.5 object-cover shadow-sm"
+                />
+              </div>
             </div>
           </div>
 
